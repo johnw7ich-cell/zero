@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Free AI Store Starter — SiteSprout | zero.supanovo.com</title>
+<meta name="description" content="SiteSprout Free AI Store Starter: a free Shopify starter store (1 template, 1 product) built from a SiteSprout template. You pay Shopify $1/month for the first 3 months (Shopify's own offer). SiteSprout charges $0 for the Starter.">
+<link rel="canonical" href="https://zero.supanovo.com">
+<meta property="og:title" content="Free AI Store Starter — SiteSprout">
+<meta property="og:description" content="A free Shopify starter store. SiteSprout charges $0. You pay Shopify $1/month for the first 3 months (Shopify's own offer).">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://zero.supanovo.com">
+<!-- GA4 佔位註解：未填入真實 Measurement ID，正式上線前才由負責人填入，切勿在此硬編 ID -->
+<!-- <script async src="https://www.googletagmanager.com/gtag/js?id=G-PLACEHOLDER"></script> -->
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+/* Tailwind 設定：深色企業底色 + 品牌綠點綴（與 v2 index.html 同一套） */
+tailwind.config = { theme: { extend: { colors: { sprout: '#35c87a', sproutdark: '#177a45', ink: '#0a120e' } } } };
+</script>
+<style>
+  /* ========== Liquid Glass + 深色企業風格（與 v2 同一套） ========== */
+  html { scroll-behavior: smooth; }
+  body { background: #0a120e; color: #eef4f0; font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif; }
+  .glass { background: rgba(16,28,22,.58); backdrop-filter: blur(16px) saturate(1.4); -webkit-backdrop-filter: blur(16px) saturate(1.4); border: 1px solid rgba(255,255,255,.14); box-shadow: 0 10px 40px rgba(0,0,0,.35), inset 0 1px 0 rgba(255,255,255,.18); border-radius: 18px; }
+  .card { transition: transform .3s ease, box-shadow .3s ease, border-color .3s ease; }
+  .card:hover { transform: translateY(-6px); box-shadow: 0 18px 50px rgba(0,0,0,.5), 0 0 0 1px rgba(53,200,122,.45), 0 0 28px rgba(53,200,122,.25); }
+  .btn { display:inline-block; background:#35c87a; color:#06130b; font-weight:800; padding:12px 22px; border-radius:999px; text-decoration:none; transition: transform .2s ease, box-shadow .2s ease; }
+  .btn:hover { transform: translateY(-2px); box-shadow: 0 10px 28px rgba(53,200,122,.45); }
+  .btn-ghost { display:inline-block; border:1px solid rgba(255,255,255,.35); color:#fff; font-weight:700; padding:12px 22px; border-radius:999px; text-decoration:none; }
+  .btn-ghost:hover { border-color:#35c87a; color:#35c87a; }
+  .tag { display:inline-block; background:rgba(53,200,122,.18); color:#7ee8ad; font-weight:700; font-size:12px; padding:4px 10px; border-radius:999px; }
+  .muted { color:#b9c9c0; } .price { font-size:32px; font-weight:900; color:#fff; }
+  .reveal { opacity:0; transform: translateY(18px); transition: opacity .6s ease, transform .6s ease; }
+  .reveal.visible { opacity:1; transform:none; }
+  /* 導航欄滾動透明變化 */
+  #topnav { transition: background .3s ease, backdrop-filter .3s ease, box-shadow .3s ease; background: rgba(10,18,14,.55); backdrop-filter: blur(14px); }
+  #topnav.scrolled { background: rgba(10,18,14,.88); box-shadow: 0 8px 30px rgba(0,0,0,.4); }
+  .navlink { color:#dbe7df; text-decoration:none; font-weight:600; } .navlink:hover { color:#35c87a; }
+  /* 滑鼠跟隨柔光 */
+  #glow { position:fixed; width:420px; height:420px; border-radius:50%; pointer-events:none; z-index:1; background: radial-gradient(circle, rgba(53,200,122,.16), transparent 65%); transform: translate(-50%,-50%); }
+  .hero-bg { background: radial-gradient(800px 400px at 20% 10%, rgba(53,200,122,.35), transparent 60%), radial-gradient(700px 400px at 85% 20%, rgba(80,140,255,.28), transparent 60%), linear-gradient(180deg,#0a120e,#12261a); }
+  input, select { width:100%; padding:11px; border-radius:10px; background:rgba(255,255,255,.08); border:1px solid rgba(255,255,255,.2); color:#fff; }
+  input::placeholder { color:#9db3a8; }
+  select option { color:#06130b; }
+  table { width:100%; border-collapse:collapse; } th, td { border:1px solid rgba(255,255,255,.15); padding:10px; text-align:left; vertical-align:top; }
+  th { background: rgba(53,200,122,.15); }
+  @media (prefers-reduced-motion: reduce) { * { animation:none !important; transition:none !important; } .reveal { opacity:1; transform:none; } }
+  @media (max-width: 760px) { .navlinks { display:none; } .navlinks.open { display:flex; flex-direction:column; } }
+</style>
+</head>
+<body>
+<div id="glow" aria-hidden="true"></div>
+<!-- ========== 導航欄 ========== -->
+<!--  canonical domain：zero.supanovo.com（見 footer 備註：此頁尚未在該域名上線，DNS 待辦） -->
+<header id="topnav" class="fixed top-0 left-0 right-0 z-50">
+  <div class="max-w-6xl mx-auto px-5 py-3 flex items-center justify-between gap-4">
+    <a href="https://zero.supanovo.com/" class="text-xl font-black" style="color:#fff">Site<span style="color:#35c87a">Sprout</span></a>
+    <button id="menuBtn" class="md:hidden btn" type="button">Menu</button>
+    <nav id="navlinks" class="navlinks hidden md:flex flex-wrap gap-4 text-sm">
+      <a class="navlink" href="#starter">Starter</a>
+      <a class="navlink" href="#how">How it works</a>
+      <a class="navlink" href="#compare">Starter vs Store</a>
+      <a class="navlink" href="#upsell">Grow from here</a>
+      <a class="navlink" href="#faq">FAQ</a>
+      <a class="navlink" href="#claim">Claim yours</a>
+    </nav>
+  </div>
+</header>
+<main class="relative z-10 pt-20">
+
+<!-- ========== Hero：免費 Starter 優惠（誠實錨點） ========== -->
+<!-- 優惠鎖定：Starter 免費；$1 是 Shopify 自己嘅優惠，唔係 SiteSprout 收費；絕不承諾銷量 -->
+<section id="starter" class="hero-bg">
+  <div class="max-w-6xl mx-auto px-5 py-16 md:py-20">
+    <p class="tag reveal">SiteSprout · Free AI Store Starter · zero.supanovo.com</p>
+    <h1 class="reveal text-4xl md:text-6xl font-black leading-tight mt-4" style="max-width:840px">Get a free AI-built Shopify starter store. Start with a store already built.</h1>
+    <p class="reveal text-lg muted mt-4" style="max-width:760px">Don't stare at a blank Shopify theme for hours. Claim the Free AI Store Starter and we build you a real Shopify store in your own name — from a SiteSprout template, with 1 product set up — so you can start testing and learning on day one, instead of building in January.</p>
+    <div class="reveal flex flex-wrap gap-3 mt-6">
+      <a class="btn" href="#claim">Claim your free starter →</a>
+      <a class="btn-ghost" href="#compare">What free includes →</a>
+    </div>
+    <!-- 價錢三段講清：SiteSprout $0 / Shopify $1 / 之後 full price -->
+    <div class="grid md:grid-cols-3 gap-4 mt-10">
+      <div class="glass card p-5 reveal"><span class="tag">SiteSprout charges</span><p class="price mt-2">$0</p><p class="muted text-sm mt-1">for the Free AI Store Starter. No build fee, no hidden charge from us for the Starter.</p></div>
+      <div class="glass card p-5 reveal"><span class="tag">Shopify's own offer</span><p class="price mt-2">$1<span class="text-base muted font-normal"> / month</span></p><p class="muted text-sm mt-1">for the first 3 months, then Shopify's full-price plan. This is Shopify's offer, not SiteSprout's — the exact price is shown by Shopify before you pay and can vary by country.</p></div>
+      <div class="glass card p-5 reveal"><span class="tag">What you keep</span><p class="price mt-2">100%</p><p class="muted text-sm mt-1">ownership. The store, domain and hosting are in your own name. We never own your store.</p></div>
+    </div>
+    <div class="glass p-5 mt-6 reveal"><p class="text-sm"><strong>Affiliate disclosure:</strong> SiteSprout is a Shopify affiliate partner. If you sign up for Shopify through the link on this page, SiteSprout may earn a commission from Shopify at no extra cost to you. The link is our affiliate link: https://shopify.pxf.io/5kN02b</p></div>
+    <div class="glass p-5 mt-4 reveal"><p class="text-sm"><strong>No sales promise:</strong> a free starter store does not guarantee sales, traffic, Google rankings, AI citations, or Shopify approval. What we promise is the Starter listed below, delivered as described.</p></div>
+  </div>
+</section>
+
+<!-- ========== 3 步漏斗 ========== -->
+<!-- 漏斗次序：Claim → Unlock ($1, 經 Shopify) → AI/模板起店；絕不跳步 -->
+<section id="how" class="max-w-6xl mx-auto px-5 py-12">
+  <h2 class="text-3xl font-black reveal">How it works — 3 steps</h2>
+  <div class="grid md:grid-cols-3 gap-4 mt-6">
+    <div class="glass card p-6 reveal"><span class="tag">Step 1</span><h3 class="font-bold text-xl mt-2">Claim your starter</h3><p class="muted text-sm mt-2">Tell us your first name, email and country below. That's all we need to start — no password, no ID document, no card from SiteSprout.</p></div>
+    <div class="glass card p-6 reveal"><span class="tag">Step 2</span><h3 class="font-bold text-xl mt-2">Unlock for $1 (via Shopify)</h3><p class="muted text-sm mt-2">Create your Shopify account through our affiliate link. You pay Shopify $1/month for the first 3 months — Shopify's own offer, shown by Shopify before you pay.</p></div>
+    <div class="glass card p-6 reveal"><span class="tag">Step 3</span><h3 class="font-bold text-xl mt-2">AI / template builds it</h3><p class="muted text-sm mt-2">We build your starter store from a SiteSprout template (T4 Retail or T10 Cross-border Brand Store), with 1 product set up, basic theme and SEO-ready structure.</p></div>
+  </div>
+</section>
+
+<!-- ========== Starter 包含 vs 不包含 ========== -->
+<!-- 範圍守則：Starter = 1 個模板 + 1 個產品，冇修改輪次；超出範圍另行報價 -->
+<section id="compare" class="max-w-6xl mx-auto px-5 py-12">
+  <h2 class="text-3xl font-black reveal">What the free Starter includes — and what it doesn't</h2>
+  <div class="grid md:grid-cols-2 gap-4 mt-6">
+    <div class="glass card p-6 reveal">
+      <span class="tag">FREE — included</span>
+      <h3 class="font-bold text-xl mt-2">Free AI Store Starter — $0</h3>
+      <ul class="muted text-sm mt-2 list-disc ml-5 space-y-1">
+        <li>1 Shopify store set up from a SiteSprout template: T4 Retail &amp; E-commerce, or T10 Brand Store for Cross-border Sellers</li>
+        <li>1 product set up (title, description, photo layout)</li>
+        <li>Basic theme setup and basic SEO-ready structure</li>
+        <li>Store created in your own name — you own the store, domain and hosting</li>
+      </ul>
+    </div>
+    <div class="glass card p-6 reveal">
+      <span class="tag">NOT included</span>
+      <h3 class="font-bold text-xl mt-2">Full Store — US$4,500 one-time</h3>
+      <ul class="muted text-sm mt-2 list-disc ml-5 space-y-1">
+        <li>Up to 30 products set up (Starter: 1 product only)</li>
+        <li>Payment / tax / shipping configuration</li>
+        <li>2 revision rounds and launch support (Starter: no revision rounds)</li>
+        <li>SEO + GEO monthly retainers, and Care maintenance — sold separately, see below</li>
+      </ul>
+      <p class="muted text-sm mt-3">Beyond the Starter scope — extra products, custom design, extra revisions — is quoted separately. Domain, hosting and Shopify plan fees are paid by you, the client.</p>
+    </div>
+  </div>
+  <div class="glass p-6 mt-4 reveal overflow-x-auto">
+    <table>
+      <tr><th></th><th>Free AI Store Starter</th><th>Full Store — US$4,500</th></tr>
+      <tr><td>Price</td><td>$0 from SiteSprout (+ $1/month to Shopify for 3 months, Shopify's offer)</td><td>US$4,500 one-time</td></tr>
+      <tr><td>Template</td><td>T4 or T10, 1 template</td><td>T4 or T10, tailored to your brand</td></tr>
+      <tr><td>Products set up</td><td>1</td><td>Up to 30</td></tr>
+      <tr><td>Payment / tax / shipping</td><td>Not included</td><td>Configured</td></tr>
+      <tr><td>Revision rounds</td><td>None</td><td>2 rounds</td></tr>
+      <tr><td>Launch support</td><td>Starter delivery only</td><td>Included</td></tr>
+      <tr><td>Ownership</td><td colspan="2">100% yours — store, domain and hosting in your own name</td></tr>
+    </table>
+  </div>
+</section>
+
+<!-- ========== Upsell：漏斗次序，不可跳步 ========== -->
+<!-- 漏斗：Starter（免費）→ Full Store US$4,500 → SEO+GEO 月費 → 出海諮詢 Phase 1；Phase 2 Coming Soon -->
+<section id="upsell" class="max-w-6xl mx-auto px-5 py-12">
+  <h2 class="text-3xl font-black reveal">Grow from here — in order, no skipping</h2>
+  <p class="muted mt-2 reveal">The Starter gets you live. Growing is the next step, only after your store exists.</p>
+  <div class="grid md:grid-cols-2 gap-4 mt-6">
+    <div class="glass card p-6 reveal"><span class="tag">Step 1 · Full build</span><h3 class="font-bold text-xl mt-2">Full Store — US$4,500 one-time</h3><p class="muted text-sm mt-2">Upgrade from the 1-product Starter to the full Shopify store: up to 30 products, payment / tax / shipping configured, 2 revision rounds, launch support.</p></div>
+    <div class="glass card p-6 reveal"><span class="tag">Step 2 · Main income · Flagship</span><h3 class="font-bold text-xl mt-2">SEO + GEO Growth — US$1,800 / month</h3><p class="muted text-sm mt-2">Google + AI search (ChatGPT, Gemini) together. Minimum initial term: 3 months. Also available: SEO Essential US$950 / month (Google only, no GEO) and SEO + GEO Advanced US$3,500 / month (multi-region / national). No promise of rankings, AI citations, or revenue — we promise the work, delivered and reported monthly.</p></div>
+    <div class="glass card p-6 reveal"><span class="tag">Optional · Maintenance only</span><h3 class="font-bold text-xl mt-2">Care — US$149 / month</h3><p class="muted text-sm mt-2">Backups, security checks, and small text edits only. Care does NOT include SEO or GEO work.</p></div>
+    <div class="glass card p-6 reveal"><span class="tag">Step 3 · After delivery</span><h3 class="font-bold text-xl mt-2">Overseas consultation — Phase 1 only</h3><p class="muted text-sm mt-2">After your store is delivered, we can consult on LLC, EIN, US bank collection, and Amazon / Walmart / TikTok Shop onboarding — general process only, bot first, then human. Phase 1 is consultation only: no filing, no filing fee, no approval promise. Phase 2 (formal filing and long-term accompaniment) is Coming Soon.</p></div>
+  </div>
+</section>
+
+<!-- ========== FAQ ========== -->
+<section id="faq" class="max-w-6xl mx-auto px-5 py-12">
+  <h2 class="text-3xl font-black reveal">FAQ</h2>
+  <div class="space-y-4 mt-6">
+    <div class="glass p-5 reveal"><h3 class="font-bold">Is it really free?</h3><p class="muted text-sm mt-1">The Starter build is free — SiteSprout charges $0 for it. The only payment is to Shopify: $1/month for the first 3 months under Shopify's own offer, then Shopify's full-price plan. Domain, hosting and Shopify fees are yours to pay.</p></div>
+    <div class="glass p-5 reveal"><h3 class="font-bold">What does the $1 cover?</h3><p class="muted text-sm mt-1">Your first month of Shopify, then $1/month for the next 2 months — $1/month for the first 3 months in total. It is Shopify's offer, not a SiteSprout fee. Shopify shows your exact price before you pay, and offers can vary by country.</p></div>
+    <div class="glass p-5 reveal"><h3 class="font-bold">What do I get vs the US$4,500 Store?</h3><p class="muted text-sm mt-1">Starter: 1 template (T4 or T10), 1 product, basic theme and SEO-ready structure, no revision rounds. Full Store US$4,500: up to 30 products, payment / tax / shipping configured, 2 revision rounds, launch support. The Starter is a starting point, not the full Store.</p></div>
+    <div class="glass p-5 reveal"><h3 class="font-bold">Do you promise sales?</h3><p class="muted text-sm mt-1">No. We do not promise sales, revenue, traffic, Google rankings, AI citations, or Shopify approval. A store is a starting point — sales depend on your product, price, marketing and market. We promise only the Starter work listed on this page, delivered as described.</p></div>
+    <div class="glass p-5 reveal"><h3 class="font-bold">Who owns the store and domain?</h3><p class="muted text-sm mt-1">You do — 100%. The store is created in your own name, and the domain and hosting are in your own name. SiteSprout never owns your store, and we never collect your password or full ID documents.</p></div>
+  </div>
+</section>
+
+<!-- ========== 領取表單：只收 first name / email / country ========== -->
+<!-- 表單守則：前端演示，唔假裝已送到後端；只收三個欄位；絕不收密碼或證件 -->
+<section id="claim" class="max-w-6xl mx-auto px-5 py-12">
+  <div class="glass p-6 md:p-8 reveal">
+    <span class="tag">Claim your free starter</span>
+    <h2 class="text-3xl font-black mt-2">Claim your Free AI Store Starter</h2>
+    <p class="muted mt-2">First name, email and country — that's all. We will use your email to send your starter details and store updates. No password, no ID document.</p>
+    <form id="leadForm" class="grid md:grid-cols-3 gap-4 mt-6">
+      <div><label class="text-sm font-bold" for="firstName">First name</label><input id="firstName" name="firstName" type="text" placeholder="Your first name" required autocomplete="given-name"></div>
+      <div><label class="text-sm font-bold" for="email">Email</label><input id="email" name="email" type="email" placeholder="you@example.com" required autocomplete="email"></div>
+      <div><label class="text-sm font-bold" for="country">Country</label>
+        <select id="country" name="country" required>
+          <option value="">Select your country</option>
+          <option>United States</option><option>United Kingdom</option><option>Canada</option><option>Australia</option><option>Ireland</option>
+          <option>Hong Kong</option><option>China</option><option>Germany</option><option>France</option><option>Other</option>
+        </select>
+      </div>
+      <div class="md:col-span-3"><button class="btn" type="submit">Claim my free starter →</button></div>
+    </form>
+    <p id="formMsg" class="mt-4 text-sm" role="status"></p>
+    <div id="shopifyCta" class="hidden mt-4">
+      <p class="muted text-sm">Next step — create your Shopify account through our affiliate link (you pay Shopify $1/month for the first 3 months; SiteSprout charges $0 for the Starter):</p>
+      <!-- Affiliate 連結：Joh 現有連結，原樣使用，絕勿改動 -->
+      <a class="btn mt-3" href="https://shopify.pxf.io/5kN02b" target="_blank" rel="noopener sponsored">Continue to Shopify — $1/month for 3 months →</a>
+      <p class="muted text-xs mt-2">Affiliate disclosure: SiteSprout is a Shopify affiliate partner and may earn a commission at no extra cost to you.</p>
+    </div>
+    <p class="muted text-sm mt-4">Prefer to go straight to Shopify? <a href="https://shopify.pxf.io/5kN02b" target="_blank" rel="noopener sponsored" style="color:#35c87a;font-weight:700">Start with Shopify — $1/month for 3 months →</a> (affiliate link; SiteSprout may earn a commission at no extra cost to you.)</p>
+  </div>
+</section>
+
+</main>
+<!-- ========== Footer：canonical domain + 未上線備註 + 免責 ========== -->
+<footer class="relative z-10 border-t" style="border-color:rgba(255,255,255,.12)">
+  <div class="max-w-6xl mx-auto px-5 py-8">
+    <p class="font-black">Site<span style="color:#35c87a">Sprout</span> · <span class="muted font-normal">zero.supanovo.com</span></p>
+    <p class="muted text-sm mt-2">Websites that grow: built fast, then grown with SEO + GEO. Low-priced builds are the entry point; SEO + GEO monthly retainers are the main growth work.</p>
+    <p class="muted text-sm mt-2"><strong>Launch status — not live yet:</strong> this page is built for zero.supanovo.com, but that domain is NOT live yet. The DNS step is still pending in the supanovo.com Cloudflare account. Do not treat this file as a published page until that DNS step is done and the live URL is verified.</p>
+    <p class="muted text-sm mt-2">Affiliate disclosure: SiteSprout is a Shopify affiliate partner and may earn a commission if you sign up via https://shopify.pxf.io/5kN02b, at no extra cost to you. The $1/month for 3 months offer is Shopify's own offer and can vary by country. No promise of sales, revenue, Google rankings, AI citations, or Shopify approval. Starter scope: 1 template, 1 product, no revision rounds; beyond scope quoted separately.</p>
+    <p class="muted text-xs mt-4">© 2026 SiteSprout. Free AI Store Starter is a starter version of the US$4,500 Store (Shopify). Full Store, SEO + GEO (Essential US$950 / Growth US$1,800 / Advanced US$3,500 per month), Care US$149 / month, and overseas consultation (Phase 1 only; Phase 2 Coming Soon) are sold separately.</p>
+  </div>
+</footer>
+<script>
+/* ========== Vanilla JS：導航、入場動畫、柔光、表單（前端演示） ========== */
+(function () {
+  var nav = document.getElementById('topnav');
+  window.addEventListener('scroll', function () { if (nav) nav.classList.toggle('scrolled', window.scrollY > 10); }, { passive: true });
+  var menuBtn = document.getElementById('menuBtn'), navlinks = document.getElementById('navlinks');
+  if (menuBtn && navlinks) menuBtn.addEventListener('click', function () { navlinks.classList.toggle('open'); });
+  /* 入場動畫：IntersectionObserver */
+  var io = new IntersectionObserver(function (entries) { entries.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('visible'); io.unobserve(e.target); } }); }, { threshold: 0.12 });
+  document.querySelectorAll('.reveal').forEach(function (el) { io.observe(el); });
+  /* 滑鼠跟隨柔光（減動效偏好時停用） */
+  var glow = document.getElementById('glow');
+  if (glow && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    document.addEventListener('mousemove', function (e) { glow.style.left = e.clientX + 'px'; glow.style.top = e.clientY + 'px'; }, { passive: true });
+  } else if (glow) { glow.style.display = 'none'; }
+  /* 表單：前端演示，絕不假裝已送到後端；提交後顯示 Shopify affiliate CTA */
+  var form = document.getElementById('leadForm'), msg = document.getElementById('formMsg'), cta = document.getElementById('shopifyCta');
+  if (form) form.addEventListener('submit', function (ev) {
+    ev.preventDefault();
+    if (msg) msg.textContent = 'Form received (demo — Supabase wiring next). Nothing was sent to a backend yet.';
+    if (cta) cta.classList.remove('hidden');
+    if (cta) cta.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+  });
+})();
+</script>
+</body>
+</html>
