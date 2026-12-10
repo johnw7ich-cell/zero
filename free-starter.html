@@ -46,8 +46,8 @@ tailwind.config = { theme: { extend: { colors: { sprout: '#35c87a', sproutdark: 
   .stage{position:sticky;top:0;height:100svh;overflow:hidden;background:#000}
   .stage video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 50%;display:block}
   .stage .shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.45),rgba(0,0,0,.15) 30%,rgba(0,0,0,.15) 60%,rgba(0,0,0,.78));pointer-events:none}
-  .anno{position:absolute;left:0;right:0;bottom:0;padding:0 6vw 10vh;pointer-events:none}
-  .stop{opacity:0;transform:translateY(14px);transition:opacity .35s ease,transform .35s ease;position:absolute;left:6vw;right:6vw;bottom:10vh}
+  .anno{position:absolute;left:0;right:0;top:15vh;padding:0 6vw;pointer-events:none}
+  .stop{opacity:0;transform:translateY(14px);transition:opacity .35s ease,transform .35s ease;position:absolute;left:6vw;right:6vw;top:0}
   .stop.active{opacity:1;transform:none}
   .stop .kicker{font-size:12px;letter-spacing:.28em;text-transform:uppercase;color:#d8b98a;font-weight:700}
   .stop h2{font-family:Georgia,serif;font-size:clamp(28px,4.6vw,54px);font-weight:400;margin:.35em 0 .2em;line-height:1.08;color:#fff}
@@ -85,14 +85,14 @@ tailwind.config = { theme: { extend: { colors: { sprout: '#35c87a', sproutdark: 
     <div class="shade"></div>
     <div class="hud"><span>Zero · Free AI Store Starter</span><span id="pct">0%</span></div>
     <div class="anno" id="anno">
-      <div class="stop" data-from="0" data-to="20"><div class="kicker">01 · The hide</div><h2>Before luxury, it&rsquo;s just a hide.</h2><p>Before a store, it&rsquo;s just a blank Shopify theme. Scroll — watch raw material become something worth carrying.</p></div>
-      <div class="stop" data-from="20" data-to="30"><div class="kicker">02 · Touch</div><h2>Feel the grain first.</h2><p>We read the market before we build — one template, one product, chosen on purpose.</p></div>
-      <div class="stop" data-from="30" data-to="40"><div class="kicker">03 · Cut</div><h2>One clean cut.</h2><p>One product, set up properly. No clutter, no 30-product mess on day one.</p></div>
-      <div class="stop" data-from="40" data-to="50"><div class="kicker">04 · Stitch</div><h2>Stitched by hand.</h2><p>AI and template build your starter store in your own name — theme, product, SEO-ready structure.</p></div>
-      <div class="stop" data-from="50" data-to="60"><div class="kicker">05 · Edge</div><h2>Finish the edge.</h2><p>Basic theme setup and SEO-ready structure, sealed in — so the store lasts past launch day.</p></div>
-      <div class="stop" data-from="60" data-to="65"><div class="kicker">06 · Stamp</div><h2>Marked by its maker.</h2><p>Your store, your name, your domain. We never own it.</p></div>
-      <div class="stop" data-from="65" data-to="75"><div class="kicker">07 · Hardware</div><h2>Gold, fitted last.</h2><p>The final piece is the Shopify account — $1/month for 3 months, Shopify&rsquo;s own offer.</p></div>
-      <div class="stop" data-from="75" data-to="101"><div class="kicker">08 · Finished · Free AI Store Starter</div><h2>Get a free AI-built Shopify starter store. Start with a store already built.</h2><p>Don&rsquo;t stare at a blank Shopify theme for hours. Claim the Free AI Store Starter and start testing and learning on day one.</p><div class="cta-row"><a class="btn" href="#claim">Claim your free starter →</a><a class="btn-ghost" href="#compare">What free includes →</a></div></div>
+      <div class="stop" data-from="0" data-to="20"><div class="kicker">01 · Start</div><h2>Every store starts blank.</h2><p>Before luxury, it&rsquo;s just a hide. Before a store, it&rsquo;s just a blank Shopify theme — scroll and watch raw material become something worth carrying.</p></div>
+      <div class="stop" data-from="20" data-to="30"><div class="kicker">02 · Plan</div><h2>Feel the market first.</h2><p>Like reading the grain of the hide — we pick one template (T4 or T10) and one product, on purpose, before any build.</p></div>
+      <div class="stop" data-from="30" data-to="40"><div class="kicker">03 · Pick</div><h2>One product, one clean cut.</h2><p>Your first product, set up properly — title, description, photo layout. No clutter, no 30-product mess on day one.</p></div>
+      <div class="stop" data-from="40" data-to="50"><div class="kicker">04 · Build</div><h2>We build the store for you.</h2><p>AI and template stitch it together in your own name — theme, product, SEO-ready structure.</p></div>
+      <div class="stop" data-from="50" data-to="60"><div class="kicker">05 · Polish</div><h2>Finish the edge — theme &amp; SEO.</h2><p>Basic theme setup and SEO-ready structure, sealed in — so the store lasts past launch day.</p></div>
+      <div class="stop" data-from="60" data-to="65"><div class="kicker">06 · Brand</div><h2>Marked by its maker — your name on it.</h2><p>Your store, your name, your domain. We never own it.</p></div>
+      <div class="stop" data-from="65" data-to="75"><div class="kicker">07 · Launch</div><h2>Unlock for $1 — then go live.</h2><p>The final piece is the Shopify account — $1/month for 3 months, Shopify&rsquo;s own offer. That&rsquo;s the launch.</p></div>
+      <div class="stop" data-from="75" data-to="101"><div class="kicker">08 · Live · Free AI Store Starter</div><h2>Get a free AI-built Shopify starter store. Start with a store already built.</h2><p>Don&rsquo;t stare at a blank Shopify theme for hours. Claim the Free AI Store Starter and start testing and learning on day one.</p><div class="cta-row"><a class="btn" href="#claim">Claim your free starter →</a><a class="btn-ghost" href="#compare">What free includes →</a></div></div>
     </div>
     <div class="bar" id="bar"></div>
     <div class="scroll-hint">Scroll ↓</div>
