@@ -14,6 +14,8 @@
 <!-- <script async src="https://www.googletagmanager.com/gtag/js?id=G-PLACEHOLDER"></script> -->
 <script src="https://cdn.tailwindcss.com"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
 <script>
 /* Tailwind 設定：深色企業底色 + 品牌綠點綴 */
 tailwind.config = { theme: { extend: { colors: { sprout: '#35c87a', sproutdark: '#177a45', ink: '#0a120e' } } } };
@@ -48,6 +50,23 @@ tailwind.config = { theme: { extend: { colors: { sprout: '#35c87a', sproutdark: 
   input::placeholder, textarea::placeholder { color:#9db3a8; }
   table { width:100%; border-collapse:collapse; } th, td { border:1px solid rgba(255,255,255,.15); padding:10px; text-align:left; vertical-align:top; }
   th { background: rgba(53,200,122,.15); }
+  /* Scroll-scrub hero: car assembly video background + annotations (upper, top:15vh) */
+  #sequence{height:400vh;position:relative}
+  .stage{position:sticky;top:0;height:100svh;overflow:hidden;background:#0a120e}
+  .stage video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 50%}
+  .shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(6,12,9,.72),rgba(6,12,9,.18) 35%,rgba(6,12,9,.18) 60%,rgba(6,12,9,.78));pointer-events:none}
+  .hud{position:absolute;top:64px;left:0;right:0;display:flex;justify-content:space-between;padding:0 6vw;color:#fff;font-weight:700;letter-spacing:.08em;font-size:12px;text-transform:uppercase;pointer-events:none}
+  .anno{position:absolute;left:0;right:0;top:0;bottom:0;pointer-events:none}
+  .stop{opacity:0;transform:translateY(14px);transition:opacity .35s ease,transform .35s ease;position:absolute;left:6vw;right:6vw;top:15vh}
+  .stop.active{opacity:1;transform:none}
+  .stop .kicker{color:#35c87a;font-weight:800;letter-spacing:.14em;text-transform:uppercase;font-size:13px}
+  .stop h2{font-size:clamp(28px,4.5vw,52px);line-height:1.08;font-weight:900;margin:10px 0 12px;text-shadow:0 2px 18px rgba(0,0,0,.6);max-width:820px}
+  .stop p{font-size:clamp(15px,1.6vw,18px);line-height:1.6;color:#dbe7df;text-shadow:0 1px 12px rgba(0,0,0,.7);max-width:640px}
+  .stop .cta-row{pointer-events:auto;margin-top:18px;display:flex;flex-wrap:wrap;gap:12px}
+  .seq-hint{position:absolute;left:6vw;bottom:24px;color:#fff;font-size:13px;letter-spacing:.1em;opacity:.85}
+  .prog{position:absolute;left:0;right:0;bottom:0;height:4px;background:rgba(255,255,255,.18)}
+  .prog i{display:block;height:100%;width:0;background:#35c87a}
+  @media (prefers-reduced-motion: reduce){ #sequence{height:auto} .stage{position:static} .stop{position:static;opacity:1;transform:none} }
   @media (prefers-reduced-motion: reduce) { * { animation:none !important; transition:none !important; } .reveal { opacity:1; transform:none; } }
   @media (max-width: 760px) { .navlinks { display:none; } .navlinks.open { display:flex; flex-direction:column; } }
 </style>
@@ -78,24 +97,21 @@ tailwind.config = { theme: { extend: { colors: { sprout: '#35c87a', sproutdark: 
 <!-- ========== 1. Home 首頁 ========== -->
 <!-- 品牌口號與核心策略：低價建站是獲客入口，不是主利潤 -->
 <section id="home" class="page active">
-  <div class="relative overflow-hidden hero-fallback" style="min-height:560px">
-    <canvas id="hero3d" aria-hidden="true"></canvas>
-    <div class="relative max-w-6xl mx-auto px-5 py-20">
-      <p class="tag reveal">Zero · US Small Business Websites</p>
-      <h1 class="reveal text-4xl md:text-6xl font-black leading-tight mt-4" style="max-width:820px">Websites that grow: built fast, then grown with SEO + GEO</h1>
-      <p class="reveal text-lg muted mt-4" style="max-width:760px">We build your website at a low entry price — then we grow it. Our main work after launch is SEO + GEO monthly optimisation, followed by overseas expansion accompaniment. No inflated build fees. No vague promises. Just a site that is ready to grow from day one.</p>
-      <div class="reveal flex flex-wrap gap-3 mt-6">
-        <a class="btn" href="#pricing">See pricing →</a>
-        <a class="btn-ghost" href="#templates">Browse 10 templates →</a>
-        <a class="btn-ghost" href="#usa">China / Hong Kong → USA consultation →</a>
+  <!-- Scroll-scrub hero: car assembly film (Parts 0 / Assembled 10 / Yacht 18 / Handbag 48 / Bench 82, verified against frames) -->
+  <div id="sequence">
+    <div class="stage" id="stage">
+      <video id="seqVideo" src="car-scroll.mp4" poster="car-poster.jpg" muted playsinline preload="auto" aria-label="Scroll-controlled film: car parts assemble into a car, then a yacht, a handbag, and a wooden bench"></video>
+      <div class="shade"></div>
+      <div class="hud"><span>Zero · US Small Business Websites</span><span id="pct">0%</span></div>
+      <div class="anno" id="anno">
+        <div class="stop" data-from="0" data-to="10"><div class="kicker">01 · Parts</div><h2>Every website starts as parts.</h2><p>A chassis, a blank theme — raw material, not a website yet. Scroll and watch parts become something finished.</p></div>
+        <div class="stop" data-from="10" data-to="18"><div class="kicker">02 · Assembled</div><h2>Built fast.</h2><p>Launch US$2,900 or Store US$4,500. The build is assembled and ready on day one — the entry point, not the main profit.</p></div>
+        <div class="stop" data-from="18" data-to="48"><div class="kicker">03 · Yacht</div><h2>Then we grow it.</h2><p>SEO + GEO monthly, from US$950/month. Google search + AI search (ChatGPT, Gemini), reported every month — from road to water.</p></div>
+        <div class="stop" data-from="48" data-to="82"><div class="kicker">04 · Handbag</div><h2>Made to be carried.</h2><p>A store that travels with your brand — your name, your domain. We never own it.</p></div>
+        <div class="stop" data-from="82" data-to="101"><div class="kicker">05 · Finished · Zero</div><h2>Websites that grow: built fast, then grown with SEO + GEO</h2><p>We build your website at a low entry price — then we grow it. No inflated build fees. No vague promises. Just a site that is ready to grow from day one.</p><div class="cta-row"><a class="btn" href="#pricing">See pricing →</a><a class="btn-ghost" href="#templates">Browse 10 templates →</a><a class="btn-ghost" href="#usa">China / Hong Kong → USA consultation →</a></div></div>
       </div>
-      <!-- 核心策略三段：獲客、主收入、第二收入 -->
-      <div class="grid md:grid-cols-3 gap-4 mt-10">
-        <div class="glass card p-5 reveal"><span class="tag">Step 1 · Entry</span><h3 class="font-bold text-lg mt-2">Low-priced build attracts</h3><p class="muted text-sm mt-1">Launch US$2,900 or Store US$4,500. The build is the entry point — not the main profit.</p></div>
-        <div class="glass card p-5 reveal"><span class="tag">Step 2 · Main income</span><h3 class="font-bold text-lg mt-2">SEO + GEO grows it monthly</h3><p class="muted text-sm mt-1">From US$950/month. Google search + AI search (ChatGPT, Gemini) optimisation, reported every month.</p></div>
-        <div class="glass card p-5 reveal"><span class="tag">Step 3 · Second income</span><h3 class="font-bold text-lg mt-2">Overseas accompaniment</h3><p class="muted text-sm mt-1">Phase 1 consultation first (bot → human). Phase 2 formal filing is Coming Soon — never sold as a Phase 1 delivery.</p></div>
-      </div>
-      <div class="glass p-5 mt-6 reveal"><p class="text-sm"><strong>No guarantees, ever:</strong> we do not promise Google rankings, AI citations, sales, or approval results. We promise the work listed in your package, delivered and reported.</p></div>
+      <div class="seq-hint">Scroll ↓</div>
+      <div class="prog"><i id="bar"></i></div>
     </div>
   </div>
   <div class="max-w-6xl mx-auto px-5 py-12">
@@ -399,6 +415,34 @@ document.getElementById('leadForm').addEventListener('submit', function (ev) {
   } catch (err) { /* 任何 3D 錯誤都不應破壞頁面：CSS 後備背景繼續顯示 */ console.warn('Three.js hero unavailable, CSS fallback in use.', err); }
 })();
 showPage();
+</script>
+<script>
+/* Scroll-scrub hero (GSAP ScrollTrigger): one progress value drives video time, annotations, % and bar. Never wheel delta / autoplay. */
+(function(){
+  var video = document.getElementById('seqVideo'); if (!video) return;
+  var stops = Array.prototype.slice.call(document.querySelectorAll('#anno .stop'));
+  var pct = document.getElementById('pct'), bar = document.getElementById('bar');
+  function render(p){
+    if (video.duration && isFinite(video.duration)) {
+      var t = p * video.duration;
+      if (Math.abs(video.currentTime - t) > 0.01) video.currentTime = t;
+    }
+    var pc = Math.round(p * 100);
+    if (pct) pct.textContent = pc + '%';
+    if (bar) bar.style.width = pc + '%';
+    stops.forEach(function(s){
+      var from = parseFloat(s.getAttribute('data-from')) / 100, to = parseFloat(s.getAttribute('data-to')) / 100;
+      s.classList.toggle('active', p >= from && p < to);
+    });
+  }
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) { render(1); return; }
+  if (!window.gsap || !window.ScrollTrigger) { render(0); return; }
+  gsap.registerPlugin(ScrollTrigger);
+  video.addEventListener('loadedmetadata', function(){ ScrollTrigger.refresh(); });
+  ScrollTrigger.create({ trigger: '#sequence', start: 'top top', end: 'bottom bottom', scrub: true, pin: '#stage', onUpdate: function(self){ render(self.progress); } });
+  window.addEventListener('hashchange', function(){ if (window.ScrollTrigger) ScrollTrigger.refresh(); });
+  render(0);
+})();
 </script>
 </body>
 </html>
