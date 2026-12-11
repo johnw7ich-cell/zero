@@ -505,10 +505,12 @@ function googleTranslateElementInit(){ new google.translate.TranslateElement({pa
       location.reload(); return;
     }
     try { localStorage.setItem('zeroLang', lang); } catch(e) {}
-    document.cookie = 'googtrans=/en/' + lang + '; path=/';
-    var combo = document.querySelector('.goog-te-combo');
-    if (combo) { combo.value = lang; combo.dispatchEvent(new Event('change')); }
-    else location.reload();
+    /* Cookie + reload for every language: in-place combo switching leaves stale state that blocks returning to English */
+    var host3 = location.hostname;
+    ['', '; domain=' + host3, '; domain=.' + host3].forEach(function(d){
+      document.cookie = 'googtrans=/en/' + lang + '; path=/' + d;
+    });
+    location.reload();
   });
 })();
 </script>
