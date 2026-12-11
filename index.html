@@ -78,6 +78,9 @@ tailwind.config = { theme: { extend: { colors: { sprout: '#35c87a', sproutdark: 
   iframe.goog-te-banner-frame{display:none!important}
   .VIpgJd-ZVi9od-ORHb-OEVmcd{display:none!important}
   body{top:0!important}
+  /* Orange Free button (links to free-starter page, translates with language menu) */
+  .free-btn{display:inline-block;background:#ff7a1a;color:#fff;font-weight:900;padding:9px 20px;border-radius:999px;text-decoration:none;font-size:14px;letter-spacing:.02em;box-shadow:0 4px 18px rgba(255,122,26,.45);transition:transform .2s ease,box-shadow .2s ease}
+  .free-btn:hover{transform:translateY(-2px);box-shadow:0 8px 24px rgba(255,122,26,.6)}
 </style>
 </head>
 <body>
@@ -106,6 +109,7 @@ tailwind.config = { theme: { extend: { colors: { sprout: '#35c87a', sproutdark: 
       <option value="ja">日本語</option>
       <option value="ko">한국어</option>
     </select>
+    <a class="free-btn" href="free-starter.html">Free</a>
   </div>
 </header>
 <main class="relative z-10 pt-20">
