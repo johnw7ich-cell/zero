@@ -104,13 +104,34 @@ footer.foot .in{max-width:1240px;margin:auto}
 .thumbs img{width:100%;height:84px;object-fit:cover;display:block}
 .sample-note{font-size:12px;opacity:.68;margin-top:10px}
 @media(max-width:820px){.strip{grid-template-columns:1fr}.strip img,.strip figure:last-child img{height:260px}.hero-photo,.hero-photo img{min-height:280px}.pdp-main img{height:340px}.visual{min-height:260px}}
+
+/* no-repeat photo sets + compact layout 2026-12-12 */
+.top-in{padding:10px 16px;gap:12px}.top nav{gap:14px;flex-wrap:nowrap;align-items:center}
+section.blk{padding:34px 0}.hero{padding:36px 0 30px}.wrap{padding:20px 16px 56px}
+.gal-hero{padding:26px 0 18px}.filters{margin:18px 0}
+.photoset{display:grid;grid-template-columns:1.25fr 1fr;gap:14px}
+.photoset figure{margin:0;border-radius:var(--rad,16px);overflow:hidden;position:relative}
+.photoset img{width:100%;height:340px;object-fit:cover;display:block}
+.photoset figcaption,.meet figcaption{position:absolute;left:12px;bottom:10px;background:rgba(0,0,0,.58);color:#fff;padding:5px 11px;border-radius:999px;font-size:12px;font-weight:700}
+.meet{display:grid;grid-template-columns:.85fr 1.15fr;gap:26px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:var(--rad,18px);overflow:hidden}
+.meet figure{margin:0;position:relative;height:100%}.meet img{width:100%;height:100%;min-height:340px;object-fit:cover;display:block}
+.meet .pad{padding:26px 26px 26px 0}.meet h3{font-family:var(--display);font-size:28px;margin:4px 0}.meet .role{font-weight:800;color:var(--acc2,var(--acc));text-transform:uppercase;letter-spacing:.08em;font-size:12px}
+.meet blockquote{margin:16px 0;font-size:17px;line-height:1.5}
+.item{padding:18px}.item img{display:none}
+.related{display:grid;grid-template-columns:280px 1fr;gap:20px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:var(--rad,16px);overflow:hidden;margin:10px 0 50px}
+.related img{width:100%;height:200px;object-fit:cover;display:block}.related .pad{padding:20px 20px 20px 0}
+@media(max-width:820px){.hide-m{display:none}.logo{font-size:22px}.top nav{gap:11px}.top nav a{font-size:13px}
+.photoset{grid-template-columns:1fr}.photoset img{height:240px}
+.meet{grid-template-columns:1fr}.meet img{min-height:300px;height:300px}.meet .pad{padding:0 20px 22px}
+.related{grid-template-columns:1fr}.related .pad{padding:0 20px 20px}
+section.blk{padding:26px 0}.hero{padding:26px 0 20px}.strip img{height:240px}}
 </style>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <header class="top"><div class="top-in">
 <a class="logo notranslate" translate="no" href="/">Zero<span>.</span></a>
-<nav aria-label="Main"><a href="/">Home</a><a href="templates.html">Templates</a><a href="/#pricing">Pricing</a><a href="#/t11/landing">T11 Premium Scroll</a><a href="#/t12/landing">T12 Premium Scroll</a><a class="notranslate" translate="no" href="free-starter.html" style="background:#f97316;color:#fff;font-weight:700;padding:9px 16px;border-radius:999px;text-decoration:none">Free + Shopify</a></nav>
+<nav aria-label="Main"><a class="hide-m" href="/">Home</a><a href="templates.html">Templates</a><a href="/#pricing">Pricing</a><a class="notranslate" translate="no" href="free-starter.html" style="background:#f97316;color:#fff;font-weight:700;padding:9px 16px;border-radius:999px;text-decoration:none">Free + Shopify</a></nav>
 </div></header>
 <main id="main" tabindex="-1"></main>
 <footer class="foot"><div class="in"><span class="notranslate" translate="no">Zero</span> template showcase — demo content for illustration. Third-party themes (WordPress.org themes, Shopify Dawn / Craft) remain their owners' work under GPL / free theme terms; Zero does not claim to have built them. Pricing shown for Zero plans: Free Starter $0 · Launch US$2,900 · Store US$4,500 · Care US$149/mo · SEO Essential $950/mo · Growth $1,800/mo · Advanced $3,500/mo · GEO from $600/mo. No outcome guarantees.</div></footer>
@@ -159,10 +180,17 @@ function trustHtml(t){const c=CS[t.id];return `<section class="blk"><h2>Talk to 
 <article class="review"><div class="stars" aria-label="5 out of 5 stars">\u2605\u2605\u2605\u2605\u2605</div><p>\u201cThey replied the same day, explained the options properly, and the quality matched the photos.\u201d</p><small>Sample review \u00b7 Daniel K.</small></article>
 <article class="review"><div class="stars" aria-label="5 out of 5 stars">\u2605\u2605\u2605\u2605\u2605</div><p>\u201cProfessional from first message to follow-up. I would recommend them to neighbours.\u201d</p><small>Sample review \u00b7 Priya S.</small></article>
 </div></section>`}
-function stripHtml(t){return `<section class="blk" style="padding-bottom:8px"><div class="strip">
-<figure><img src="${imgSrc(t,"hero")}" alt="${esc(t.en)} photography" loading="lazy" decoding="async"><figcaption>${esc(t.en)}</figcaption></figure>
-<figure><img src="${imgSrc(t,"pdp")}" alt="${esc(t.pdp.name)} photography" loading="lazy" decoding="async"><figcaption>${esc(t.pdp.name)}</figcaption></figure>
-</div></section>`}
+const PEOPLE={t1:["Marco Chen","Head Chef & Owner","We cook what we would serve at home — then we plate it like guests are coming."],t2:["Aisha Rahman","Lead Esthetician","Your skin tells us what it needs. We listen first, then we treat."],t3:["Dave O'Connell","Licensed Contractor","You get my number, a written quote, and photos of every stage."],t4:["Sofia Marino","Store Manager","If we would not wear it ourselves, it does not go on the shelf."],t5:["James Whitfield","Managing Partner","Clear fees, named advisor, and advice you can check."],t6:["Dr. Lena Park","Principal Dentist","We explain every option and price before treatment starts."],t7:["Marcus Reid","Head Coach","Small classes mean I know your name, your goals and your limits."],t8:["Eleanor Hart","Principal Agent","Priced by sold evidence, negotiated in writing, every offer reported."],t9:["Tom Becker","Master Technician","We call before extra work. No approval, no charge for the check."],t10:["Grace Liu","Founder & Operator","Designed with care, stocked in the US, supported by real people."],t11:["Henri Fabre","Master Craftsman","One hide, one maker, one numbered bag. Repairs for life."],t12:["Nora Lindqvist","Product Specialist","Reserve refundably, configure calmly, collect with a full handover."]};
+function photoSet(t){const person=PEOPLE[t.id];return `<section class="blk"><h2>Inside, outside, up close</h2><div class="photoset">
+<figure><img src="${imgSrc(t,"ext")}" alt="${esc(t.en)} exterior" loading="lazy" decoding="async"><figcaption>Exterior</figcaption></figure>
+<figure><img src="${imgSrc(t,"detail")}" alt="${esc(t.en)} detail product shoot" loading="lazy" decoding="async"><figcaption>Detail · Product shoot</figcaption></figure>
+</div></section>
+<section class="blk" style="padding-top:0"><div class="meet">
+<figure><img src="${imgSrc(t,"person")}" alt="${esc(person[0])}, ${esc(person[1])}" loading="lazy" decoding="async"><figcaption>Meet the professional</figcaption></figure>
+<div class="pad"><div class="role">${esc(person[1])}</div><h3>${esc(person[0])}</h3>
+<blockquote>&ldquo;${esc(person[2])}&rdquo;</blockquote>
+<p>Sample professional profile for this template — replace with the real owner, clinician, coach or specialist, their photo and credentials at launch.</p>
+<a class="btn solid" href="#/${t.id}/pdp">${esc(t.cta)}</a></div></div></section>`}
 function theme(t){return `--bg:${t.bg};--ink:${t.ink};--acc:${t.acc};--acc2:${t.acc2||t.acc};--card:${t.card};--line:${t.line};--onacc:${t.onacc};--rad:${t.rad};--font:${t.font};--display:${t.display};--vis:${t.vis}`}
 function gallery(filter){
 cleanup();document.title="Zero — 12 Website Templates";
@@ -171,7 +199,7 @@ const list=T.filter(t=>!filter||filter==="All"||t.tier===filter);
 main.innerHTML=`<div class="wrap"><div class="gal-hero"><h1>12 templates.<br>Simple to cinematic.</h1>
 <p>Twelve industries with real photography on every card, landing page and PDP, each with a landing page and a product or service detail page (PDP). T1–T4 simple and fast, T5–T8 professional and trust-led, T9–T10 commerce, T11–T12 premium scroll-animated — the $2,000–5,000 agency form, inside Zero Launch / Store scope.</p>
 <p class="price-note">Zero plans: Free Starter $0 · Launch US$2,900 · Store US$4,500 · Care US$149/mo · SEO from $950/mo · GEO from $600/mo. Premium scroll templates are a design tier, not a separate price. No outcome guarantees.</p></div>
-<div class="filters" role="group" aria-label="Filter by tier">${tiers.map(x=>`<button data-f="${x}" aria-pressed="${(filter||"All")===x}">${x==="All"?"All 12":x}</button>`).join("")}</div>
+<p style="margin:14px 0 0"><a class="btn" href="#/t11/landing">T11 Premium Scroll</a> <a class="btn" href="#/t12/landing">T12 Premium Scroll</a></p><div class="filters" role="group" aria-label="Filter by tier">${tiers.map(x=>`<button data-f="${x}" aria-pressed="${(filter||"All")===x}">${x==="All"?"All 12":x}</button>`).join("")}</div>
 <div class="grid">${list.map(t=>`<article class="card"><div class="thumb">${visual(t,t.en+" template preview")}</div><div class="body">
 <span class="tag ${t.tier==="Premium Scroll"?"premium":""}">${t.tier}${t.tier==="Premium Scroll"?" · Scroll animated":""}</span>
 <h2>${t.no} — ${esc(t.en)}</h2><p>${esc(t.pos)}</p>
@@ -181,9 +209,9 @@ main.innerHTML=`<div class="wrap"><div class="gal-hero"><h1>12 templates.<br>Sim
 main.querySelectorAll("[data-f]").forEach(b=>b.onclick=()=>gallery(b.dataset.f));
 }
 function itemsHtml(t){
-if(t.arch==="menu")return `<div class="menu-photo"><img src="${imgSrc(t,"pdp")}" alt="${esc(t.pdp.name)}" loading="lazy" decoding="async"></div><div class="menu-list">${t.items.map(i=>`<div class="row"><div><strong>${esc(i[0])}</strong><br><small>${esc(i[2])}</small></div><strong>${esc(i[1])}</strong></div>`).join("")}</div>`;
-return `<div class="items">${t.items.map((i,n)=>`<article class="item"><img src="${imgSrc(t,n%2?"pdp":"hero")}" alt="${esc(i[0])} at ${esc(t.en)}" loading="lazy" decoding="async" style="object-position:${["center","center 30%","center 70%","center"][n%4]}"><div class="pad"><h3>${esc(i[0])}</h3><div class="pr">${esc(i[1])}</div><p>${esc(i[2])}</p></div></article>`).join("")}</div>`}
-function landingBody(t){return `<div class="in">${stripHtml(t)}
+if(t.arch==="menu")return `<div class="menu-list">${t.items.map(i=>`<div class="row"><div><strong>${esc(i[0])}</strong><br><small>${esc(i[2])}</small></div><strong>${esc(i[1])}</strong></div>`).join("")}</div>`;
+return `<div class="items">${t.items.map(i=>`<article class="item"><h3>${esc(i[0])}</h3><div class="pr">${esc(i[1])}</div><p>${esc(i[2])}</p></article>`).join("")}</div>`}
+function landingBody(t){return `<div class="in">${photoSet(t)}
 <section class="blk"><h2>${t.tier==="Commerce"||t.tier==="Premium Scroll"?"The collection":"Services & prices"}</h2>${itemsHtml(t)}</section>
 <section class="blk"><h2>How it works</h2><div class="steps">${t.steps.map((s,i)=>`<div class="step"><strong>${i+1}. ${esc(s[0])}</strong><p>${esc(s[1])}</p></div>`).join("")}</div></section>
 ${trustHtml(t)}
@@ -207,8 +235,9 @@ main.innerHTML=`<div class="page arch-${t.arch==="premium"?"split":t.arch}" styl
 <div class="pdp"><div><div class="pdp-main"><img id="pdpMain" src="${imgSrc(t,"pdp")}" alt="${esc(p.name)} product photo" decoding="async"></div>
 <div class="thumbs" role="group" aria-label="Product photos">
 <button data-src="${imgSrc(t,"pdp")}" data-pos="center" aria-pressed="true" aria-label="Main product photo"><img src="${imgSrc(t,"pdp")}" alt=""></button>
-<button data-src="${imgSrc(t,"hero")}" data-pos="center" aria-pressed="false" aria-label="In context photo"><img src="${imgSrc(t,"hero")}" alt="" loading="lazy"></button>
-<button data-src="${imgSrc(t,"pdp")}" data-pos="center 25%" aria-pressed="false" aria-label="Detail photo"><img src="${imgSrc(t,"pdp")}" alt="" loading="lazy" style="object-position:center 25%"></button>
+<button data-src="${imgSrc(t,"detail")}" data-pos="center" aria-pressed="false" aria-label="Detail product shoot"><img src="${imgSrc(t,"detail")}" alt="${esc(t.en)} detail" loading="lazy"></button>
+<button data-src="${imgSrc(t,"ext")}" data-pos="center" aria-pressed="false" aria-label="Exterior photo"><img src="${imgSrc(t,"ext")}" alt="${esc(t.en)} exterior" loading="lazy"></button>
+<button data-src="${imgSrc(t,"person")}" data-pos="center" aria-pressed="false" aria-label="Professional portrait"><img src="${imgSrc(t,"person")}" alt="${esc(PEOPLE[t.id][0])}" loading="lazy"></button>
 </div><p class="sample-note">Photography shown is template sample imagery \u2014 replace with the business's real product and service photos at launch.</p></div>
 <div><span class="tag">${t.tier} · ${esc(t.plat)}</span><h1>${esc(p.name)}</h1>
 <div class="price">${esc(p.price)}</div><p>${esc(p.unit)}</p>
@@ -216,7 +245,9 @@ main.innerHTML=`<div class="page arch-${t.arch==="premium"?"split":t.arch}" styl
 <table class="specs">${p.specs.map(s=>`<tr><td>${esc(s[0])}</td><td>${esc(s[1])}</td></tr>`).join("")}</table>
 <div class="acts" style="display:flex;gap:12px;flex-wrap:wrap"><a class="btn solid" href="#/${t.id}/landing">${t.tier==="Commerce"||t.tier==="Premium Scroll"?"Add to bag / Reserve":"Book / Enquire"}</a><a class="btn" href="#/${t.id}/landing">Back to landing</a></div>
 <p><small>Demo PDP for the ${t.no} template. Prices are sample content for this industry, not Zero plan pricing. Related: <strong>${esc(p.rel)}</strong>.</small></p>
-</div></div></div>${landingBody(t)}</div>`;
+</div></div>
+<div class="related"><img src="${imgSrc(t,"hero")}" alt="${esc(t.en)} interior" loading="lazy" decoding="async"><div class="pad"><div class="role" style="font-weight:800;text-transform:uppercase;letter-spacing:.08em;font-size:12px">Interior · Related</div><h3 style="font-family:var(--display);font-size:26px;margin:6px 0">${esc(p.rel)}</h3><p>See the full ${esc(t.en)} landing page for services, prices, customer care and reviews.</p><a class="btn solid" href="#/${t.id}/landing">View landing page</a></div></div>
+</div></div>`;
 main.querySelectorAll(".opts button").forEach(b=>b.onclick=()=>{main.querySelectorAll(".opts button").forEach(x=>x.setAttribute("aria-pressed","false"));b.setAttribute("aria-pressed","true")});
 main.querySelectorAll(".thumbs button").forEach(b=>b.onclick=()=>{const m=$("#pdpMain");m.src=b.dataset.src;m.style.objectPosition=b.dataset.pos;main.querySelectorAll(".thumbs button").forEach(x=>x.setAttribute("aria-pressed","false"));b.setAttribute("aria-pressed","true")});
 window.scrollTo(0,0);
@@ -234,7 +265,7 @@ ${t.anno.map((a,i)=>`<div class="anno ${i===t.anno.length-1?"last":""}" data-at=
 <div class="scroll-hint">Scroll to ${t.id==="t11"?"make the bag":"assemble the car"} ↓</div><div class="pct" id="pct">0%</div>
 <div class="pbar" aria-hidden="true"><i id="pbar"></i></div></div></section>`}
 <div class="in"><section class="hero"><h1>${esc(t.hero)}</h1><p class="sub">${esc(t.sub)}</p>
-<div class="acts"><a class="btn solid" href="#/${t.id}/pdp">${esc(t.cta)}</a><a class="btn" href="#/${t.id}/pdp">View PDP</a></div></section></div>
+<div class="acts"><a class="btn solid" href="#/${t.id}/pdp">${esc(t.cta)}</a><a class="btn" href="#/${t.id}/pdp">View PDP</a></div><figure style="margin:26px 0 0;border-radius:var(--rad,16px);overflow:hidden;position:relative"><img src="${imgSrc(t,"hero")}" alt="${esc(t.en)} interior" loading="lazy" decoding="async" style="width:100%;height:420px;object-fit:cover;display:block"><figcaption style="position:absolute;left:12px;bottom:10px;background:rgba(0,0,0,.58);color:#fff;padding:5px 11px;border-radius:999px;font-size:12px;font-weight:700">Interior</figcaption></figure></section></div>
 ${landingBody(t)}</div>`;
 window.scrollTo(0,0);
 if(reduced)return;
