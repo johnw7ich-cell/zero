@@ -59,6 +59,12 @@ tailwind.config = { theme: { extend: { colors: { sprout: '#35c87a', sproutdark: 
   .scroll-hint{position:absolute;bottom:22px;left:50%;transform:translateX(-50%);font-size:12px;letter-spacing:.25em;text-transform:uppercase;color:#e8ddd0;opacity:.85}
   @media (prefers-reduced-motion: reduce){ #sequence{height:auto} .stage{position:static} .stop{position:static;opacity:1;transform:none} }
   @media (max-width: 760px) { .navlinks { display:none; } .navlinks.open { display:flex; flex-direction:column; } }
+  /* Language jump menu */
+  #langJump{width:auto;padding:8px 12px;border-radius:999px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.35);color:#fff;font-weight:700;font-size:13px;cursor:pointer}
+  #langJump option{color:#06130b}
+  #google_translate_element{display:none}
+  .goog-te-banner-frame.skiptranslate{display:none!important}
+  body{top:0!important}
 </style>
 </head>
 <body>
@@ -75,6 +81,13 @@ tailwind.config = { theme: { extend: { colors: { sprout: '#35c87a', sproutdark: 
       <a class="navlink" href="#faq">FAQ</a>
       <a class="navlink" href="#claim">Claim yours</a>
     </nav>
+    <select id="langJump" class="notranslate" aria-label="Language">
+      <option value="en">English</option>
+      <option value="zh-TW">繁體中文</option>
+      <option value="zh-CN">简体中文</option>
+      <option value="ja">日本語</option>
+      <option value="ko">한국어</option>
+    </select>
   </div>
 </header>
 
@@ -459,5 +472,27 @@ tailwind.config = { theme: { extend: { colors: { sprout: '#35c87a', sproutdark: 
   render(0);
 })();
 </script>
+<div id="google_translate_element"></div>
+<script>
+/* Language jump menu: English / 繁體中文 / 简体中文 / 日本語 / 한국어 (Google Translate, cookie carries across pages) */
+function googleTranslateElementInit(){ new google.translate.TranslateElement({pageLanguage:'en', includedLanguages:'en,zh-TW,zh-CN,ja,ko', autoDisplay:false}, 'google_translate_element'); }
+(function(){
+  var sel = document.getElementById('langJump'); if (!sel) return;
+  var m = document.cookie.match(/googtrans=\/en\/([a-zA-Z-]+)/);
+  if (m) sel.value = m[1];
+  sel.addEventListener('change', function(){
+    var lang = sel.value;
+    if (lang === 'en') {
+      document.cookie = 'googtrans=; expires=Thu, 01 Jan 1970 00:00:00 UTC; path=/';
+      location.reload(); return;
+    }
+    document.cookie = 'googtrans=/en/' + lang + '; path=/';
+    var combo = document.querySelector('.goog-te-combo');
+    if (combo) { combo.value = lang; combo.dispatchEvent(new Event('change')); }
+    else location.reload();
+  });
+})();
+</script>
+<script src="https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script>
 </body>
 </html>
