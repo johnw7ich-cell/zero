@@ -70,7 +70,7 @@ tailwind.config = { theme: { extend: { colors: { sprout: '#35c87a', sproutdark: 
   @media (prefers-reduced-motion: reduce) { * { animation:none !important; transition:none !important; } .reveal { opacity:1; transform:none; } }
   @media (max-width: 760px) { .navlinks { display:none; } .navlinks.open { display:flex; flex-direction:column; } }
   /* Language jump menu */
-  #langJump{width:auto;padding:8px 12px;border-radius:999px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.35);color:#fff;font-weight:700;font-size:13px;cursor:pointer}
+  #langJump{flex-shrink:0;width:auto;padding:8px 12px;border-radius:999px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.35);color:#fff;font-weight:700;font-size:13px;cursor:pointer}
   #langJump option{color:#06130b}
   #google_translate_element{display:none}
   .goog-te-banner-frame.skiptranslate{display:none!important}
@@ -79,7 +79,7 @@ tailwind.config = { theme: { extend: { colors: { sprout: '#35c87a', sproutdark: 
   .VIpgJd-ZVi9od-ORHb-OEVmcd{display:none!important}
   body{top:0!important}
   /* Orange Free button (links to free-starter page, translates with language menu) */
-  .free-btn{display:inline-block;background:#ff7a1a;color:#fff;font-weight:900;padding:9px 20px;border-radius:999px;text-decoration:none;font-size:14px;letter-spacing:.02em;box-shadow:0 4px 18px rgba(255,122,26,.45);transition:transform .2s ease,box-shadow .2s ease}
+  .free-btn{flex-shrink:0;white-space:nowrap;display:inline-block;background:#ff7a1a;color:#fff;font-weight:900;padding:9px 20px;border-radius:999px;text-decoration:none;font-size:14px;letter-spacing:.02em;box-shadow:0 4px 18px rgba(255,122,26,.45);transition:transform .2s ease,box-shadow .2s ease}
   .free-btn:hover{transform:translateY(-2px);box-shadow:0 8px 24px rgba(255,122,26,.6)}
 </style>
 </head>
@@ -87,7 +87,7 @@ tailwind.config = { theme: { extend: { colors: { sprout: '#35c87a', sproutdark: 
 <div id="glow" aria-hidden="true"></div>
 <!-- ========== 導航欄（錨點路由：點擊切換 10 個版塊） ========== -->
 <header id="topnav" class="fixed top-0 left-0 right-0 z-50">
-  <div class="max-w-6xl mx-auto px-5 py-3 flex items-center justify-between gap-4">
+  <div class="max-w-6xl mx-auto px-5 py-3 flex flex-wrap items-center justify-between gap-3">
     <a href="#home" class="text-xl font-black notranslate" translate="no" style="color:#fff">Zero</a>
     <button id="menuBtn" class="md:hidden btn" type="button">Menu</button>
     <nav id="navlinks" class="navlinks hidden md:flex flex-wrap gap-4 text-sm">
@@ -479,8 +479,17 @@ showPage();
 function googleTranslateElementInit(){ new google.translate.TranslateElement({pageLanguage:'en', includedLanguages:'en,zh-TW,zh-CN,ja,ko', autoDisplay:false}, 'google_translate_element'); }
 (function(){
   var sel = document.getElementById('langJump'); if (!sel) return;
-  var m = document.cookie.match(/googtrans=\/en\/([a-zA-Z-]+)/);
-  if (m) sel.value = m[1];
+  var saved = null; try { saved = localStorage.getItem('zeroLang'); } catch(e) {}
+  if (saved === 'en') {
+    var host2 = location.hostname;
+    ['', '; domain=' + host2, '; domain=.' + host2].forEach(function(d){
+      document.cookie = 'googtrans=; expires=Thu, 01 Jan 1970 00:00:00 UTC; path=/' + d;
+    });
+    sel.value = 'en';
+  } else {
+    var m = document.cookie.match(/googtrans=\/en\/([a-zA-Z-]+)/);
+    if (m && m[1] !== 'en') sel.value = m[1];
+  }
   window.addEventListener('hashchange', function(){
     var m2 = document.cookie.match(/googtrans=\/en\/([a-zA-Z-]+)/);
     if (!m2) return;
@@ -492,9 +501,16 @@ function googleTranslateElementInit(){ new google.translate.TranslateElement({pa
   sel.addEventListener('change', function(){
     var lang = sel.value;
     if (lang === 'en') {
-      document.cookie = 'googtrans=; expires=Thu, 01 Jan 1970 00:00:00 UTC; path=/';
+      /* Clear every googtrans cookie variant Google sets (host + domain), else it re-translates on reload */
+      var host = location.hostname;
+      ['', '; domain=' + host, '; domain=.' + host].forEach(function(d){
+        document.cookie = 'googtrans=; expires=Thu, 01 Jan 1970 00:00:00 UTC; path=/' + d;
+        document.cookie = 'googtrans=/en/en; path=/' + d;
+      });
+      try { localStorage.setItem('zeroLang', 'en'); } catch(e) {}
       location.reload(); return;
     }
+    try { localStorage.setItem('zeroLang', lang); } catch(e) {}
     document.cookie = 'googtrans=/en/' + lang + '; path=/';
     var combo = document.querySelector('.goog-te-combo');
     if (combo) { combo.value = lang; combo.dispatchEvent(new Event('change')); }
