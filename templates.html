@@ -78,6 +78,32 @@ footer.foot{border-top:1px solid #1d3327;padding:28px 20px;color:#9db8a7;font-si
 footer.foot .in{max-width:1240px;margin:auto}
 @media(max-width:820px){.arch-split .hero,.arch-shop .hero,.pdp{grid-template-columns:1fr}.menu-list{grid-template-columns:1fr}.visual{min-height:230px}.pdp .visual{min-height:300px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.anno{transition:none}}
+
+/* photography-led rebuild 2026-12-12 */
+.card .thumb{height:215px}.card .thumb img,.visual img{width:100%;height:100%;object-fit:cover;display:block}
+.visual{min-height:380px}.visual .cap{z-index:2}
+.hero-photo{border-radius:var(--rad,18px);overflow:hidden;min-height:420px}
+.hero-photo img{width:100%;height:100%;min-height:420px;object-fit:cover;display:block}
+.strip{display:grid;grid-template-columns:1.65fr 1fr;gap:16px;margin:8px 0 4px}
+.strip figure{margin:0;border-radius:var(--rad,16px);overflow:hidden;position:relative}
+.strip img{width:100%;height:360px;object-fit:cover;display:block}
+.strip figure:last-child img{height:360px}
+.strip figcaption{position:absolute;left:14px;bottom:12px;background:rgba(0,0,0,.55);color:#fff;padding:6px 12px;border-radius:999px;font-size:13px;font-weight:700}
+.item{padding:0;overflow:hidden}.item img{width:100%;height:175px;object-fit:cover;display:block}.item .pad{padding:18px}
+.menu-photo{border-radius:var(--rad,16px);overflow:hidden;margin-bottom:22px}.menu-photo img{width:100%;height:320px;object-fit:cover;display:block}
+.trust{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px}
+.trust .box{background:var(--card);border:1px solid var(--line);border-radius:var(--rad,16px);padding:20px}
+.trust h3{margin:0 0 8px;font-size:16px}.trust p{margin:0;opacity:.88;font-size:14px}
+.csbar{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+.reviews{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
+.review{background:var(--card);border:1px solid var(--line);border-radius:var(--rad,16px);padding:20px}
+.review .stars{color:var(--acc2,var(--acc));letter-spacing:2px}.review p{font-size:15px}.review small{opacity:.72}
+.pdp-main{border-radius:var(--rad,18px);overflow:hidden}.pdp-main img{width:100%;height:540px;object-fit:cover;display:block}
+.thumbs button{flex:1;padding:0;border:2px solid transparent;border-radius:12px;overflow:hidden;background:none;min-height:84px}
+.thumbs button[aria-pressed="true"]{border-color:var(--acc)}
+.thumbs img{width:100%;height:84px;object-fit:cover;display:block}
+.sample-note{font-size:12px;opacity:.68;margin-top:10px}
+@media(max-width:820px){.strip{grid-template-columns:1fr}.strip img,.strip figure:last-child img{height:260px}.hero-photo,.hero-photo img{min-height:280px}.pdp-main img{height:340px}.visual{min-height:260px}}
 </style>
 </head>
 <body>
@@ -107,15 +133,43 @@ const $=s=>document.querySelector(s), main=$("#main");
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 let triggers=[];
 function cleanup(){triggers.forEach(t=>t.kill&&t.kill());triggers=[];if(window.ScrollTrigger)ScrollTrigger.getAll().forEach(t=>t.kill())}
-function visual(t,label){const shapes={plate:'<circle cx="50%" cy="52%" r="30%" fill="none" stroke="rgba(255,255,255,.75)" stroke-width="3"/><circle cx="50%" cy="52%" r="17%" fill="rgba(255,255,255,.28)"/>',arch:'<path d="M30% 90% V45% A20% 28% 0 0 1 70% 45% V90%" fill="rgba(255,255,255,.3)"/>',roof:'<path d="M15% 60% L50% 28% L85% 60% L78% 60% L50% 36% L22% 60% Z" fill="rgba(255,255,255,.8)"/><rect x="32%" y="60%" width="36%" height="26%" fill="rgba(0,0,0,.35)"/>',bag:'<rect x="34%" y="38%" width="32%" height="42%" rx="4%" fill="rgba(255,255,255,.34)"/><path d="M42% 38% A8% 12% 0 0 1 58% 38%" fill="none" stroke="rgba(255,255,255,.85)" stroke-width="4"/>',columns:'<rect x="26%" y="30%" width="7%" height="48%" fill="rgba(255,255,255,.75)"/><rect x="46%" y="30%" width="7%" height="48%" fill="rgba(255,255,255,.75)"/><rect x="66%" y="30%" width="7%" height="48%" fill="rgba(255,255,255,.75)"/><rect x="20%" y="24%" width="60%" height="4%" fill="rgba(255,255,255,.9)"/>',cross:'<path d="M44% 26% h12% v18% h18% v12% h-18% v18% h-12% v-18% h-18% v-12% h18% Z" fill="rgba(255,255,255,.85)"/>',pulse:'<polyline points="8%,58% 34%,58% 44%,34% 56%,76% 66%,58% 92%,58%" fill="none" stroke="rgba(255,255,255,.9)" stroke-width="5"/>',house:'<path d="M50% 24% L82% 54% H72% V82% H28% V54% H18% Z" fill="rgba(255,255,255,.4)"/>',gear:'<circle cx="50%" cy="52%" r="24%" fill="none" stroke="rgba(255,255,255,.85)" stroke-width="9" stroke-dasharray="14 10"/><circle cx="50%" cy="52%" r="8%" fill="rgba(255,255,255,.85)"/>',globe:'<circle cx="50%" cy="52%" r="29%" fill="none" stroke="rgba(255,255,255,.85)" stroke-width="3"/><ellipse cx="50%" cy="52%" rx="13%" ry="29%" fill="none" stroke="rgba(255,255,255,.6)" stroke-width="2"/><line x1="21%" y1="52%" x2="79%" y2="52%" stroke="rgba(255,255,255,.6)" stroke-width="2"/>',car:'<path d="M14% 66% L24% 50% Q50% 36% 74% 50% L88% 62% V72% H14% Z" fill="rgba(255,255,255,.42)"/><circle cx="30%" cy="73%" r="6%" fill="#111"/><circle cx="72%" cy="73%" r="6%" fill="#111"/>'};
-return `<div class="visual" role="img" aria-label="${esc(label)}" style="--vis:${t.vis}"><svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">${shapes[t.glyph]||shapes.bag}</svg><span class="cap">${esc(t.no)} · ${esc(t.en)}</span></div>`}
+function imgNum(t){return t.id.slice(1).padStart(2,"0")}
+function imgSrc(t,kind){return `templates-img/t${imgNum(t)}-${kind}.jpg`}
+function visual(t,label,kind){kind=kind||"hero";return `<div class="visual"><img src="${imgSrc(t,kind)}" alt="${esc(label)}" loading="lazy" decoding="async"><span class="cap">${esc(t.no)} \u00b7 ${esc(t.en)}</span></div>`}
+const CS={
+t1:{hours:"Tue\u2013Sun 08:00\u201322:30 \u00b7 Kitchen closes 21:30",cred:"Food hygiene rated \u00b7 Allergens listed on every menu",area:"Walk-ins at the counter \u00b7 Bookings for parties of 6+",contact:"Call to book, message for events, or reserve online."},
+t2:{hours:"Mon\u2013Sat 09:00\u201320:00 \u00b7 Sun 10:00\u201318:00",cred:"Licensed therapists \u00b7 Patch test offered before first facial",area:"Gift cards by email or in store",contact:"Book online, call the front desk, or message us for group bookings."},
+t3:{hours:"Mon\u2013Fri 07:30\u201318:00 \u00b7 Emergency call-out 24/7",cred:"Licensed and insured \u00b7 Written quotes and staged payments",area:"Serving the metro area within 25 miles",contact:"Request a quote online, call for emergencies, send photos for a faster estimate."},
+t4:{hours:"Online store open 24/7 \u00b7 Support Mon\u2013Fri 09:00\u201317:00",cred:"Secure checkout \u00b7 60-day returns with prepaid label",area:"Nationwide tracked delivery, free over $60",contact:"Message support for sizing, orders and returns."},
+t5:{hours:"Mon\u2013Fri 09:00\u201317:30 \u00b7 Consultations by appointment",cred:"Named, credentialed advisors \u00b7 Fixed-fee menu in writing",area:"In person or video call, nationwide",contact:"Book an intro call, email documents securely, or message the office."},
+t6:{hours:"Mon\u2013Fri 08:00\u201319:00 \u00b7 Sat 09:00\u201314:00",cred:"Licensed clinicians \u00b7 Insurance verified before your visit",area:"Same-day emergency slots held each morning",contact:"Book online, call for emergencies, message for insurance questions."},
+t7:{hours:"Mon\u2013Fri 05:30\u201321:30 \u00b7 Weekends 08:00\u201318:00",cred:"Certified coaches \u00b7 Class cap 12, form checked every session",area:"Trial week with no auto-charge afterwards",contact:"Book in the app, call the studio, or message a coach."},
+t8:{hours:"Mon\u2013Sat 09:00\u201318:00 \u00b7 Viewings by appointment",cred:"Licensed agents \u00b7 Fees stated in the contract, no sale no fee",area:"Local area specialists \u00b7 Sold-price evidence shown",contact:"Request a valuation, book a viewing, or call the office."},
+t9:{hours:"Mon\u2013Fri 08:00\u201318:00 \u00b7 Sat 09:00\u201315:00",cred:"Certified technicians \u00b7 12-month parts and labour warranty",area:"Courtesy car and while-you-wait slots",contact:"Book online, call the workshop, approval by phone before extra work."},
+t10:{hours:"Online store open 24/7 \u00b7 US support Mon\u2013Fri",cred:"Duties calculated at checkout \u00b7 30-day US returns",area:"US warehouse dispatch, tracked 3\u20135 working days",contact:"Message US support for orders, returns and wholesale."},
+t11:{hours:"Atelier visits by appointment \u00b7 Support Mon\u2013Fri",cred:"Numbered pieces \u00b7 Lifetime repair service, quoted in advance",area:"Made to order in 3\u20134 weeks, insured delivery",contact:"Message the atelier for hide selection, repairs and commissions."},
+t12:{hours:"Studio Mon\u2013Sat 10:00\u201318:00 \u00b7 Test drives by appointment",cred:"5-year vehicle warranty \u00b7 8-year battery warranty",area:"Home delivery with 60-minute handover",contact:"Reserve online, book a test drive, or call the studio."}};
+function trustHtml(t){const c=CS[t.id];return `<section class="blk"><h2>Talk to a real person</h2><div class="trust">
+<div class="box"><h3>Customer care</h3><p>${esc(c.contact)}</p><p style="margin-top:8px"><strong>Replies within one business day.</strong></p><div class="csbar"><a class="btn solid" href="#/${t.id}/pdp">Book / enquire</a><a class="btn" href="#/">All templates</a></div></div>
+<div class="box"><h3>Opening hours</h3><p>${esc(c.hours)}</p><p style="margin-top:8px">${esc(c.area)}</p></div>
+<div class="box"><h3>Credentials & policies</h3><p>${esc(c.cred)}</p><p style="margin-top:8px">Prices, cancellation and returns or service terms are stated before you commit.</p></div>
+</div><p class="sample-note">Sample customer-care content for this template \u2014 replace with the business's real hours, credentials and contact channels at launch.</p></section>
+<section class="blk"><h2>What customers say</h2><div class="reviews">
+<article class="review"><div class="stars" aria-label="5 out of 5 stars">\u2605\u2605\u2605\u2605\u2605</div><p>\u201cBooked in two minutes and everything was exactly as described. Clear prices, no surprises.\u201d</p><small>Sample review \u00b7 Maya R.</small></article>
+<article class="review"><div class="stars" aria-label="5 out of 5 stars">\u2605\u2605\u2605\u2605\u2605</div><p>\u201cThey replied the same day, explained the options properly, and the quality matched the photos.\u201d</p><small>Sample review \u00b7 Daniel K.</small></article>
+<article class="review"><div class="stars" aria-label="5 out of 5 stars">\u2605\u2605\u2605\u2605\u2605</div><p>\u201cProfessional from first message to follow-up. I would recommend them to neighbours.\u201d</p><small>Sample review \u00b7 Priya S.</small></article>
+</div></section>`}
+function stripHtml(t){return `<section class="blk" style="padding-bottom:8px"><div class="strip">
+<figure><img src="${imgSrc(t,"hero")}" alt="${esc(t.en)} photography" loading="lazy" decoding="async"><figcaption>${esc(t.en)}</figcaption></figure>
+<figure><img src="${imgSrc(t,"pdp")}" alt="${esc(t.pdp.name)} photography" loading="lazy" decoding="async"><figcaption>${esc(t.pdp.name)}</figcaption></figure>
+</div></section>`}
 function theme(t){return `--bg:${t.bg};--ink:${t.ink};--acc:${t.acc};--acc2:${t.acc2||t.acc};--card:${t.card};--line:${t.line};--onacc:${t.onacc};--rad:${t.rad};--font:${t.font};--display:${t.display};--vis:${t.vis}`}
 function gallery(filter){
 cleanup();document.title="Zero — 12 Website Templates";
 const tiers=["All","Simple","Professional","Commerce","Premium Scroll"];
 const list=T.filter(t=>!filter||filter==="All"||t.tier===filter);
 main.innerHTML=`<div class="wrap"><div class="gal-hero"><h1>12 templates.<br>Simple to cinematic.</h1>
-<p>Twelve industries, each with a landing page and a product or service detail page (PDP). T1–T4 simple and fast, T5–T8 professional and trust-led, T9–T10 commerce, T11–T12 premium scroll-animated — the $2,000–5,000 agency form, inside Zero Launch / Store scope.</p>
+<p>Twelve industries with real photography on every card, landing page and PDP, each with a landing page and a product or service detail page (PDP). T1–T4 simple and fast, T5–T8 professional and trust-led, T9–T10 commerce, T11–T12 premium scroll-animated — the $2,000–5,000 agency form, inside Zero Launch / Store scope.</p>
 <p class="price-note">Zero plans: Free Starter $0 · Launch US$2,900 · Store US$4,500 · Care US$149/mo · SEO from $950/mo · GEO from $600/mo. Premium scroll templates are a design tier, not a separate price. No outcome guarantees.</p></div>
 <div class="filters" role="group" aria-label="Filter by tier">${tiers.map(x=>`<button data-f="${x}" aria-pressed="${(filter||"All")===x}">${x==="All"?"All 12":x}</button>`).join("")}</div>
 <div class="grid">${list.map(t=>`<article class="card"><div class="thumb">${visual(t,t.en+" template preview")}</div><div class="body">
@@ -127,11 +181,12 @@ main.innerHTML=`<div class="wrap"><div class="gal-hero"><h1>12 templates.<br>Sim
 main.querySelectorAll("[data-f]").forEach(b=>b.onclick=()=>gallery(b.dataset.f));
 }
 function itemsHtml(t){
-if(t.arch==="menu")return `<div class="menu-list">${t.items.map(i=>`<div class="row"><div><strong>${esc(i[0])}</strong><br><small>${esc(i[2])}</small></div><strong>${esc(i[1])}</strong></div>`).join("")}</div>`;
-return `<div class="items">${t.items.map(i=>`<article class="item"><h3>${esc(i[0])}</h3><div class="pr">${esc(i[1])}</div><p>${esc(i[2])}</p></article>`).join("")}</div>`}
-function landingBody(t){return `<div class="in">
+if(t.arch==="menu")return `<div class="menu-photo"><img src="${imgSrc(t,"pdp")}" alt="${esc(t.pdp.name)}" loading="lazy" decoding="async"></div><div class="menu-list">${t.items.map(i=>`<div class="row"><div><strong>${esc(i[0])}</strong><br><small>${esc(i[2])}</small></div><strong>${esc(i[1])}</strong></div>`).join("")}</div>`;
+return `<div class="items">${t.items.map((i,n)=>`<article class="item"><img src="${imgSrc(t,n%2?"pdp":"hero")}" alt="${esc(i[0])} at ${esc(t.en)}" loading="lazy" decoding="async" style="object-position:${["center","center 30%","center 70%","center"][n%4]}"><div class="pad"><h3>${esc(i[0])}</h3><div class="pr">${esc(i[1])}</div><p>${esc(i[2])}</p></div></article>`).join("")}</div>`}
+function landingBody(t){return `<div class="in">${stripHtml(t)}
 <section class="blk"><h2>${t.tier==="Commerce"||t.tier==="Premium Scroll"?"The collection":"Services & prices"}</h2>${itemsHtml(t)}</section>
 <section class="blk"><h2>How it works</h2><div class="steps">${t.steps.map((s,i)=>`<div class="step"><strong>${i+1}. ${esc(s[0])}</strong><p>${esc(s[1])}</p></div>`).join("")}</div></section>
+${trustHtml(t)}
 <section class="blk"><h2>Questions, answered</h2>${t.faq.map(f=>`<details><summary>${esc(f[0])}</summary><p>${esc(f[1])}</p></details>`).join("")}</section>
 <div class="cta-band"><h2>${esc(t.cta)}</h2><p>${esc(t.pos)}</p><a class="btn" style="background:var(--bg);color:var(--ink)" href="#/${t.id}/pdp">See the detail page PDP</a> <a class="btn" href="#/">All templates</a></div></div>`}
 function landing(t){
@@ -149,7 +204,12 @@ function pdp(t){
 cleanup();document.title=`${t.no} ${t.pdp.name} — PDP · Zero`;const p=t.pdp;
 main.innerHTML=`<div class="page arch-${t.arch==="premium"?"split":t.arch}" style="${theme(t)}"><div class="in">
 <nav class="crumbs" aria-label="Breadcrumb"><a href="#/">← All templates</a> · <a href="#/${t.id}/landing">${t.no} ${esc(t.en)} landing</a> · PDP</nav>
-<div class="pdp"><div>${visual(t,p.name)}<div class="thumbs" aria-hidden="true"><div></div><div></div><div></div></div></div>
+<div class="pdp"><div><div class="pdp-main"><img id="pdpMain" src="${imgSrc(t,"pdp")}" alt="${esc(p.name)} product photo" decoding="async"></div>
+<div class="thumbs" role="group" aria-label="Product photos">
+<button data-src="${imgSrc(t,"pdp")}" data-pos="center" aria-pressed="true" aria-label="Main product photo"><img src="${imgSrc(t,"pdp")}" alt=""></button>
+<button data-src="${imgSrc(t,"hero")}" data-pos="center" aria-pressed="false" aria-label="In context photo"><img src="${imgSrc(t,"hero")}" alt="" loading="lazy"></button>
+<button data-src="${imgSrc(t,"pdp")}" data-pos="center 25%" aria-pressed="false" aria-label="Detail photo"><img src="${imgSrc(t,"pdp")}" alt="" loading="lazy" style="object-position:center 25%"></button>
+</div><p class="sample-note">Photography shown is template sample imagery \u2014 replace with the business's real product and service photos at launch.</p></div>
 <div><span class="tag">${t.tier} · ${esc(t.plat)}</span><h1>${esc(p.name)}</h1>
 <div class="price">${esc(p.price)}</div><p>${esc(p.unit)}</p>
 <div class="opts" role="group" aria-label="Options">${p.opts.map((o,i)=>`<button aria-pressed="${i===0}">${esc(o)}</button>`).join("")}</div>
@@ -158,6 +218,7 @@ main.innerHTML=`<div class="page arch-${t.arch==="premium"?"split":t.arch}" styl
 <p><small>Demo PDP for the ${t.no} template. Prices are sample content for this industry, not Zero plan pricing. Related: <strong>${esc(p.rel)}</strong>.</small></p>
 </div></div></div>${landingBody(t)}</div>`;
 main.querySelectorAll(".opts button").forEach(b=>b.onclick=()=>{main.querySelectorAll(".opts button").forEach(x=>x.setAttribute("aria-pressed","false"));b.setAttribute("aria-pressed","true")});
+main.querySelectorAll(".thumbs button").forEach(b=>b.onclick=()=>{const m=$("#pdpMain");m.src=b.dataset.src;m.style.objectPosition=b.dataset.pos;main.querySelectorAll(".thumbs button").forEach(x=>x.setAttribute("aria-pressed","false"));b.setAttribute("aria-pressed","true")});
 window.scrollTo(0,0);
 }
 function premium(t){
