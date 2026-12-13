@@ -82,6 +82,12 @@ tailwind.config = { theme: { extend: { colors: { sprout: '#35c87a', sproutdark: 
   /* Orange Free button (links to free-starter page, translates with language menu) */
   .free-btn{flex-shrink:0;white-space:nowrap;display:inline-block;background:#ff7a1a;color:#fff;font-weight:900;padding:9px 20px;border-radius:999px;text-decoration:none;font-size:14px;letter-spacing:.02em;box-shadow:0 4px 18px rgba(255,122,26,.45);transition:transform .2s ease,box-shadow .2s ease}
   .free-btn:hover{transform:translateY(-2px);box-shadow:0 8px 24px rgba(255,122,26,.6)}
+  .page-hero{position:relative;border-radius:22px;overflow:hidden;margin-bottom:36px;min-height:340px;display:flex;align-items:center}
+  .page-hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center}
+  .page-hero::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(6,19,11,.82) 0%,rgba(6,19,11,.45) 48%,rgba(6,19,11,0) 75%)}
+  .page-hero .copy{position:relative;z-index:2;padding:44px;max-width:620px}
+  .page-hero h2{font-size:clamp(32px,4.5vw,52px);line-height:1.05;letter-spacing:-.02em}
+  @media(max-width:760px){.page-hero{min-height:280px}.page-hero .copy{padding:28px}}
 </style>
 </head>
 <body>
@@ -155,9 +161,11 @@ tailwind.config = { theme: { extend: { colors: { sprout: '#35c87a', sproutdark: 
 <!-- ========== 2. Services 服務 ========== -->
 <section id="services" class="page">
   <div class="max-w-6xl mx-auto px-5 py-12">
+    <div class="page-hero reveal"><img src="services-hero.jpg" alt="Design studio desk with a storefront website on screen, a growing plant and blueprints"><div class="copy">
     <p class="tag reveal">Services</p>
     <h2 class="text-4xl font-black mt-2 reveal">What we build, then what we grow</h2>
     <p class="muted mt-2 reveal">Two layers, kept separate. Layer 1 is this Zero operating site. Layer 2 is your delivered site — WordPress or Shopify, in your own name, 100% yours.</p>
+    </div></div>
     <div class="grid md:grid-cols-2 gap-4 mt-8">
       <div class="glass card p-6 reveal"><span class="tag">One-time · WordPress</span><h3 class="font-bold text-xl mt-2">Launch — US$2,900 one-time</h3><p class="muted text-sm mt-2">5–8 pages · Responsive · Basic SEO · GA4 · Contact form · 2 revision rounds · 30 days post-launch support. For service businesses: restaurants, salons, contractors, clinics, studios, agencies, real estate, auto repair.</p></div>
       <div class="glass card p-6 reveal"><span class="tag">One-time · Shopify</span><h3 class="font-bold text-xl mt-2">Store — US$4,500 one-time</h3><p class="muted text-sm mt-2">Up to 30 products set up · Payment / tax / shipping configuration · Basic SEO · GA4 · 2 revision rounds · Launch support. Client pays Shopify plan fees and card fees separately.</p></div>
@@ -199,8 +207,10 @@ tailwind.config = { theme: { extend: { colors: { sprout: '#35c87a', sproutdark: 
 <!-- 定價表：絕對不能改動數字；排除項必須寫清楚 -->
 <section id="pricing" class="page">
   <div class="max-w-6xl mx-auto px-5 py-12">
+    <div class="page-hero reveal"><img src="pricing-hero.jpg" alt="Three transparent glass steps lit in emerald green, rising left to right"><div class="copy">
     <p class="tag reveal">Pricing · USD only</p>
     <h2 class="text-4xl font-black mt-2 reveal">Clear prices. Clear scope. No hidden build fees.</h2>
+    </div></div>
     <h3 class="text-2xl font-bold mt-8 reveal">One-time builds (acquisition)</h3>
     <div class="overflow-x-auto mt-4 reveal"><table>
       <tr><th>Package</th><th>Price</th><th>Included</th><th>Excluded / client pays separately</th></tr>
@@ -239,8 +249,10 @@ tailwind.config = { theme: { extend: { colors: { sprout: '#35c87a', sproutdark: 
 <!-- 免責與鐵則：必須完整出現，不能刪減 -->
 <section id="faq" class="page">
   <div class="max-w-6xl mx-auto px-5 py-12">
+    <div class="page-hero reveal"><img src="faq-hero.jpg" alt="Glowing speech-bubble light panels on a dark wall, one answered in warm white"><div class="copy">
     <p class="tag reveal">FAQ &amp; Disclaimer</p>
     <h2 class="text-4xl font-black mt-2 reveal">Questions, answered plainly</h2>
+    </div></div>
     <div class="space-y-4 mt-8">
       <div class="glass p-5 reveal"><h3 class="font-bold">Iron rule 1 — What is fixed in a build package?</h3><p class="muted text-sm mt-1">Page count, revision rounds, and support period are fixed in the contract: Launch 5–8 pages, 2 revision rounds, 30 days support; Store up to 30 products, 2 revision rounds, launch support. Beyond scope is quoted separately. There is no bottomless scope.</p></div>
       <div class="glass p-5 reveal"><h3 class="font-bold">Iron rule 2 — What do you promise?</h3><p class="muted text-sm mt-1">We promise work delivery only: the listed build work, the listed monthly SEO/GEO work, and monthly reporting. We never promise third-party approval, Google rankings, AI citations, or revenue results — for SEO/GEO or for overseas consultation.</p></div>
