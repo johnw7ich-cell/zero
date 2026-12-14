@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Pro Shop — Brand-Upgrade Templates for Export Products | ZERO.</title>
-<meta name="description" content="24 cinematic brand-upgrade templates for manufacturers and exporters: fashion, handbags, luxury goods, toys, diecast and more. Factory to brand, inside Zero Launch / Store scope.">
+<meta name="description" content="25 cinematic brand-upgrade templates for manufacturers and exporters: fashion, handbags, luxury goods, toys, diecast, baby strollers and more. Factory to brand, inside Zero Launch / Store scope.">
 <link rel="canonical" href="https://zero.supanovo.com/pro-shop.html">
 <style>
 *{box-sizing:border-box}html{scroll-behavior:smooth}
@@ -94,6 +94,20 @@ table.specs th,table.specs td{border:1px solid rgba(127,127,127,.3);padding:10px
 /* motion trail ghosts */
 .ghost{position:absolute;border-radius:50%;pointer-events:none;z-index:2;filter:blur(6px)}
 .fx-note{font-size:13px;opacity:.75;margin-top:10px}
+.combo-tags{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
+.combo-tags .tag{margin-bottom:0}
+.why{border-left:3px solid var(--acc);padding:6px 0 6px 20px;max-width:760px}
+.why .sample{margin-bottom:6px}
+.recipe{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 4px}
+.recipe span{border:1px solid rgba(127,127,127,.45);border-radius:999px;padding:7px 13px;font-size:13px;font-weight:700}
+.motion-band{position:relative;height:340px;border-radius:22px;overflow:hidden;background:var(--surface);border:1px solid rgba(127,127,127,.3)}
+.motion-band .band-copy{position:relative;z-index:3;pointer-events:none;padding:28px;max-width:520px}
+.motion-band h4{font-size:clamp(24px,3.4vw,36px);margin:0 0 8px;letter-spacing:-.02em}
+.vid-slot{position:relative;border-radius:22px;overflow:hidden;border:1px solid rgba(127,127,127,.3);min-height:340px;display:flex;align-items:flex-end;padding:30px;background:radial-gradient(120% 140% at 15% 0%,color-mix(in srgb,var(--acc) 34%,transparent),transparent 55%),linear-gradient(135deg,var(--surface),rgba(0,0,0,.35))}
+.vid-slot video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.vid-slot .vcopy{position:relative;z-index:2;max-width:640px}
+.vid-slot h4{font-size:clamp(24px,3.4vw,36px);margin:10px 0 8px;letter-spacing:-.02em}
+.play{display:inline-flex;align-items:center;justify-content:center;width:64px;height:64px;border-radius:50%;background:var(--acc);color:#0a120e;font-size:24px;font-weight:900}
 /* layered workflow + offers (gallery) */
 .gal-sec{padding:8px 0 56px}
 .gal-sec h2{font-size:clamp(30px,4.5vw,48px);letter-spacing:-.025em;margin:0 0 12px;line-height:1.08}
@@ -174,8 +188,40 @@ const P=[
 {id:"p21",ind:"Consumer Electronics",brand:"Nova Audio",fx:"particle",bg:"#0a0d14",ink:"#e9edf6",acc:"#5f8cff",surf:"rgba(255,255,255,.05)",head:"Drivers tuned in our anechoic chamber.",angle:"An audio OEM factory with its own hi-fi brand.",sub:"Custom drivers, published frequency-response curves and firmware updates for five years — engineering as marketing.",prod:"Wireless Earbuds Pro",price:"$129",opts:["Graphite","White","Navy"],specs:[["Driver","11 mm custom dynamic"],["Battery","36 h with case"],["Codec","LDAC + AAC"],["Warranty","2 years, battery included"]],story:"We tuned earbuds for global brands for a decade. Nova Audio publishes the curves and signs the case."},
 {id:"p22",ind:"E-Bikes",brand:"Volt City",fx:"motion",bg:"#0c1013",ink:"#eaf2f4",acc:"#37d0c4",surf:"rgba(255,255,255,.05)",head:"Torque you feel. Service you can reach.",angle:"An e-bike factory selling direct with local service partners.",sub:"Mid-drive motor, removable battery and a service network map before checkout — the factory answers your emails.",prod:"City E-Bike — 250 W",price:"$1,499",opts:["S","M","L"],specs:[["Motor","Mid-drive, 70 Nm"],["Range","Up to 110 km"],["Battery","Removable, 504 Wh"],["Service","Partner network + parts 8 years"]],story:"Our frames and motors powered other brands' city bikes. Volt City rides under the factory's name."},
 {id:"p23",ind:"Musical Instruments",brand:"Cedar & String",fx:"motion",bg:"#130e08",ink:"#f5ecdd",acc:"#e0a458",surf:"rgba(255,255,255,.05)",head:"Solid cedar. Hand-voiced. Workshop price.",angle:"A guitar workshop selling its own instruments direct.",sub:"Solid tonewoods, individual setup photos and a sound sample of your exact guitar before it ships.",prod:"Acoustic Guitar — Cedar",price:"$549",opts:["Natural","Sunburst","Left-handed"],specs:[["Top","Solid cedar"],["Back/sides","Solid mahogany"],["Setup","Hand-finished, photo report"],["Trial","45 days, free return"]],story:"Our workshop built guitars for famous headstocks. Cedar & String puts the luthier's name inside the soundhole."},
-{id:"p24",ind:"Stationery & Gifts",brand:"Paper Atelier",fx:"textfill",bg:"#12100c",ink:"#f4efe3",acc:"#d9b84a",surf:"rgba(255,255,255,.05)",head:"Fountain-pen friendly. Factory-direct.",angle:"A paper-goods factory's giftable own brand.",sub:"Lay-flat binding, 100 gsm paper tested with fountain pens, and gift wrapping by the people who bound the book.",prod:"Notebook Duo — A5",price:"$28",opts:["Dot grid","Lined","Blank"],specs:[["Paper","100 gsm, fountain-pen tested"],["Binding","Lay-flat sewn"],["Pages","192 per notebook"],["Gift","Wrap + handwritten card free"]],story:"We bound notebooks for museum shops worldwide. Paper Atelier is our own shelf in the stationery aisle."}
+{id:"p24",ind:"Stationery & Gifts",brand:"Paper Atelier",fx:"textfill",bg:"#12100c",ink:"#f4efe3",acc:"#d9b84a",surf:"rgba(255,255,255,.05)",head:"Fountain-pen friendly. Factory-direct.",angle:"A paper-goods factory's giftable own brand.",sub:"Lay-flat binding, 100 gsm paper tested with fountain pens, and gift wrapping by the people who bound the book.",prod:"Notebook Duo — A5",price:"$28",opts:["Dot grid","Lined","Blank"],specs:[["Paper","100 gsm, fountain-pen tested"],["Binding","Lay-flat sewn"],["Pages","192 per notebook"],["Gift","Wrap + handwritten card free"]],story:"We bound notebooks for museum shops worldwide. Paper Atelier is our own shelf in the stationery aisle."},
+{id:"p25",ind:"Baby Strollers",brand:"Glide & Grow",fx:"wind",bg:"#101410",ink:"#eef4ec",acc:"#9fc48a",surf:"rgba(255,255,255,.05)",head:"One-hand fold. All-day glide.",angle:"A stroller factory earning parent trust under its own name.",sub:"Suspension tuned for cobblestones and sleeping babies, fabrics tested to published standards, spare wheels and fabrics stocked for years — direct from the factory that builds for famous nursery brands.",prod:"City Stroller — Sage",price:"$449",opts:["Sage","Stone","Charcoal"],specs:[["Fold","One-hand, stands folded"],["Weight","9.8 kg, birth to 22 kg"],["Safety","EN 1888 reports published"],["Warranty","5 years, parts stocked"]],story:"Our factory has built strollers for nursery brands on three continents. Glide & Grow is the one we push our own babies in."}
 ];
+
+const VID={"360":"360\u00b0 turntable","one":"One-take intro","three":"Three.js viewer"};
+const COMBO={
+p1:{h:"wind",m:"particle",s:"textfill",v:"one",why:"Fashion is movement and drape, so the hero breathes with a wind flow-field over the garment photo. Particle threads in the motion band echo stitching and weave, a text-fill manifesto carries the label story, and a one-take runway walk sells fit better than any spec table."},
+p2:{h:"displace",m:"particle",s:"stack",v:"360",why:"Leather sells on sheen and hand-feel: displacement refraction makes the hero surface feel alive under the cursor. Stacking chapters mirror hide, cut, stitch and finish, while a 360\u00b0 turntable lets buyers inspect edges and hardware like they would in the workshop."},
+p3:{h:"displace",m:"particle",s:"stack",v:"360",why:"Precision luxury needs restraint with one jewel-like interaction \u2014 displacement light-play over the dial. Stacking sections build heritage chapter by chapter, and a 360\u00b0 turntable is non-negotiable: collectors buy case finishing they can rotate and inspect."},
+p4:{h:"pixel",m:"wind",s:"hscroll",v:"one",why:"Toys are play, so the page plays back: a pixel-wipe reveal feels like building blocks assembling. A gentle wind band keeps it light, horizontal scroll turns the range into a shelf to browse, and a one-take film shows small hands actually stacking."},
+p5:{h:"pixel",m:"particle",s:"stack",v:"360",why:"Diecast is collectible detail. Pixel wipe reveals the model like a display case opening, particles suggest precision engineering, stacking chapters cover tooling and edition numbering, and 360\u00b0 rotation is how collectors check panel gaps and paint."},
+p6:{h:"displace",m:"particle",s:"textfill",v:"360",why:"Jewelry is light. Displacement gives the hero a liquid sparkle, drifting particles read as dust in a sunbeam, and a slow text-fill line suits a maison voice. A 360\u00b0 turntable shows setting and profile from every angle before a high-value purchase."},
+p7:{h:"wind",m:"motion",s:"hscroll",v:"one",why:"Sunglasses live outdoors in moving air and light: wind sim over the hero, a motion-blur trail for summer energy, and a horizontal scroll of colourways like a shop wall. A one-take beach walk shows fit on a real face in real sun."},
+p8:{h:"motion",m:"wind",s:"hscroll",v:"one",why:"Speed is the product. Motion-blur trails make the hero feel fast before a word is read, wind streaks reinforce airflow, and horizontal scroll mimics the race course passing by. A one-take track film proves the carbon plate at pace."},
+p9:{h:"particle",m:"wind",s:"textfill",v:"one",why:"Perfume is invisible, so particles make scent visible \u2014 notes dispersing and reforming as the brand name. A soft wind band carries the dry-down story, text fill slows the reader to maison pace, and a one-take film moves from ingredients to bottle."},
+p10:{h:"displace",m:"wind",s:"stack",v:"one",why:"Skincare is texture and trust. Displacement gives a gel-like, clinical-yet-sensual hero, stacking chapters present formula, testing and batch transparency in order, and a one-take lab-to-shelf film proves the GMP story."},
+p11:{h:"wind",m:"particle",s:"stack",v:"one",why:"Furniture needs calm and scale. A barely-there wind drift keeps the room alive without shouting, stacking sections layer materials, joinery and warranty, and a one-take room walk shows proportions no dimension table can."},
+p12:{h:"particle",m:"wind",s:"textfill",v:"three",why:"Lighting is particles of light, so the hero literally is. A Three.js viewer lets buyers dim and warm the lamp in 3D \u2014 the one product where interactive light beats film \u2014 while text fill carries the design philosophy at reading pace."},
+p13:{h:"wind",m:"particle",s:"stack",v:"one",why:"Cookware sells through heat and craft: rising wind streaks read as steam over the hero, stacking chapters cover casting, seasoning and lifetime warranty, and a one-take kitchen film goes from raw ingredients to the table."},
+p14:{h:"displace",m:"wind",s:"hscroll",v:"360",why:"Ceramics is glaze. Displacement makes the hero surface feel wet and hand-finished, horizontal scroll sets the table piece by piece, and a 360\u00b0 turntable shows the reactive glaze variation that makes each piece one of one."},
+p15:{h:"grass",m:"wind",s:"textfill",v:"one",why:"Tea and coffee are landscape. GPU grass puts the estate under the visitor\u2019s cursor, wind carries altitude and freshness, and text fill tells the harvest story slowly. A one-take film walks from field to cup without a cut."},
+p16:{h:"particle",m:"wind",s:"textfill",v:"360",why:"Wine is patience and occasion. Rising particles suggest bubbles and cellar dust, a text-fill vintage manifesto rewards slow scrolling, and a 360\u00b0 bottle turntable shows label, capsule and punt \u2014 the details collectors check."},
+p17:{h:"motion",m:"wind",s:"hscroll",v:"one",why:"Luggage is travel in motion: blur trails and wind give the hero departure energy, horizontal scroll is the journey itself \u2014 airport, street, hotel \u2014 and a one-take film follows the case through a real trip, drops included."},
+p18:{h:"wind",m:"particle",s:"stack",v:"one",why:"Baby products must feel soft and safe above all. The gentlest wind flow and slow particles keep the page calm, stacking chapters present certification and fabric tracing in reassuring order, and a one-take film shows dressing a real, wriggling baby."},
+p19:{h:"grass",m:"motion",s:"hscroll",v:"one",why:"Pets live outdoors and in motion: GPU grass under the hero, a playful motion trail in the band, and a horizontal scroll of the range like a park path. A one-take film with the factory dogs proves durability better than claims."},
+p20:{h:"grass",m:"wind",s:"stack",v:"one",why:"Outdoor gear earns trust in terrain. Interactive grass and mountain wind set the scene, stacking chapters layer fabric, frame and lifetime repairs, and a one-take summit film shows the pack where it is actually used."},
+p21:{h:"particle",m:"motion",s:"hscroll",v:"three",why:"Electronics buyers love engineering theatre: particle morph turns sound into form, motion trails add energy, and a Three.js viewer lets them rotate the product and tap hotspots \u2014 interactive inspection suits gadgets better than film alone."},
+p22:{h:"motion",m:"wind",s:"textfill",v:"one",why:"An e-bike is urban speed with ease. Motion blur and wind streaks sell the glide, a bold text-fill line states range and torque, and a one-take city ride \u2014 hill, traffic, caf\u00e9 stop \u2014 answers every commuter question in ten seconds."},
+p23:{h:"motion",m:"particle",s:"stack",v:"one",why:"Instruments are performance. Motion trails echo strumming hands, particles drift like rosin dust in stage light, stacking chapters cover tonewood and hand-voicing, and a one-take performance film is the only honest sound demo."},
+p24:{h:"wind",m:"particle",s:"textfill",v:"one",why:"Stationery is paper and quiet ritual: wind lifts the hero like turning pages, slow particles suggest ink and dust motes, and text fill is literally the product \u2014 words appearing as you scroll. A one-take desk film ends on the first written line."},
+p25:{h:"wind",m:"particle",s:"hscroll",v:"one",why:"A stroller must feel like a smooth glide and total safety. The softest wind flow suggests effortless pushing without waking the baby, horizontal scroll walks through the one-hand fold sequence step by step, and a one-take parent-POV film \u2014 pavement, kerb, caf\u00e9 door, fold \u2014 proves daily life with it."}
+};
+function combo(p){return COMBO[p.id];}
+function comboTags(p){const c=combo(p);return [FX[c.h],FX[c.m],FX[c.s],VID[c.v]];}
 const img=n=>"proshop-img/p"+String(n).padStart(2,"0")+".jpg";
 const main=document.getElementById("main");
 const reduced=matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -184,14 +230,14 @@ function cleanup(){cleanups.forEach(f=>{try{f()}catch(e){}});cleanups=[];}
 function esc(s){return s.replace(/&/g,"&amp;").replace(/</g,"&lt;");}
 function gallery(filter){
  cleanup();
- const chips=["all",...Object.keys(FX)].map(k=>'<button class="chip" data-f="'+k+'" aria-pressed="'+((filter||"all")===k)+'">'+(k==="all"?"All 24":FX[k])+"</button>").join("");
- const cards=P.filter(p=>!filter||filter==="all"||p.fx===filter).map((p,i)=>{
+ const chips=["all",...Object.keys(FX)].map(k=>'<button class="chip" data-f="'+k+'" aria-pressed="'+((filter||"all")===k)+'">'+(k==="all"?"All 25":FX[k])+"</button>").join("");
+ const cards=P.filter(p=>!filter||filter==="all"||[combo(p).h,combo(p).m,combo(p).s].includes(filter)).map((p,i)=>{
   const n=P.indexOf(p)+1;
-  return '<a class="card" href="#/'+p.id+'"><img src="'+img(n)+'" alt="'+esc(p.ind)+' product photography — '+esc(p.brand)+'" '+(n>6?'loading="lazy"':'')+'><div class="pad"><span class="tag">'+FX[p.fx]+'</span><h3>'+p.ind+"</h3><p>"+esc(p.angle)+"</p></div></a>";
+  return '<a class="card" href="#/'+p.id+'"><img src="'+img(n)+'" alt="'+esc(p.ind)+' product photography — '+esc(p.brand)+'" '+(n>6?'loading="lazy"':'')+'><div class="pad"><div class="combo-tags">'+comboTags(p).map(t=>'<span class="tag">'+t+'</span>').join("")+'</div><h3>'+p.ind+"</h3><p>"+esc(p.angle)+"</p></div></a>";
  }).join("");
  main.innerHTML='<div class="wrap"><div class="hero-top"><div class="kicker">Pro Shop · Factory → Brand</div>'
  +"<h1>Your factory made it.<br>Now your brand sells it.</h1>"
- +'<p class="lede">24 cinematic brand-upgrade templates for manufacturers and exporters — fashion, handbags, luxury goods, toys, diecast and 19 more product industries. Each template pairs real product photography with one signature website effect: particle morph, wind sim, GPU grass, pixel wipe, motion blur, displacement, stacking sections, horizontal scroll or text fill. One accent colour, two quiet layers, big editorial type.</p>'
+ +'<p class="lede">25 cinematic brand-upgrade templates for manufacturers and exporters — fashion, handbags, luxury goods, toys, diecast, baby strollers and 19 more product industries. Effects are never used alone: each template layers a hero effect over real product photography, a motion band, a scroll effect and a 360° / one-take / Three.js video layer — combined to match the character of the product. One accent colour, two quiet layers, big editorial type.</p>'
  +'<div class="price-strip">Inside Zero scope — no separate template price. <strong>Free Starter $0 · Launch US$2,900 · Store US$4,500</strong> · Care US$149/mo · SEO from $950/mo · GEO from $600/mo. No outcome guarantees.</div>'
  +'<div class="filters" role="group" aria-label="Filter by effect">'+chips+"</div>"
  +'<div class="grid">'+cards+"</div>"
@@ -214,7 +260,7 @@ function gallery(filter){
  +'<section class="gal-sec" aria-labelledby="offers-h"><div class="kicker">Three ways to get it</div><h2 id="offers-h">Buy the prompts, subscribe to the library, or we build it.</h2>'
  +'<p class="sub2">Same layered workflow, three levels of help. No outcome guarantees on any tier — no promised rankings, citations or revenue.</p>'
  +'<div class="offers">'
- +'<div class="offer"><h3>Prompt Workflow Pack</h3><div class="op">US$99 <small>one-time</small></div>For owners who build with their own AI agent.<ul><li>Layered workflow, step by step</li><li>Gemini image, 360° and one-take video prompts</li><li>Nine effect recipes: particle morph to text fill</li><li>24 industry packs with palette and copy angles</li></ul><a class="btn" href="/#contact">Get the pack</a></div>'
+ +'<div class="offer"><h3>Prompt Workflow Pack</h3><div class="op">US$99 <small>one-time</small></div>For owners who build with their own AI agent.<ul><li>Layered workflow, step by step</li><li>Gemini image, 360° and one-take video prompts</li><li>Nine effect recipes + 25 combo recipes: particle morph to text fill</li><li>25 industry packs with palette and copy angles</li></ul><a class="btn" href="/#contact">Get the pack</a></div>'
  +'<div class="offer"><span class="soon">Coming soon · Waitlist</span><h3 style="margin-top:10px">MCP Library</h3><div class="op">US$39 <small>/ month</small></div>Your AI agent calls the library directly, with new drops monthly.<ul><li>Templates, effects and prompts via MCP</li><li>New industries and effects every month</li><li>Industry packs your agent can query</li><li>Cancel anytime</li></ul><a class="btn" href="/#contact">Join the waitlist</a></div>'
  +'<div class="offer hot"><h3>Done for you by ZERO.</h3><div class="op">US$2,900 <small>Launch · Store US$4,500</small></div>We build the whole thing — you approve, we ship.<ul><li>Gemini product photography, no repeats</li><li>360° turntable + one-take intro film</li><li>Three.js / GSAP signature effect, scrolling page</li><li>PDP, CS/trust block and launch included</li></ul><a class="btn" href="/#pricing">See Zero plans</a></div>'
  +"</div></section>"
@@ -222,9 +268,17 @@ function gallery(filter){
  main.querySelectorAll(".chip").forEach(c=>c.addEventListener("click",()=>gallery(c.dataset.f)));
  window.scrollTo(0,0);
 }
+function heroEl(){return document.getElementById('hero');}
+function vidSlot(p,c){
+ const label=VID[c.v];
+ const prompt=c.v==='360'?'Gemini prompt: studio turntable, slow full 360° rotation, consistent soft light, no text or logo — encoded frame-by-frame so scroll can scrub it.':c.v==='three'?'Three.js viewer: drag to rotate the product in real 3D, tap hotspots for specs, scroll to explode the parts. Built per client from product photos or CAD.':'Gemini prompt: one continuous camera move, hook in two seconds, feature beats in the middle, ending on the hero angle with room for the buy button.';
+ if(p.id==='p2')return '<section class="blk"><div class="wrap"><div class="vid-slot"><video src="leather-scroll.mp4" poster="leather-poster.jpg" muted loop playsinline preload="metadata" '+(reduced?'controls':'autoplay')+' aria-label="Leather goods 360 style product film"></video><div class="vcopy"><span class="tag">Video layer · '+label+' · live example</span><h4>Inspect every stitch</h4><p>'+prompt+'</p></div></div></div></section>';
+ return '<section class="blk"><div class="wrap"><div class="vid-slot"><div class="vcopy"><span class="play" aria-hidden="true">▶</span><h4>'+label+' — generated for your product</h4><p>'+prompt+'</p><p class="fx-note">Demo slot: your film is generated per client from your product photos — this panel is the placeholder, honestly labelled, not a fake video.</p></div></div></div></section>';
+}
 function detail(p){
  cleanup();
  const n=P.indexOf(p)+1;
+ const c=combo(p);
  const fxExtra={
   stack:'<section class="blk"><div class="wrap"><h3>Stacked, like the collection itself</h3><p>Scroll — each chapter slides over the last. Stacking sections turn a catalogue into a story.</p><div class="stack-wrap">'
    +[["01 · The factory","Years of OEM craft, now with our name on it. Every process below happens under our roof."],["02 · The materials","Traceable inputs, published specs, no anonymous sourcing. Buyers can verify what they pay for."],["03 · The finish","Inspected piece by piece before it leaves. The brand promise is a QC report, not a slogan."]]
@@ -232,21 +286,25 @@ function detail(p){
   hscroll:'<section class="blk"><div class="h-outer" id="hOuter"><div class="h-sticky"><div class="wrap"><h3>The journey, sideways</h3><p>Keep scrolling — the collection travels horizontally, like the product itself.</p></div><div class="h-strip" id="hStrip">'
    +[["Designed","Sketched and prototyped in-house."],["Made","Produced on our own lines, batch by batch."],["Checked","Every unit inspected before packing."],["Shipped","Tracked worldwide, duties handled."],["Supported","Real humans, spare parts, repairs."]]
    .map(c=>'<div class="h-panel"><h4>'+c[0]+"</h4><p>"+c[1]+"</p></div>").join("")+'</div><div class="h-prog"><i id="hBar"></i></div></div></div></section>',
+  pixel:'<section class="blk"><div class="wrap"><div class="motion-band" id="pixelBand"><div class="band-copy"><h4>Revealed, piece by piece</h4><p>Scroll into the pixel wipe — the collection assembles like the product itself. Click to replay.</p></div></div></div></section>',
   textfill:'<section class="blk"><div class="wrap"><p class="fill-text" id="fillText">'+esc(p.head)+" "+esc(p.angle)+'</p><p class="fx-note">Text fill — the headline fills with colour as you scroll.</p></div></section>'
- }[p.fx]||"";
+ }[c.s]||"";
  main.innerHTML='<article class="tpl" style="--bg:'+p.bg+";--ink:"+p.ink+";--acc:"+p.acc+";--surface:"+p.surf+'">'
- +'<div class="wrap"><a class="back" href="#/">← All 24 Pro Shop templates</a></div>'
+ +'<div class="wrap"><a class="back" href="#/">← All 25 Pro Shop templates</a></div>'
  +'<div class="tpl-hero" id="hero"><img class="ph" id="heroImg" src="'+img(n)+'" alt="'+esc(p.ind)+' — '+esc(p.brand)+' product photography"><div class="shade"></div><div id="fxHost"></div>'
  +'<div class="copy"><div class="brand">'+esc(p.brand)+" · "+p.ind+'</div><h2>'+esc(p.head)+'</h2><p class="sub">'+esc(p.sub)+'</p>'
  +'<div class="cta-row"><a class="btn" href="#pdp">Shop the sample product</a><a class="btn-ghost" href="#story">Our factory story</a></div>'
- +'<p class="fx-note">Signature effect: '+FX[p.fx]+"</p></div></div>"
+ +"<p class=\"fx-note\">Effect combo: "+comboTags(p).join(" + ")+"</p></div></div>"
+ +'<section class="blk"><div class="wrap"><div class="why"><div class="sample">Designer rationale · why this combo</div><p>'+esc(c.why)+'</p><div class="recipe"><span>Hero · '+FX[c.h]+'</span><span>Motion · '+FX[c.m]+'</span><span>Scroll · '+FX[c.s]+'</span><span>Video / 3D · '+VID[c.v]+'</span></div></div></div></section>'
  +fxExtra
+ +'<section class="blk"><div class="wrap"><div class="motion-band" id="motionBand"><div id="fxHost2"></div><div class="band-copy"><div class="sample">Motion layer · '+FX[c.m]+'</div><h4>Movement matched to the product</h4><p>The second effect never fights the hero — it carries the product\'s character through the middle of the page. Move your pointer through it.</p></div></div></div></section>'
+ +vidSlot(p,c)
  +'<section class="blk" id="pdp"><div class="wrap"><div class="sample">Sample product · demo content</div><div class="pdp"><div class="visual"><div><div class="big">'+esc(p.prod)+'</div><p>'+esc(p.angle)+'</p></div></div>'
  +"<div><h3>"+esc(p.prod)+'</h3><div class="price">'+p.price+'</div><p>Options</p><div class="opts">'
  +p.opts.map((o,i)=>'<button class="opt" aria-pressed="'+(i===0)+'">'+esc(o)+"</button>").join("")
  +'</div><div class="cta-row"><a class="btn" href="#trust">Add to cart — sample</a></div>'
  +'<table class="specs">'+p.specs.map(s=>"<tr><th>"+esc(s[0])+"</th><td>"+esc(s[1])+"</td></tr>").join("")+"</table></div></div></div></section>"
- +'<section class="blk" id="story"><div class="wrap"><h3>From factory floor to front label</h3><p>'+esc(p.story)+"</p><p>"+esc(p.angle)+" This template gives that story a cinematic home: one accent colour, two quiet layers, real product photography and a single signature effect — "+FX[p.fx].toLowerCase()+" — instead of a generic catalogue grid.</p></div></section>"
+ +'<section class="blk" id="story"><div class="wrap"><h3>From factory floor to front label</h3><p>'+esc(p.story)+"</p><p>"+esc(p.angle)+" This template gives that story a cinematic home: one accent colour, two quiet layers, real product photography and a layered effect combo — "+comboTags(p).join(' + ').toLowerCase()+" — instead of a generic catalogue grid.</p></div></section>"
  +'<section class="blk" id="trust"><div class="wrap"><h3>Talk to a real person</h3><div class="trust">'
  +'<div class="box"><h4>Customer care</h4>Message or email us — a person from the factory team replies within one business day. Order help, sizing, spare parts.</div>'
  +'<div class="box"><h4>Shipping &amp; returns</h4>Tracked worldwide delivery with duties handled where stated. Returns window and prepaid labels shown on every product page.</div>'
@@ -254,11 +312,13 @@ function detail(p){
  +'<div class="box"><span class="sample">Sample review</span><h4>“Bought the story, kept the product”</h4>“The brand story sold me; the finish and packaging made me reorder.”</div>'
  +"</div>"
  +'<div class="price-strip">Build this template inside Zero scope: <strong>Launch US$2,900 · Store US$4,500</strong> · Care US$149/mo · SEO from $950/mo · GEO from $600/mo. No outcome guarantees.</div>'
- +'<div class="cta-row"><a class="btn" href="/#contact">Start your brand upgrade</a><a class="btn-ghost" href="#/">Back to all 24</a></div>'
+ +'<div class="cta-row"><a class="btn" href="/#contact">Start your brand upgrade</a><a class="btn-ghost" href="#/">Back to all 25</a></div>'
  +"</div></section></article>";
  main.querySelectorAll(".opt").forEach(o=>o.addEventListener("click",()=>{main.querySelectorAll(".opt").forEach(x=>x.setAttribute("aria-pressed","false"));o.setAttribute("aria-pressed","true");}));
  window.scrollTo(0,0);
- initEffect(p);
+ initEffect(p,c.h,document.getElementById('fxHost'),heroEl(),document.getElementById('heroImg'));
+ initEffect(p,c.m,document.getElementById('fxHost2'),document.getElementById('motionBand'),null);
+ initScrollFx(p,c.s);
 }
 function route(){
  const m=location.hash.match(/^#\/(p\d{1,2})$/);
@@ -268,13 +328,12 @@ function route(){
 addEventListener("hashchange",route);
 document.getElementById("menuBtn").addEventListener("click",()=>document.getElementById("navlinks").classList.toggle("open"));
 /* ---------- effects ---------- */
-function canvasLayer(host){const c=document.createElement("canvas");c.className="fx-layer";host.appendChild(c);const ctx=c.getContext("2d");function size(){const r=host.parentElement.getBoundingClientRect();c.width=Math.min(r.width,1600);c.height=Math.min(r.height,1000);}size();addEventListener("resize",size);cleanups.push(()=>removeEventListener("resize",size));return[c,ctx];}
+function canvasLayer(host){const c=document.createElement("canvas");c.className="fx-layer";host.appendChild(c);const ctx=c.getContext("2d");function size(){const r=(host.parentElement||host).getBoundingClientRect();c.width=Math.min(r.width,1600);c.height=Math.min(r.height,1000);}size();addEventListener("resize",size);cleanups.push(()=>removeEventListener("resize",size));return[c,ctx];}
 function loop(fn,el){let raf,run=true,visible=true;const io=new IntersectionObserver(e=>visible=e[0].isIntersecting);io.observe(el);function tick(t){if(!run)return;if(visible)fn(t);raf=requestAnimationFrame(tick);}raf=requestAnimationFrame(tick);cleanups.push(()=>{run=false;cancelAnimationFrame(raf);io.disconnect();});}
-function initEffect(p){
- if(reduced)return;
- const host=document.getElementById("fxHost"),hero=document.getElementById("hero");
+function initEffect(p,fx,host,hero,imgEl){
+ if(reduced||!host||!hero)return;
  const acc=p.acc;
- if(p.fx==="particle"){
+ if(fx==="particle"){
   const[c,x]=canvasLayer(host);let pts=[],t0=performance.now();
   function shape(text){const o=document.createElement("canvas");o.width=600;o.height=200;const g=o.getContext("2d");g.font="900 120px system-ui";g.textAlign="center";g.fillStyle="#fff";g.fillText(text,300,140);const d=g.getImageData(0,0,600,200).data,out=[];for(let i=0;i<600;i+=6)for(let j=0;j<200;j+=6)if(d[(j*600+i)*4+3]>128)out.push([i/600,j/200]);return out;}
   const A=shape(p.brand.split(" ")[0].toUpperCase().slice(0,6)),B=shape("ZERO.");
@@ -282,42 +341,53 @@ function initEffect(p){
   for(let i=0;i<N;i++)pts.push({a:A[i%A.length],b:B[i%B.length],s:Math.random()*6.28});
   loop(t=>{const ph=((t-t0)%6000)/6000,pr=ph<.5?ph*2:(1-ph)*2,e=pr*pr*(3-2*pr);x.clearRect(0,0,c.width,c.height);x.fillStyle=acc;pts.forEach(pt=>{const px=(pt.a[0]+(pt.b[0]-pt.a[0])*e)*c.width*.7+c.width*.15+Math.sin(t/700+pt.s)*3,py=(pt.a[1]+(pt.b[1]-pt.a[1])*e)*c.height*.34+c.height*.08;x.globalAlpha=.75;x.fillRect(px,py,2.4,2.4);});x.globalAlpha=1;},hero);
  }
- if(p.fx==="wind"){
+ if(fx==="wind"){
   const[c,x]=canvasLayer(host);let gust={x:-999,y:-999};hero.addEventListener("pointermove",e=>{const r=hero.getBoundingClientRect();gust={x:e.clientX-r.left,y:e.clientY-r.top};});
   const ps=Array.from({length:260},()=>({x:Math.random()*1600,y:Math.random()*900,s:.6+Math.random()*1.8}));
   loop(t=>{x.clearRect(0,0,c.width,c.height);x.strokeStyle=acc;x.lineWidth=1.4;ps.forEach(pt=>{const ang=Math.sin(pt.y*.008+t/1600)*.7+Math.cos(pt.x*.004-t/2200)*.4;let vx=Math.cos(ang)*3.2*pt.s,vy=Math.sin(ang)*1.6*pt.s;const dx=pt.x-gust.x,dy=pt.y-gust.y,d2=dx*dx+dy*dy;if(d2<26000){vx+=dx/Math.sqrt(d2+1)*4;vy+=dy/Math.sqrt(d2+1)*4;}x.globalAlpha=.5;x.beginPath();x.moveTo(pt.x,pt.y);x.lineTo(pt.x-vx*7,pt.y-vy*7);x.stroke();pt.x+=vx;pt.y+=vy;if(pt.x>c.width+20||pt.y<-20||pt.y>c.height+20){pt.x=-10;pt.y=Math.random()*c.height;}});x.globalAlpha=1;},hero);
  }
- if(p.fx==="grass"){
+ if(fx==="grass"){
   const[c,x]=canvasLayer(host);let mx=-999;hero.addEventListener("pointermove",e=>{const r=hero.getBoundingClientRect();mx=(e.clientX-r.left)/r.width*c.width;});
   const blades=Array.from({length:700},(_,i)=>({x:Math.random(),h:.14+Math.random()*.3,ph:Math.random()*6.28,w:1+Math.random()*2}));
   loop(t=>{x.clearRect(0,0,c.width,c.height);blades.forEach(b=>{const bx=b.x*c.width,bh=b.h*c.height;let bend=Math.sin(t/900+b.ph)*14;const d=bx-mx;if(Math.abs(d)<110)bend+=(d>0?1:-1)*(110-Math.abs(d))*.55;x.strokeStyle=acc;x.globalAlpha=.55;x.lineWidth=b.w;x.beginPath();x.moveTo(bx,c.height);x.quadraticCurveTo(bx+bend*.4,c.height-bh*.6,bx+bend,c.height-bh);x.stroke();});x.globalAlpha=1;},hero);
  }
- if(p.fx==="pixel"){
+ if(fx==="pixel"){
   const grid=document.createElement("div");grid.className="pixel-grid";const cols=18,rows=10;grid.style.gridTemplateColumns="repeat("+cols+",1fr)";grid.style.gridTemplateRows="repeat("+rows+",1fr)";
   for(let i=0;i<cols*rows;i++){const cell=document.createElement("i");cell.style.transitionDelay=((i%cols)+(Math.floor(i/cols)))*28+"ms";grid.appendChild(cell);}
   hero.appendChild(grid);requestAnimationFrame(()=>requestAnimationFrame(()=>grid.classList.add("done")));
   hero.addEventListener("click",()=>{grid.classList.remove("done");setTimeout(()=>grid.classList.add("done"),650);});
  }
- if(p.fx==="motion"){
+ if(fx==="motion"){
   let last=0;function spawn(px,py){const now=performance.now();if(now-last<40)return;last=now;const g=document.createElement("div");g.className="ghost";const s=26+Math.random()*46;g.style.cssText="left:"+(px-s/2)+"px;top:"+(py-s/2)+"px;width:"+s+"px;height:"+s+"px;background:"+acc+";opacity:.55";hero.appendChild(g);g.animate([{transform:"translate(0,0) scale(1)",opacity:.55},{transform:"translate(-70px,10px) scale(.25)",opacity:0}],{duration:650,easing:"ease-out"}).onfinish=()=>g.remove();}
   hero.addEventListener("pointermove",e=>{const r=hero.getBoundingClientRect();spawn(e.clientX-r.left,e.clientY-r.top);});
   let t0=performance.now();loop(t=>{const r=hero.getBoundingClientRect();spawn(r.width*(.15+.7*((t-t0)%3600)/3600),r.height*.34+Math.sin(t/500)*36);},hero);
  }
- if(p.fx==="displace"){
+ if(fx==="displace"){
   const svg=document.createElementNS("http://www.w3.org/2000/svg","svg");svg.setAttribute("width","0");svg.setAttribute("height","0");svg.style.position="absolute";
   svg.innerHTML='<filter id="dispFx"><feTurbulence type="fractalNoise" baseFrequency="0.012 0.02" numOctaves="2" seed="7" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="0" id="dispMap"/></filter>';
   document.body.appendChild(svg);cleanups.push(()=>svg.remove());
-  const imgEl=document.getElementById("heroImg");imgEl.style.filter="url(#dispFx)";
+  if(!imgEl)return;imgEl.style.filter="url(#dispFx)";
   let target=0,cur=0;hero.addEventListener("pointerenter",()=>target=42);hero.addEventListener("pointerleave",()=>target=0);
   hero.addEventListener("click",()=>{target=60;setTimeout(()=>target=0,700);});
   loop(()=>{cur+=(target-cur)*.07;const m=document.getElementById("dispMap");if(m)m.setAttribute("scale",cur.toFixed(1));},hero);
  }
- if(p.fx==="hscroll"){
+}
+function initScrollFx(p,fx){
+ if(reduced)return;
+ if(fx==="pixel"){
+  const band=document.getElementById("pixelBand");if(!band)return;
+  const grid=document.createElement("div");grid.className="pixel-grid";const cols=18,rows=8;grid.style.gridTemplateColumns="repeat("+cols+",1fr)";grid.style.gridTemplateRows="repeat("+rows+",1fr)";
+  for(let i=0;i<cols*rows;i++){const cell=document.createElement("i");cell.style.transitionDelay=((i%cols)+Math.floor(i/cols))*26+"ms";grid.appendChild(cell);}
+  band.appendChild(grid);
+  const io=new IntersectionObserver(e=>{if(e[0].isIntersecting)grid.classList.add("done");},{threshold:.35});io.observe(band);cleanups.push(()=>io.disconnect());
+  band.addEventListener("click",()=>{grid.classList.remove("done");setTimeout(()=>grid.classList.add("done"),650);});
+ }
+ if(fx==="hscroll"){
   const outer=document.getElementById("hOuter"),strip=document.getElementById("hStrip"),bar=document.getElementById("hBar");
   function onScroll(){const r=outer.getBoundingClientRect(),total=outer.offsetHeight-innerHeight,pr=Math.min(1,Math.max(0,-r.top/Math.max(total,1)));const travel=Math.max(0,strip.scrollWidth-innerWidth+40);strip.style.transform="translateX("+(-travel*pr)+"px)";bar.style.width=(pr*100)+"%";}
   outer.style.height="280vh";addEventListener("scroll",onScroll,{passive:true});cleanups.push(()=>removeEventListener("scroll",onScroll));onScroll();
  }
- if(p.fx==="textfill"){
+ if(fx==="textfill"){
   const el=document.getElementById("fillText");
   function onScroll(){const r=el.getBoundingClientRect(),pr=Math.min(1,Math.max(0,(innerHeight*.85-r.top)/(innerHeight*.7)));el.style.setProperty("--fill",(pr*100)+"%");}
   addEventListener("scroll",onScroll,{passive:true});cleanups.push(()=>removeEventListener("scroll",onScroll));onScroll();
