@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pro Shop — Brand-Upgrade Templates for Export Products | ZERO.</title>
+<meta name="description" content="24 cinematic brand-upgrade templates for manufacturers and exporters: fashion, handbags, luxury goods, toys, diecast and more. Factory to brand, inside Zero Launch / Store scope.">
+<link rel="canonical" href="https://zero.supanovo.com/pro-shop.html">
+<style>
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:#0a120e;color:#eef4f0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
+a{color:inherit}
+#topnav{position:fixed;top:0;left:0;right:0;z-index:50;transition:background .3s;background:rgba(10,18,14,.72);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+.top-in{max-width:72rem;margin:0 auto;padding:12px 20px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px}
+.logo{font-size:20px;font-weight:900;color:#fff;letter-spacing:-.04em;text-decoration:none}
+.logo span{color:#35d46a}
+#navlinks{display:flex;flex-wrap:wrap;gap:16px;font-size:14px}
+.navlink{color:#dbe7df;text-decoration:none;font-weight:600;padding:6px 2px}
+.navlink:hover,.navlink.active{color:#35c87a}
+#menuBtn{display:none;background:#35c87a;color:#06130b;font-weight:800;border:0;padding:10px 18px;border-radius:999px;cursor:pointer;min-height:44px}
+#langJump{flex-shrink:0;width:auto;padding:8px 12px;border-radius:999px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.35);color:#fff;font-weight:700;font-size:13px;cursor:pointer;min-height:44px}
+#langJump option{color:#06130b}
+.free-btn{flex-shrink:0;white-space:nowrap;display:inline-block;background:#ff7a1a;color:#fff;font-weight:900;padding:11px 20px;border-radius:999px;text-decoration:none;font-size:14px;box-shadow:0 4px 18px rgba(255,122,26,.45)}
+#google_translate_element{display:none}.goog-te-banner-frame{display:none!important}body{top:0!important}
+@media(max-width:760px){#menuBtn{display:block}#navlinks{display:none;width:100%}#navlinks.open{display:flex;flex-direction:column}}
+main{padding-top:84px}
+.wrap{max-width:72rem;margin:0 auto;padding:0 20px}
+.hero-top{padding:44px 0 8px}
+.kicker{color:#35c87a;font-weight:800;letter-spacing:.14em;text-transform:uppercase;font-size:13px}
+h1{font-size:clamp(38px,6vw,72px);line-height:1.02;letter-spacing:-.03em;margin:12px 0}
+.lede{color:#b9c9c0;font-size:clamp(16px,2vw,19px);line-height:1.65;max-width:760px}
+.price-strip{margin:26px 0 8px;padding:18px 22px;border:1px solid rgba(255,255,255,.16);border-radius:16px;background:rgba(255,255,255,.05);line-height:1.7}
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin:26px 0 20px}
+.chip{border:1px solid rgba(255,255,255,.3);background:transparent;color:#dbe7df;font-weight:700;padding:10px 16px;border-radius:999px;cursor:pointer;min-height:44px;font-size:14px}
+.chip[aria-pressed="true"]{background:#35c87a;color:#06130b;border-color:#35c87a}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:20px;padding-bottom:56px}
+.card{display:block;text-decoration:none;border:1px solid rgba(255,255,255,.14);border-radius:18px;overflow:hidden;background:rgba(255,255,255,.04);transition:transform .25s,border-color .25s}
+.card:hover{transform:translateY(-5px);border-color:rgba(53,200,122,.6)}
+.card img{width:100%;height:190px;object-fit:cover;display:block}
+.card .pad{padding:16px 18px 18px}
+.card h3{margin:0 0 6px;font-size:19px}
+.card p{margin:0;color:#b9c9c0;font-size:14px;line-height:1.55}
+.tag{display:inline-block;background:rgba(53,200,122,.16);color:#7ee8ad;font-weight:700;font-size:12px;padding:4px 10px;border-radius:999px;margin-bottom:10px}
+footer{border-top:1px solid rgba(255,255,255,.14);padding:28px 0 40px;color:#b9c9c0;font-size:14px;line-height:1.7}
+/* detail view */
+.tpl{--bg:#0a120e;--ink:#eef4f0;--acc:#35c87a;--surface:rgba(255,255,255,.05);background:var(--bg);color:var(--ink)}
+.tpl-hero{position:relative;min-height:82svh;display:flex;align-items:flex-end;overflow:hidden}
+.tpl-hero .ph{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.tpl-hero .shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.28),rgba(0,0,0,.08) 40%,rgba(0,0,0,.72));pointer-events:none}
+.fx-layer{position:absolute;inset:0;pointer-events:none}
+canvas.fx-layer{width:100%;height:100%}
+.tpl-hero .copy{position:relative;z-index:3;padding:0 20px 56px;max-width:72rem;margin:0 auto;width:100%}
+.tpl-hero .brand{font-weight:800;letter-spacing:.18em;text-transform:uppercase;font-size:13px;color:var(--acc)}
+.tpl-hero h2{font-size:clamp(40px,7vw,84px);line-height:1.0;letter-spacing:-.03em;margin:10px 0 14px;color:#fff;text-shadow:0 2px 24px rgba(0,0,0,.55);max-width:900px}
+.tpl-hero .sub{color:#e8f0ea;font-size:clamp(16px,2vw,19px);line-height:1.6;max-width:620px;text-shadow:0 1px 12px rgba(0,0,0,.7)}
+.btn{display:inline-block;background:var(--acc);color:#0a120e;font-weight:800;padding:14px 26px;border-radius:999px;text-decoration:none;min-height:44px}
+.btn-ghost{display:inline-block;border:1px solid rgba(255,255,255,.5);color:#fff;font-weight:700;padding:13px 24px;border-radius:999px;text-decoration:none;min-height:44px}
+.cta-row{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px}
+.back{display:inline-block;margin:18px 0 0;color:#7ee8ad;font-weight:700;text-decoration:none;padding:10px 2px;min-height:44px}
+section.blk{padding:52px 0}
+.blk h3{font-size:clamp(26px,4vw,40px);letter-spacing:-.02em;margin:0 0 14px}
+.blk p{line-height:1.7;color:var(--ink);opacity:.88;max-width:720px}
+.pdp{display:grid;grid-template-columns:1.1fr 1fr;gap:34px;align-items:start}
+.pdp .visual{border-radius:20px;min-height:340px;display:flex;align-items:flex-end;padding:26px;background:var(--surface);border:1px solid rgba(127,127,127,.25)}
+.pdp .visual .big{font-size:clamp(30px,4vw,48px);font-weight:900;letter-spacing:-.02em;line-height:1.05}
+.price{font-size:34px;font-weight:900;margin:8px 0}
+.opts{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}
+.opt{border:1px solid rgba(127,127,127,.5);background:transparent;color:inherit;font-weight:700;padding:11px 16px;border-radius:999px;cursor:pointer;min-height:44px}
+.opt[aria-pressed="true"]{background:var(--acc);color:#0a120e;border-color:var(--acc)}
+table.specs{width:100%;border-collapse:collapse;margin-top:16px}
+table.specs th,table.specs td{border:1px solid rgba(127,127,127,.3);padding:10px 12px;text-align:left;vertical-align:top;font-size:15px}
+.trust{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px}
+.trust .box{background:var(--surface);border:1px solid rgba(127,127,127,.25);border-radius:16px;padding:20px;line-height:1.65;font-size:15px}
+.trust h4{margin:0 0 8px;font-size:16px}
+.sample{font-size:12px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--acc)}
+/* stacking */
+.stack-wrap{position:relative}
+.stack-card{position:sticky;top:96px;border-radius:22px;padding:38px 30px;min-height:300px;margin-bottom:22px;border:1px solid rgba(127,127,127,.3)}
+.stack-card h4{font-size:clamp(24px,3.4vw,36px);margin:0 0 10px;letter-spacing:-.02em}
+/* horizontal */
+.h-outer{position:relative}
+.h-sticky{position:sticky;top:84px;overflow:hidden;padding:30px 0}
+.h-strip{display:flex;gap:18px;will-change:transform;width:max-content;padding:0 20px}
+.h-panel{width:min(78vw,460px);min-height:300px;border-radius:20px;padding:30px;background:var(--surface);border:1px solid rgba(127,127,127,.3)}
+.h-panel h4{font-size:26px;margin:0 0 10px}
+.h-prog{height:4px;background:rgba(127,127,127,.3);margin:18px 20px 0;border-radius:2px}
+.h-prog i{display:block;height:100%;width:0;background:var(--acc);border-radius:2px}
+/* text fill */
+.fill-text{font-size:clamp(36px,6.5vw,76px);font-weight:900;line-height:1.08;letter-spacing:-.02em;background:linear-gradient(90deg,var(--acc) var(--fill,0%),rgba(127,127,127,.35) var(--fill,0%));-webkit-background-clip:text;background-clip:text;color:transparent}
+/* pixel wipe */
+.pixel-grid{position:absolute;inset:0;display:grid;z-index:2;pointer-events:none}
+.pixel-grid i{background:var(--bg);opacity:1;transition:opacity .45s ease}
+.pixel-grid.done i{opacity:0}
+/* motion trail ghosts */
+.ghost{position:absolute;border-radius:50%;pointer-events:none;z-index:2;filter:blur(6px)}
+.fx-note{font-size:13px;opacity:.75;margin-top:10px}
+@media(max-width:820px){.pdp{grid-template-columns:1fr}.tpl-hero{min-height:72svh}section.blk{padding:36px 0}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.card{transition:none}.stack-card{position:static}.h-sticky{position:static;overflow-x:auto}.pixel-grid{display:none}}
+</style>
+</head>
+<body>
+<header id="topnav">
+  <div class="top-in">
+    <a href="/" class="logo notranslate" translate="no">ZERO<span>.</span></a>
+    <button id="menuBtn" type="button" aria-label="Menu">Menu</button>
+    <nav id="navlinks" aria-label="Main">
+      <a class="navlink" href="/#home">Home</a>
+      <a class="navlink" href="/#services">Services</a>
+      <a class="navlink" href="templates.html">Templates</a>
+      <a class="navlink active" href="pro-shop.html" aria-current="page">Pro Shop</a>
+      <a class="navlink" href="/#pricing">Pricing</a>
+      <a class="navlink" href="usa.html">China / HK → USA</a>
+      <a class="navlink" href="/#faq">FAQ</a>
+      <a class="navlink" href="/#contact">Contact</a>
+    </nav>
+    <select id="langJump" class="notranslate" aria-label="Language">
+      <option value="en">English</option>
+      <option value="zh-TW">繁體中文</option>
+      <option value="zh-CN">简体中文</option>
+      <option value="ja">日本語</option>
+      <option value="ko">한국어</option>
+    </select>
+    <a class="free-btn notranslate" translate="no" href="free-starter.html">Free + Shopify</a>
+  </div>
+</header>
+<main id="main"></main>
+<footer><div class="wrap"><span class="notranslate" translate="no">ZERO.</span> Pro Shop — brand-upgrade template showcase. Sample brands, products, prices and reviews are demo content for illustration. Zero plans: Free Starter $0 · Launch US$2,900 · Store US$4,500 · Care US$149/mo · SEO Essential $950/mo · Growth $1,800/mo · Advanced $3,500/mo · GEO from $600/mo. No outcome guarantees.</div></footer>
+<script>
+const FX={particle:"Particle morph",wind:"Wind sim",grass:"GPU grass",pixel:"Pixel wipe",motion:"Motion blur trail",displace:"Displacement",stack:"Stacking sections",hscroll:"Horizontal scroll",textfill:"Text fill"};
+const P=[
+{id:"p1",ind:"Fashion Apparel",brand:"Atelier North",fx:"wind",bg:"#14100d",ink:"#f3ece4",acc:"#e0a458",surf:"rgba(255,255,255,.06)",head:"Cut in our factory. Worn in your city.",angle:"From OEM sewing lines to a named label with seasonal drops.",sub:"Small-batch tailoring from the people who actually make it — fit notes, fabric origin and factory story on every product page.",prod:"Wool Overcoat — Camel",price:"$289",opts:["XS","S","M","L","XL"],specs:[["Fabric","80% wool, 20% recycled nylon"],["Made in","Our own atelier, batch of 300"],["Shipping","Tracked, 5–9 days, duties included"],["Returns","60 days, prepaid label"]],story:"Twenty years sewing for other labels taught us fit. Atelier North is the first collection with our own name inside the collar."},
+{id:"p2",ind:"Handbags",brand:"Maren Leather",fx:"stack",bg:"#171008",ink:"#f5ead9",acc:"#c98a3d",surf:"rgba(255,255,255,.06)",head:"One hide. One bag. No middleman.",angle:"A tannery-to-tote brand story buyers can verify.",sub:"Full-grain leather, saddle stitching and a repair-for-life promise — sold direct from the workshop that cuts every panel.",prod:"Structured Tote — Tan",price:"$340",opts:["Tan","Espresso","Black"],specs:[["Leather","Full-grain, vegetable tanned"],["Hardware","Solid brass, cast in-house"],["Warranty","Lifetime stitching repairs"],["Shipping","Insured, 4–8 days worldwide"]],story:"We tanned leather for famous houses for a decade. Maren is what happens when the tannery signs its own work."},
+{id:"p3",ind:"Luxury Watches",brand:"Calibre Nine",fx:"displace",bg:"#0b0e13",ink:"#e9edf3",acc:"#c9a86a",surf:"rgba(255,255,255,.05)",head:"Movement made here. Name made here.",angle:"Private-label movements become an own-brand calibre story.",sub:"In-house automatic movement, sapphire front and back, and a five-year warranty serviced by the watchmakers who assembled it.",prod:"Automatic 40mm — Midnight",price:"$1,290",opts:["Midnight","Silver","Champagne"],specs:[["Movement","In-house automatic, 28,800 vph"],["Case","316L steel, sapphire crystal"],["Water resistance","100 m"],["Warranty","5 years, own service centre"]],story:"Our factory assembled movements for Swiss-adjacent brands. Calibre Nine puts our calibre — and our name — on the dial."},
+{id:"p4",ind:"Toys",brand:"Block & Bloom",fx:"pixel",bg:"#101623",ink:"#eef2fb",acc:"#ffb02e",surf:"rgba(255,255,255,.06)",head:"Safe enough for teething. Smart enough for school.",angle:"Certified-safe OEM toys rebranded for parents who read labels.",sub:"FSC wood, water-based paints and published safety test reports — the factory's own brand, with certificates one tap away.",prod:"Rainbow Stacker — 12 pc",price:"$42",opts:["Rainbow","Pastel","Natural"],specs:[["Material","FSC beech, water-based paint"],["Safety","EN71 + ASTM F963 reports published"],["Age","12 months+"],["Shipping","2–5 days, plastic-free box"]],story:"We made wooden toys for global retailers for 15 years. Block & Bloom is the range our own kids play with."},
+{id:"p5",ind:"Diecast Model Cars",brand:"Scaleworks",fx:"pixel",bg:"#0e1116",ink:"#e8ecf2",acc:"#e5484d",surf:"rgba(255,255,255,.05)",head:"1:18. Every bolt where the real one is.",angle:"Diecast OEM precision turned into a collector brand.",sub:"Opening doors, steerable wheels, flocked interiors — numbered editions from the factory collectors already trust anonymously.",prod:"1967 GT Coupe — 1:18",price:"$129",opts:["Racing Green","Rosso","Silver"],specs:[["Scale","1:18, diecast metal body"],["Details","Opening doors, hood, trunk"],["Edition","Numbered, 2,000 pieces"],["Packaging","Collector box + certificate"]],story:"Our tooling made models for car brands' own shops. Scaleworks editions carry the factory's name at last."},
+{id:"p6",ind:"Jewelry",brand:"Lumière Atelier",fx:"displace",bg:"#150f14",ink:"#f6ecf2",acc:"#e6b8d4",surf:"rgba(255,255,255,.05)",head:"Cast, set and polished under one roof.",angle:"A jewelry workshop selling its own designs direct.",sub:"Recycled gold, traceable stones and workshop photos of your piece being made — sent before it ships.",prod:"Pendant Necklace — 14k",price:"$420",opts:["14k Yellow","14k White","Rose"],specs:[["Metal","14k recycled gold"],["Stone","Lab diamond, certified"],["Made to order","7–10 days, photo updates"],["Returns","30 days, insured label"]],story:"Three generations of bench jewelers, one new name. Every Lumière piece is made to order in our own workshop."},
+{id:"p7",ind:"Sunglasses",brand:"Solstice Eyewear",fx:"wind",bg:"#0d1417",ink:"#eaf4f2",acc:"#ffb02e",surf:"rgba(255,255,255,.05)",head:"Hand-polished acetate. Factory-direct price.",angle:"An acetate frame factory with its own summer label.",sub:"Five-barrel hinges, CR-39 polarised lenses and frames polished for three days — the process big brands buy from us.",prod:"Wayfarer Acetate — Tortoise",price:"$89",opts:["Tortoise","Black","Olive"],specs:[["Frame","Mazzucchelli-style acetate"],["Lens","Polarised, UV400"],["Hinge","5-barrel stainless"],["Warranty","2 years, free adjustments"]],story:"We cut and polish frames for designer labels. Solstice is our own shape, sold without the designer markup."},
+{id:"p8",ind:"Sneakers",brand:"Velocity Lab",fx:"motion",bg:"#0c0f14",ink:"#eef1f6",acc:"#c8f04a",surf:"rgba(255,255,255,.05)",head:"Carbon plate. Factory price. Race day.",angle:"A performance-shoe factory launching its own racer.",sub:"Nitrogen-infused foam and a full carbon plate from the line that builds podium shoes for others.",prod:"Carbon Racer — Volt",price:"$159",opts:["US 8","US 9","US 10","US 11","US 12"],specs:[["Plate","Full-length carbon"],["Foam","Nitrogen-infused PEBA"],["Weight","218 g (US 9)"],["Returns","90-day run test"]],story:"Our factory's shoes have stood on podiums under other logos. Velocity Lab races under its own."},
+{id:"p9",ind:"Perfume",brand:"Maison Verre",fx:"particle",bg:"#120e16",ink:"#f1eaf6",acc:"#b48ce0",surf:"rgba(255,255,255,.05)",head:"Blended where the bottles are blown.",angle:"A fragrance house moving from private label to maison.",sub:"Small-batch extrait de parfum, refillable glass and a scent library that explains every note before you buy.",prod:"Extrait No. 9 — 50 ml",price:"$148",opts:["50 ml","100 ml","Refill 50 ml"],specs:[["Concentration","Extrait, 22% oils"],["Notes","Fig, vetiver, smoked cedar"],["Bottle","Refillable weighted glass"],["Shipping","Hazmat-compliant, tracked"]],story:"We compounded private-label scents for a decade. Maison Verre bottles the formulas we kept for ourselves."},
+{id:"p10",ind:"Skincare & Cosmetics",brand:"Derma Origin",fx:"displace",bg:"#0e1512",ink:"#eaf4ee",acc:"#7fd6a4",surf:"rgba(255,255,255,.05)",head:"The lab behind the labels, now on the label.",angle:"A GMP cosmetics lab selling its own formulas.",sub:"Published INCI, stability data and batch numbers on every jar — transparency private-label clients never allowed.",prod:"Barrier Repair Cream",price:"$38",opts:["50 ml","100 ml","Subscribe −15%"],specs:[["Key actives","Ceramides, panthenol 5%"],["Testing","Dermatologist reviewed"],["Batch","Number + lab report on jar"],["Shipping","2–6 days, carbon-neutral"]],story:"Our lab formulates for pharmacy brands across three continents. Derma Origin is our own shelf."},
+{id:"p11",ind:"Furniture",brand:"Haus Form",fx:"stack",bg:"#141009",ink:"#f4ecdd",acc:"#d9a05b",surf:"rgba(255,255,255,.05)",head:"Steam-bent in our workshop. Shipped flat, built for decades.",angle:"A furniture factory with a design-led own brand.",sub:"Solid oak, replaceable parts and a 10-year frame warranty — designed and made in the same building.",prod:"Lounge Chair — Oak",price:"$649",opts:["Natural Oak","Walnut","Ebonised"],specs:[["Frame","Solid oak, steam-bent"],["Upholstery","Wool bouclé, removable"],["Warranty","10 years on frame"],["Delivery","Room-of-choice, 2–4 weeks"]],story:"We built chairs for Scandinavian retailers for years. Haus Form signs the underside now."},
+{id:"p12",ind:"Lighting",brand:"Lumen Works",fx:"particle",bg:"#0d0f16",ink:"#eceef6",acc:"#ffd166",surf:"rgba(255,255,255,.05)",head:"Sculpture by day. Candlelight by night.",angle:"A lighting factory's designer label with warm-dim tech.",sub:"Hand-finished shades, flicker-free warm dimming and spare drivers guaranteed for ten years.",prod:"Arc Table Lamp",price:"$219",opts:["Brass","Matte Black","Cream"],specs:[["Light","2700–1800K warm dim"],["CRI","95+"],["Parts","Drivers stocked 10 years"],["Warranty","5 years"]],story:"Our lines light hotels on four continents. Lumen Works is the lamp we designed for our own homes."},
+{id:"p13",ind:"Kitchenware",brand:"Forge & Field",fx:"stack",bg:"#120f0c",ink:"#f4ede4",acc:"#e07b39",surf:"rgba(255,255,255,.05)",head:"Cast, seasoned and guaranteed for life.",angle:"A foundry selling its own cookware direct to cooks.",sub:"Enamelled cast iron and hand-finished knives from the foundry — with a lifetime warranty we can honour because we made it.",prod:"Dutch Oven 5.5 qt",price:"$179",opts:["Ember","Cream","Slate"],specs:[["Material","Enamelled cast iron"],["Compatibility","Induction, oven to 260°C"],["Warranty","Lifetime"],["Shipping","Free over $100"]],story:"Three generations at the same foundry. Forge & Field is the first name we cast into the lid."},
+{id:"p14",ind:"Ceramics & Tableware",brand:"Kiln House",fx:"hscroll",bg:"#131110",ink:"#f3efe9",acc:"#c96f4a",surf:"rgba(255,255,255,.05)",head:"Every glaze fired twice. No two exactly alike.",angle:"A ceramics factory's artisan tableware brand.",sub:"Reactive glazes, restaurant-grade strength and open-stock replacements forever — from kiln to your table.",prod:"Dinner Set — 12 pc",price:"$164",opts:["Sand","Terracotta","Ink"],specs:[["Material","High-fired stoneware"],["Care","Dishwasher, microwave safe"],["Replacements","Open stock, guaranteed"],["Breakage","Free replacement in transit"]],story:"We fired tableware for restaurant groups for 20 years. Kiln House sets your table under our name."},
+{id:"p15",ind:"Tea & Coffee",brand:"Highland Origin",fx:"grass",bg:"#0c140d",ink:"#ecf4e9",acc:"#8fce62",surf:"rgba(255,255,255,.05)",head:"Picked at 1,800 metres. Packed at the source.",angle:"A tea estate and roastery selling origin-direct.",sub:"Single-estate lots with harvest dates, altitude and farmer names — traceability commodity exporters never offered.",prod:"First Flush Tea — 100 g",price:"$24",opts:["100 g","250 g","Subscribe −10%"],specs:[["Origin","Single estate, 1,800 m"],["Harvest","Date printed on pack"],["Process","Hand-rolled, sun-withered"],["Shipping","Fresh-sealed, 5–10 days"]],story:"Our family estate sold bulk tea to blenders for decades. Highland Origin ships the first flush under our own label."},
+{id:"p16",ind:"Wine & Spirits",brand:"Casa Reserva",fx:"textfill",bg:"#140b0d",ink:"#f6e9ec",acc:"#c94f6d",surf:"rgba(255,255,255,.05)",head:"Estate grapes. Family name. Finally on the front label.",angle:"A winery moving from bulk export to estate brand.",sub:"Single-vineyard reserves, cellar-door pricing and vintage reports written by the winemaker, not a marketing agency.",prod:"Reserva Red 2019",price:"$46",opts:["Single bottle","Case of 6 −10%","Case of 12 −15%"],specs:[["Vineyard","Estate, dry-farmed"],["Ageing","18 months oak"],["Alcohol","13.5% vol"],["Shipping","Temperature-safe, adult signature"]],story:"Our wine filled other people's bottles for a generation. Casa Reserva is the vintage with our name facing forward."},
+{id:"p17",ind:"Luggage",brand:"Voyager Case Co.",fx:"hscroll",bg:"#0c1116",ink:"#e9eff5",acc:"#4aa8e0",surf:"rgba(255,255,255,.05)",head:"Tested to 50,000 drops. Priced without the airport markup.",angle:"A luggage factory's direct-to-traveller brand.",sub:"Ballistic shell, replaceable wheels and a lifetime warranty — from the factory behind famous suitcase logos.",prod:"Carry-On 22 in",price:"$199",opts:["Navy","Charcoal","Sand"],specs:[["Shell","Polycarbonate, scratch texture"],["Wheels","Replaceable, silent spinner"],["Warranty","Lifetime, parts included"],["Trial","100-day travel test"]],story:"Our cases have circled the globe under other names. Voyager puts the maker's name on the shell."},
+{id:"p18",ind:"Baby Products",brand:"Soft Origin",fx:"wind",bg:"#141114",ink:"#f7eef2",acc:"#f2a7bb",surf:"rgba(255,255,255,.06)",head:"Organic cotton, traced to the field.",angle:"A baby-textile factory earning parent trust direct.",sub:"GOTS-certified fabrics, published chemical testing and sizes that match real babies — from the factory parents already buy unknowingly.",prod:"Organic Onesie — 3 pc",price:"$36",opts:["0–3 m","3–6 m","6–12 m","12–18 m"],specs:[["Fabric","GOTS organic cotton"],["Testing","OEKO-TEX reports published"],["Fasteners","Nickel-free snaps"],["Returns","90 days, even washed"]],story:"We sewed baby clothes for high-street chains for years. Soft Origin is the label we put on our own children."},
+{id:"p19",ind:"Pet Products",brand:"Wild Companion",fx:"grass",bg:"#0e130c",ink:"#eef4e6",acc:"#a8c256",surf:"rgba(255,255,255,.05)",head:"Chew-tested by our own dogs first.",angle:"A pet-goods factory building a trusted own brand.",sub:"Non-toxic materials, vet-reviewed designs and replacement parts for beds and toys — durability data on every page.",prod:"Orthopedic Dog Bed",price:"$89",opts:["S","M","L","XL"],specs:[["Foam","CertiPUR-US memory foam"],["Cover","Removable, machine wash"],["Testing","Chew + wash cycle reports"],["Warranty","3 years, parts available"]],story:"Our factory made pet beds for big-box stores. Wild Companion is tested by the dogs who live at the factory."},
+{id:"p20",ind:"Outdoor Gear",brand:"Summit Supply",fx:"grass",bg:"#0b120e",ink:"#e9f3ec",acc:"#5fc98a",surf:"rgba(255,255,255,.05)",head:"Expedition kit, expedition-tested, factory-direct.",angle:"An outdoor OEM factory launching its own expedition label.",sub:"Ripstop, welded seams and repair kits in every pack — gear from the line that equips guided expeditions.",prod:"Trek Pack 45 L",price:"$149",opts:["Forest","Stone","Ember"],specs:[["Fabric","210D ripstop, PFC-free DWR"],["Frame","Aluminium, adjustable"],["Weight","1.35 kg"],["Warranty","Lifetime repairs"]],story:"Our packs have summited under sponsor logos. Summit Supply climbs under its own."},
+{id:"p21",ind:"Consumer Electronics",brand:"Nova Audio",fx:"particle",bg:"#0a0d14",ink:"#e9edf6",acc:"#5f8cff",surf:"rgba(255,255,255,.05)",head:"Drivers tuned in our anechoic chamber.",angle:"An audio OEM factory with its own hi-fi brand.",sub:"Custom drivers, published frequency-response curves and firmware updates for five years — engineering as marketing.",prod:"Wireless Earbuds Pro",price:"$129",opts:["Graphite","White","Navy"],specs:[["Driver","11 mm custom dynamic"],["Battery","36 h with case"],["Codec","LDAC + AAC"],["Warranty","2 years, battery included"]],story:"We tuned earbuds for global brands for a decade. Nova Audio publishes the curves and signs the case."},
+{id:"p22",ind:"E-Bikes",brand:"Volt City",fx:"motion",bg:"#0c1013",ink:"#eaf2f4",acc:"#37d0c4",surf:"rgba(255,255,255,.05)",head:"Torque you feel. Service you can reach.",angle:"An e-bike factory selling direct with local service partners.",sub:"Mid-drive motor, removable battery and a service network map before checkout — the factory answers your emails.",prod:"City E-Bike — 250 W",price:"$1,499",opts:["S","M","L"],specs:[["Motor","Mid-drive, 70 Nm"],["Range","Up to 110 km"],["Battery","Removable, 504 Wh"],["Service","Partner network + parts 8 years"]],story:"Our frames and motors powered other brands' city bikes. Volt City rides under the factory's name."},
+{id:"p23",ind:"Musical Instruments",brand:"Cedar & String",fx:"motion",bg:"#130e08",ink:"#f5ecdd",acc:"#e0a458",surf:"rgba(255,255,255,.05)",head:"Solid cedar. Hand-voiced. Workshop price.",angle:"A guitar workshop selling its own instruments direct.",sub:"Solid tonewoods, individual setup photos and a sound sample of your exact guitar before it ships.",prod:"Acoustic Guitar — Cedar",price:"$549",opts:["Natural","Sunburst","Left-handed"],specs:[["Top","Solid cedar"],["Back/sides","Solid mahogany"],["Setup","Hand-finished, photo report"],["Trial","45 days, free return"]],story:"Our workshop built guitars for famous headstocks. Cedar & String puts the luthier's name inside the soundhole."},
+{id:"p24",ind:"Stationery & Gifts",brand:"Paper Atelier",fx:"textfill",bg:"#12100c",ink:"#f4efe3",acc:"#d9b84a",surf:"rgba(255,255,255,.05)",head:"Fountain-pen friendly. Factory-direct.",angle:"A paper-goods factory's giftable own brand.",sub:"Lay-flat binding, 100 gsm paper tested with fountain pens, and gift wrapping by the people who bound the book.",prod:"Notebook Duo — A5",price:"$28",opts:["Dot grid","Lined","Blank"],specs:[["Paper","100 gsm, fountain-pen tested"],["Binding","Lay-flat sewn"],["Pages","192 per notebook"],["Gift","Wrap + handwritten card free"]],story:"We bound notebooks for museum shops worldwide. Paper Atelier is our own shelf in the stationery aisle."}
+];
+const img=n=>"proshop-img/p"+String(n).padStart(2,"0")+".jpg";
+const main=document.getElementById("main");
+const reduced=matchMedia("(prefers-reduced-motion: reduce)").matches;
+let cleanups=[];
+function cleanup(){cleanups.forEach(f=>{try{f()}catch(e){}});cleanups=[];}
+function esc(s){return s.replace(/&/g,"&amp;").replace(/</g,"&lt;");}
+function gallery(filter){
+ cleanup();
+ const chips=["all",...Object.keys(FX)].map(k=>'<button class="chip" data-f="'+k+'" aria-pressed="'+((filter||"all")===k)+'">'+(k==="all"?"All 24":FX[k])+"</button>").join("");
+ const cards=P.filter(p=>!filter||filter==="all"||p.fx===filter).map((p,i)=>{
+  const n=P.indexOf(p)+1;
+  return '<a class="card" href="#/'+p.id+'"><img src="'+img(n)+'" alt="'+esc(p.ind)+' product photography — '+esc(p.brand)+'" '+(n>6?'loading="lazy"':'')+'><div class="pad"><span class="tag">'+FX[p.fx]+'</span><h3>'+p.ind+"</h3><p>"+esc(p.angle)+"</p></div></a>";
+ }).join("");
+ main.innerHTML='<div class="wrap"><div class="hero-top"><div class="kicker">Pro Shop · Factory → Brand</div>'
+ +"<h1>Your factory made it.<br>Now your brand sells it.</h1>"
+ +'<p class="lede">24 cinematic brand-upgrade templates for manufacturers and exporters — fashion, handbags, luxury goods, toys, diecast and 19 more product industries. Each template pairs real product photography with one signature website effect: particle morph, wind sim, GPU grass, pixel wipe, motion blur, displacement, stacking sections, horizontal scroll or text fill. One accent colour, two quiet layers, big editorial type.</p>'
+ +'<div class="price-strip">Inside Zero scope — no separate template price. <strong>Free Starter $0 · Launch US$2,900 · Store US$4,500</strong> · Care US$149/mo · SEO from $950/mo · GEO from $600/mo. No outcome guarantees.</div>'
+ +'<div class="filters" role="group" aria-label="Filter by effect">'+chips+"</div>"
+ +'<div class="grid">'+cards+"</div></div>";
+ main.querySelectorAll(".chip").forEach(c=>c.addEventListener("click",()=>gallery(c.dataset.f)));
+ window.scrollTo(0,0);
+}
+function detail(p){
+ cleanup();
+ const n=P.indexOf(p)+1;
+ const fxExtra={
+  stack:'<section class="blk"><div class="wrap"><h3>Stacked, like the collection itself</h3><p>Scroll — each chapter slides over the last. Stacking sections turn a catalogue into a story.</p><div class="stack-wrap">'
+   +[["01 · The factory","Years of OEM craft, now with our name on it. Every process below happens under our roof."],["02 · The materials","Traceable inputs, published specs, no anonymous sourcing. Buyers can verify what they pay for."],["03 · The finish","Inspected piece by piece before it leaves. The brand promise is a QC report, not a slogan."]]
+   .map((c,i)=>'<div class="stack-card" style="background:var(--surface);transform:scale('+(1-i*0.02)+')"><h4>'+c[0]+"</h4><p>"+c[1]+"</p></div>").join("")+"</div></div></section>",
+  hscroll:'<section class="blk"><div class="h-outer" id="hOuter"><div class="h-sticky"><div class="wrap"><h3>The journey, sideways</h3><p>Keep scrolling — the collection travels horizontally, like the product itself.</p></div><div class="h-strip" id="hStrip">'
+   +[["Designed","Sketched and prototyped in-house."],["Made","Produced on our own lines, batch by batch."],["Checked","Every unit inspected before packing."],["Shipped","Tracked worldwide, duties handled."],["Supported","Real humans, spare parts, repairs."]]
+   .map(c=>'<div class="h-panel"><h4>'+c[0]+"</h4><p>"+c[1]+"</p></div>").join("")+'</div><div class="h-prog"><i id="hBar"></i></div></div></div></section>',
+  textfill:'<section class="blk"><div class="wrap"><p class="fill-text" id="fillText">'+esc(p.head)+" "+esc(p.angle)+'</p><p class="fx-note">Text fill — the headline fills with colour as you scroll.</p></div></section>'
+ }[p.fx]||"";
+ main.innerHTML='<article class="tpl" style="--bg:'+p.bg+";--ink:"+p.ink+";--acc:"+p.acc+";--surface:"+p.surf+'">'
+ +'<div class="wrap"><a class="back" href="#/">← All 24 Pro Shop templates</a></div>'
+ +'<div class="tpl-hero" id="hero"><img class="ph" id="heroImg" src="'+img(n)+'" alt="'+esc(p.ind)+' — '+esc(p.brand)+' product photography"><div class="shade"></div><div id="fxHost"></div>'
+ +'<div class="copy"><div class="brand">'+esc(p.brand)+" · "+p.ind+'</div><h2>'+esc(p.head)+'</h2><p class="sub">'+esc(p.sub)+'</p>'
+ +'<div class="cta-row"><a class="btn" href="#pdp">Shop the sample product</a><a class="btn-ghost" href="#story">Our factory story</a></div>'
+ +'<p class="fx-note">Signature effect: '+FX[p.fx]+"</p></div></div>"
+ +fxExtra
+ +'<section class="blk" id="pdp"><div class="wrap"><div class="sample">Sample product · demo content</div><div class="pdp"><div class="visual"><div><div class="big">'+esc(p.prod)+'</div><p>'+esc(p.angle)+'</p></div></div>'
+ +"<div><h3>"+esc(p.prod)+'</h3><div class="price">'+p.price+'</div><p>Options</p><div class="opts">'
+ +p.opts.map((o,i)=>'<button class="opt" aria-pressed="'+(i===0)+'">'+esc(o)+"</button>").join("")
+ +'</div><div class="cta-row"><a class="btn" href="#trust">Add to cart — sample</a></div>'
+ +'<table class="specs">'+p.specs.map(s=>"<tr><th>"+esc(s[0])+"</th><td>"+esc(s[1])+"</td></tr>").join("")+"</table></div></div></div></section>"
+ +'<section class="blk" id="story"><div class="wrap"><h3>From factory floor to front label</h3><p>'+esc(p.story)+"</p><p>"+esc(p.angle)+" This template gives that story a cinematic home: one accent colour, two quiet layers, real product photography and a single signature effect — "+FX[p.fx].toLowerCase()+" — instead of a generic catalogue grid.</p></div></section>"
+ +'<section class="blk" id="trust"><div class="wrap"><h3>Talk to a real person</h3><div class="trust">'
+ +'<div class="box"><h4>Customer care</h4>Message or email us — a person from the factory team replies within one business day. Order help, sizing, spare parts.</div>'
+ +'<div class="box"><h4>Shipping &amp; returns</h4>Tracked worldwide delivery with duties handled where stated. Returns window and prepaid labels shown on every product page.</div>'
+ +'<div class="box"><span class="sample">Sample review</span><h4>“Quality I could verify”</h4>“Specs, batch details and a human reply before I ordered. This is how factory-direct should feel.”</div>'
+ +'<div class="box"><span class="sample">Sample review</span><h4>“Bought the story, kept the product”</h4>“The brand story sold me; the finish and packaging made me reorder.”</div>'
+ +"</div>"
+ +'<div class="price-strip">Build this template inside Zero scope: <strong>Launch US$2,900 · Store US$4,500</strong> · Care US$149/mo · SEO from $950/mo · GEO from $600/mo. No outcome guarantees.</div>'
+ +'<div class="cta-row"><a class="btn" href="/#contact">Start your brand upgrade</a><a class="btn-ghost" href="#/">Back to all 24</a></div>'
+ +"</div></section></article>";
+ main.querySelectorAll(".opt").forEach(o=>o.addEventListener("click",()=>{main.querySelectorAll(".opt").forEach(x=>x.setAttribute("aria-pressed","false"));o.setAttribute("aria-pressed","true");}));
+ window.scrollTo(0,0);
+ initEffect(p);
+}
+function route(){
+ const m=location.hash.match(/^#\/(p\d{1,2})$/);
+ const p=m&&P.find(x=>x.id===m[1]);
+ if(p)detail(p);else gallery();
+}
+addEventListener("hashchange",route);
+document.getElementById("menuBtn").addEventListener("click",()=>document.getElementById("navlinks").classList.toggle("open"));
+/* ---------- effects ---------- */
+function canvasLayer(host){const c=document.createElement("canvas");c.className="fx-layer";host.appendChild(c);const ctx=c.getContext("2d");function size(){const r=host.parentElement.getBoundingClientRect();c.width=Math.min(r.width,1600);c.height=Math.min(r.height,1000);}size();addEventListener("resize",size);cleanups.push(()=>removeEventListener("resize",size));return[c,ctx];}
+function loop(fn,el){let raf,run=true,visible=true;const io=new IntersectionObserver(e=>visible=e[0].isIntersecting);io.observe(el);function tick(t){if(!run)return;if(visible)fn(t);raf=requestAnimationFrame(tick);}raf=requestAnimationFrame(tick);cleanups.push(()=>{run=false;cancelAnimationFrame(raf);io.disconnect();});}
+function initEffect(p){
+ if(reduced)return;
+ const host=document.getElementById("fxHost"),hero=document.getElementById("hero");
+ const acc=p.acc;
+ if(p.fx==="particle"){
+  const[c,x]=canvasLayer(host);let pts=[],t0=performance.now();
+  function shape(text){const o=document.createElement("canvas");o.width=600;o.height=200;const g=o.getContext("2d");g.font="900 120px system-ui";g.textAlign="center";g.fillStyle="#fff";g.fillText(text,300,140);const d=g.getImageData(0,0,600,200).data,out=[];for(let i=0;i<600;i+=6)for(let j=0;j<200;j+=6)if(d[(j*600+i)*4+3]>128)out.push([i/600,j/200]);return out;}
+  const A=shape(p.brand.split(" ")[0].toUpperCase().slice(0,6)),B=shape("ZERO.");
+  const N=Math.min(900,Math.max(A.length,B.length));
+  for(let i=0;i<N;i++)pts.push({a:A[i%A.length],b:B[i%B.length],s:Math.random()*6.28});
+  loop(t=>{const ph=((t-t0)%6000)/6000,pr=ph<.5?ph*2:(1-ph)*2,e=pr*pr*(3-2*pr);x.clearRect(0,0,c.width,c.height);x.fillStyle=acc;pts.forEach(pt=>{const px=(pt.a[0]+(pt.b[0]-pt.a[0])*e)*c.width*.7+c.width*.15+Math.sin(t/700+pt.s)*3,py=(pt.a[1]+(pt.b[1]-pt.a[1])*e)*c.height*.34+c.height*.08;x.globalAlpha=.75;x.fillRect(px,py,2.4,2.4);});x.globalAlpha=1;},hero);
+ }
+ if(p.fx==="wind"){
+  const[c,x]=canvasLayer(host);let gust={x:-999,y:-999};hero.addEventListener("pointermove",e=>{const r=hero.getBoundingClientRect();gust={x:e.clientX-r.left,y:e.clientY-r.top};});
+  const ps=Array.from({length:260},()=>({x:Math.random()*1600,y:Math.random()*900,s:.6+Math.random()*1.8}));
+  loop(t=>{x.clearRect(0,0,c.width,c.height);x.strokeStyle=acc;x.lineWidth=1.4;ps.forEach(pt=>{const ang=Math.sin(pt.y*.008+t/1600)*.7+Math.cos(pt.x*.004-t/2200)*.4;let vx=Math.cos(ang)*3.2*pt.s,vy=Math.sin(ang)*1.6*pt.s;const dx=pt.x-gust.x,dy=pt.y-gust.y,d2=dx*dx+dy*dy;if(d2<26000){vx+=dx/Math.sqrt(d2+1)*4;vy+=dy/Math.sqrt(d2+1)*4;}x.globalAlpha=.5;x.beginPath();x.moveTo(pt.x,pt.y);x.lineTo(pt.x-vx*7,pt.y-vy*7);x.stroke();pt.x+=vx;pt.y+=vy;if(pt.x>c.width+20||pt.y<-20||pt.y>c.height+20){pt.x=-10;pt.y=Math.random()*c.height;}});x.globalAlpha=1;},hero);
+ }
+ if(p.fx==="grass"){
+  const[c,x]=canvasLayer(host);let mx=-999;hero.addEventListener("pointermove",e=>{const r=hero.getBoundingClientRect();mx=(e.clientX-r.left)/r.width*c.width;});
+  const blades=Array.from({length:700},(_,i)=>({x:Math.random(),h:.14+Math.random()*.3,ph:Math.random()*6.28,w:1+Math.random()*2}));
+  loop(t=>{x.clearRect(0,0,c.width,c.height);blades.forEach(b=>{const bx=b.x*c.width,bh=b.h*c.height;let bend=Math.sin(t/900+b.ph)*14;const d=bx-mx;if(Math.abs(d)<110)bend+=(d>0?1:-1)*(110-Math.abs(d))*.55;x.strokeStyle=acc;x.globalAlpha=.55;x.lineWidth=b.w;x.beginPath();x.moveTo(bx,c.height);x.quadraticCurveTo(bx+bend*.4,c.height-bh*.6,bx+bend,c.height-bh);x.stroke();});x.globalAlpha=1;},hero);
+ }
+ if(p.fx==="pixel"){
+  const grid=document.createElement("div");grid.className="pixel-grid";const cols=18,rows=10;grid.style.gridTemplateColumns="repeat("+cols+",1fr)";grid.style.gridTemplateRows="repeat("+rows+",1fr)";
+  for(let i=0;i<cols*rows;i++){const cell=document.createElement("i");cell.style.transitionDelay=((i%cols)+(Math.floor(i/cols)))*28+"ms";grid.appendChild(cell);}
+  hero.appendChild(grid);requestAnimationFrame(()=>requestAnimationFrame(()=>grid.classList.add("done")));
+  hero.addEventListener("click",()=>{grid.classList.remove("done");setTimeout(()=>grid.classList.add("done"),650);});
+ }
+ if(p.fx==="motion"){
+  let last=0;function spawn(px,py){const now=performance.now();if(now-last<40)return;last=now;const g=document.createElement("div");g.className="ghost";const s=26+Math.random()*46;g.style.cssText="left:"+(px-s/2)+"px;top:"+(py-s/2)+"px;width:"+s+"px;height:"+s+"px;background:"+acc+";opacity:.55";hero.appendChild(g);g.animate([{transform:"translate(0,0) scale(1)",opacity:.55},{transform:"translate(-70px,10px) scale(.25)",opacity:0}],{duration:650,easing:"ease-out"}).onfinish=()=>g.remove();}
+  hero.addEventListener("pointermove",e=>{const r=hero.getBoundingClientRect();spawn(e.clientX-r.left,e.clientY-r.top);});
+  let t0=performance.now();loop(t=>{const r=hero.getBoundingClientRect();spawn(r.width*(.15+.7*((t-t0)%3600)/3600),r.height*.34+Math.sin(t/500)*36);},hero);
+ }
+ if(p.fx==="displace"){
+  const svg=document.createElementNS("http://www.w3.org/2000/svg","svg");svg.setAttribute("width","0");svg.setAttribute("height","0");svg.style.position="absolute";
+  svg.innerHTML='<filter id="dispFx"><feTurbulence type="fractalNoise" baseFrequency="0.012 0.02" numOctaves="2" seed="7" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="0" id="dispMap"/></filter>';
+  document.body.appendChild(svg);cleanups.push(()=>svg.remove());
+  const imgEl=document.getElementById("heroImg");imgEl.style.filter="url(#dispFx)";
+  let target=0,cur=0;hero.addEventListener("pointerenter",()=>target=42);hero.addEventListener("pointerleave",()=>target=0);
+  hero.addEventListener("click",()=>{target=60;setTimeout(()=>target=0,700);});
+  loop(()=>{cur+=(target-cur)*.07;const m=document.getElementById("dispMap");if(m)m.setAttribute("scale",cur.toFixed(1));},hero);
+ }
+ if(p.fx==="hscroll"){
+  const outer=document.getElementById("hOuter"),strip=document.getElementById("hStrip"),bar=document.getElementById("hBar");
+  function onScroll(){const r=outer.getBoundingClientRect(),total=outer.offsetHeight-innerHeight,pr=Math.min(1,Math.max(0,-r.top/Math.max(total,1)));const travel=Math.max(0,strip.scrollWidth-innerWidth+40);strip.style.transform="translateX("+(-travel*pr)+"px)";bar.style.width=(pr*100)+"%";}
+  outer.style.height="280vh";addEventListener("scroll",onScroll,{passive:true});cleanups.push(()=>removeEventListener("scroll",onScroll));onScroll();
+ }
+ if(p.fx==="textfill"){
+  const el=document.getElementById("fillText");
+  function onScroll(){const r=el.getBoundingClientRect(),pr=Math.min(1,Math.max(0,(innerHeight*.85-r.top)/(innerHeight*.7)));el.style.setProperty("--fill",(pr*100)+"%");}
+  addEventListener("scroll",onScroll,{passive:true});cleanups.push(()=>removeEventListener("scroll",onScroll));onScroll();
+ }
+}
+route();
+</script>
+<div id="google_translate_element"></div>
+<script>
+function googleTranslateElementInit(){ new google.translate.TranslateElement({pageLanguage:'en', includedLanguages:'en,zh-TW,zh-CN,ja,ko', autoDisplay:false}, 'google_translate_element'); }
+(function(){
+  var sel = document.getElementById('langJump'); if (!sel) return;
+  var saved = null; try { saved = localStorage.getItem('zeroLang'); } catch(e) {}
+  if (saved === 'en') {
+    var host2 = location.hostname;
+    ['', '; domain=' + host2, '; domain=.' + host2, '; domain=supanovo.com', '; domain=.supanovo.com'].forEach(function(d){
+      document.cookie = 'googtrans=; expires=Thu, 01 Jan 1970 00:00:00 UTC; path=/' + d;
+    });
+    sel.value = 'en';
+  } else {
+    var m = document.cookie.match(/googtrans=\/en\/([a-zA-Z-]+)/);
+    if (m && m[1] !== 'en') sel.value = m[1];
+  }
+  if (saved !== 'en') {
+    var s = document.createElement('script');
+    s.src = 'https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit';
+    document.body.appendChild(s);
+  }
+  sel.addEventListener('change', function(){
+    var lang = sel.value;
+    if (lang === 'en') {
+      var host = location.hostname;
+      ['', '; domain=' + host, '; domain=.' + host, '; domain=supanovo.com', '; domain=.supanovo.com'].forEach(function(d){
+        document.cookie = 'googtrans=; expires=Thu, 01 Jan 1970 00:00:00 UTC; path=/' + d;
+        document.cookie = 'googtrans=/en/en; path=/' + d;
+      });
+      try { localStorage.setItem('zeroLang', 'en'); } catch(e) {}
+      location.reload(); return;
+    }
+    try { localStorage.setItem('zeroLang', lang); } catch(e) {}
+    var host3 = location.hostname;
+    ['', '; domain=' + host3, '; domain=.' + host3, '; domain=supanovo.com', '; domain=.supanovo.com'].forEach(function(d){
+      document.cookie = 'googtrans=/en/' + lang + '; path=/' + d;
+    });
+    location.reload();
+  });
+})();
+</script>
+</body>
+</html>
