@@ -337,7 +337,58 @@ function initScrub(){
  render();
 }
 function heroEl(){return document.getElementById('hero');}
+
+const FILMS={
+ p1:{src:"proshop-vid/p01-fashion.mp4",poster:"proshop-vid/p01-poster.jpg",kick:"One take · Scroll to play",head:"From cloth to worn. One take.",alt:"One-take film: chalk on fabric, cutting and sewing a garment, finished piece on a rail, customer trying it on by a window",notes:[["Raw materials","Chalk lines on cloth — the pattern starts as a drawing."],["Production","Cut and sewn by hand, seam by seam."],["On the rail","Finished and presented under your own label."],["Worn","She tries it on by the window. Fit is the brand."]]},
+ p2:{src:"proshop-vid/p02-handbags.mp4",poster:"proshop-vid/p02-poster.jpg",kick:"360° turntable · Scroll to turn",head:"Every stitch, every angle.",alt:"360 degree turntable film of a finished handbag showing front, side, hardware and back",notes:[["Front","Silhouette and hardware, straight on."],["Profile","Depth, gusset and handle drop."],["Back","Clean panel, even stitching, no shortcuts."],["Full turn","One slow rotation — inspect it like a buyer."]]},
+ p4:{src:"proshop-vid/p04-toys.mp4",poster:"proshop-vid/p04-poster.jpg",kick:"One take · Scroll to play",head:"From wood and plush to playtime.",alt:"One-take film: wood blocks and plush fabric, sanding and painting, toys on a shelf, a child stacking blocks and hugging a plush rabbit",notes:[["Raw materials","Wood, plush and paint on the bench."],["Production","Sanded smooth, painted, stitched soft."],["On the shelf","Boxed and displayed under your own name."],["Playtime","Stacked, hugged, loved. That is the review."]]},
+ p5:{src:"proshop-vid/p05-diecast.mp4",poster:"proshop-vid/p05-poster.jpg",kick:"360° turntable · Scroll to turn",head:"Collector grade, all the way round.",alt:"360 degree turntable film of a green classic convertible diecast model car",notes:[["Front three-quarter","Grille, lights and paint depth."],["Profile","Wheelbase, chrome and shut lines."],["Rear","Badging and exhaust detail."],["Full turn","A slow rotation collectors can scrub."]]},
+ p7:{src:"proshop-vid/p07-sunglasses.mp4",poster:"proshop-vid/p07-poster.jpg",kick:"One take · Scroll to play",head:"From acetate to sunlight.",alt:"One-take film: tortoiseshell sunglasses close-up, craftsman polishing lenses, seaside shop display, customer wearing them and smiling",notes:[["The frame","Tortoiseshell acetate, polished by hand."],["Production","Lenses fitted, hinges aligned."],["On display","By the sea, where sunglasses belong."],["Worn","On her face, in the sun. Sold."]]},
+};
+function filmScrub(p){
+ const f=FILMS[p.id];if(!f)return "";
+ const ranges=[[0,0.25],[0.25,0.5],[0.5,0.75],[0.75,1.01]];
+ const notes=f.notes.map((n,i)=>'<div class="scrub-note" data-from="'+ranges[i][0]+'" data-to="'+ranges[i][1]+'" style="'+(i<3?'top:15vh':'bottom:8vh')+'"><div class="no">0'+(i+1)+'</div><h3>'+n[0]+'</h3><p>'+n[1]+'</p></div>').join("");
+ return '<section class="scrub-sec" id="filmSec" aria-label="'+esc(p.ind)+' product film"><div class="scrub-stage"><div class="wrap" style="width:100%"><div class="scrub-frame">'
+ +'<video id="filmVid" src="'+f.src+'" poster="'+f.poster+'" muted playsinline preload="auto" aria-label="'+esc(f.alt)+'"></video>'
+ +'<div class="scrub-shade"></div><div class="scrub-head"><div class="kicker">'+f.kick+'</div><h2>'+f.head+'</h2></div>'
+ +notes+'<div class="scrub-bar" aria-hidden="true"><i id="filmBar"></i></div>'
+ +'</div></div></div></section>';
+}
+function initFilmScrub(p){
+ const sec=document.getElementById("filmSec");if(!sec)return;
+ const vid=document.getElementById("filmVid"),bar=document.getElementById("filmBar");
+ const notes=[...sec.querySelectorAll(".scrub-note")];
+ if(reduced){
+  sec.className="scrub-static";
+  vid.removeAttribute("src");vid.load();
+  const img=document.createElement("img");img.src=FILMS[p.id].poster;img.alt=FILMS[p.id].alt;
+  vid.replaceWith(img);notes.forEach(n=>n.remove());bar.parentElement.remove();
+  const ul=document.createElement("ol");ul.className="scrub-list";
+  FILMS[p.id].notes.forEach(n=>{const li=document.createElement("li");li.textContent=n[0]+" — "+n[1];ul.appendChild(li);});
+  sec.appendChild(ul);return;
+ }
+ let ticking=false;
+ function render(){
+  ticking=false;
+  const total=sec.offsetHeight-innerHeight;if(total<=0)return;
+  const prog=Math.min(1,Math.max(0,-sec.getBoundingClientRect().top/total));
+  const dur=(vid.duration&&isFinite(vid.duration))?vid.duration:10;
+  const t=prog*Math.max(0,dur-0.05);
+  if(Math.abs(vid.currentTime-t)>0.03){try{vid.currentTime=t;}catch(e){}}
+  bar.style.width=(prog*100).toFixed(1)+"%";
+  notes.forEach(n=>{n.classList.toggle("on",prog>=parseFloat(n.dataset.from)&&prog<parseFloat(n.dataset.to));});
+ }
+ function onScroll(){if(!ticking){ticking=true;requestAnimationFrame(render);}}
+ addEventListener("scroll",onScroll,{passive:true});
+ addEventListener("resize",onScroll);
+ vid.addEventListener("loadedmetadata",render);
+ cleanups.push(()=>{removeEventListener("scroll",onScroll);removeEventListener("resize",onScroll);});
+ render();
+}
+
 function vidSlot(p,c){
+ if(FILMS[p.id])return filmScrub(p);
  const label=VID[c.v];
  const prompt=c.v==='360'?'Gemini prompt: studio turntable, slow full 360° rotation, consistent soft light, no text or logo — encoded frame-by-frame so scroll can scrub it.':c.v==='three'?'Three.js viewer: drag to rotate the product in real 3D, tap hotspots for specs, scroll to explode the parts. Built per client from product photos or CAD.':'Gemini prompt: one continuous camera move, hook in two seconds, feature beats in the middle, ending on the hero angle with room for the buy button.';
  if(p.id==='p2')return '<section class="blk"><div class="wrap"><div class="vid-slot"><video src="leather-scroll.mp4" poster="leather-poster.jpg" muted loop playsinline preload="metadata" '+(reduced?'controls':'autoplay')+' aria-label="Leather goods 360 style product film"></video><div class="vcopy"><span class="tag">Video layer · '+label+' · live example</span><h4>Inspect every stitch</h4><p>'+prompt+'</p></div></div></div></section>';
@@ -387,6 +438,7 @@ function detail(p){
  initEffect(p,c.h,document.getElementById('fxHost'),heroEl(),document.getElementById('heroImg'));
  initEffect(p,c.m,document.getElementById('fxHost2'),document.getElementById('motionBand'),null);
  initScrollFx(p,c.s);
+ initFilmScrub(p);
 }
 function route(){
  const m=location.hash.match(/^#\/(p\d{1,2})$/);
