@@ -65,6 +65,7 @@ section.blk{padding:52px 0}
 .blk p{line-height:1.7;color:var(--ink);opacity:.88;max-width:720px}
 .pdp{display:grid;grid-template-columns:1.1fr 1fr;gap:34px;align-items:start}
 .pdp .visual{border-radius:20px;min-height:340px;display:flex;align-items:flex-end;padding:26px;background:var(--surface);border:1px solid rgba(127,127,127,.25)}
+.pdp .visual.has-img{position:relative;overflow:hidden;padding:0;min-height:420px}.pdp .visual.has-img img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.pdp .visual.has-img .cap{position:relative;z-index:2;width:100%;padding:22px 26px;background:linear-gradient(0deg,rgba(0,0,0,.72),transparent);color:#fff}.svc-card{margin:0 0 18px;border-radius:20px;overflow:hidden;border:1px solid rgba(127,127,127,.25)}.svc-card img{width:100%;height:min(52svh,520px);object-fit:cover;display:block}.svc-card figcaption{padding:14px 18px;background:var(--surface);font-size:15px;line-height:1.6}
 .pdp .visual .big{font-size:clamp(30px,4vw,48px);font-weight:900;letter-spacing:-.02em;line-height:1.05}
 .price{font-size:34px;font-weight:900;margin:8px 0}
 .opts{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}
@@ -432,13 +433,13 @@ function detail(p){
  +fxExtra
  +'<section class="blk"><div class="wrap"><div class="motion-band" id="motionBand"><div id="fxHost2"></div><div class="band-copy"><div class="sample">Motion layer · '+FX[c.m]+'</div><h4>Movement matched to the product</h4><p>The second effect never fights the hero — it carries the product\'s character through the middle of the page. Move your pointer through it.</p></div></div></div></section>'
  +vidSlot(p,c)
- +'<section class="blk" id="pdp"><div class="wrap"><div class="sample">Sample product · demo content</div><div class="pdp"><div class="visual"><div><div class="big">'+esc(p.prod)+'</div><p>'+esc(p.angle)+'</p></div></div>'
+ +'<section class="blk" id="pdp"><div class="wrap"><div class="sample">Sample product · demo content</div><div class="pdp">'+(FILMS[p.id]?'<div class="visual has-img"><img src="proshop-img/'+p.id.replace("p","p0")+'-pdp.jpg" alt="'+esc(p.prod)+' — studio product photography"><div class="cap"><div class="big">'+esc(p.prod)+'</div><p>'+esc(p.angle)+'</p></div></div>':'<div class="visual"><div><div class="big">'+esc(p.prod)+'</div><p>'+esc(p.angle)+'</p></div></div>')
  +"<div><h3>"+esc(p.prod)+'</h3><div class="price">'+p.price+'</div><p>Options</p><div class="opts">'
  +p.opts.map((o,i)=>'<button class="opt" aria-pressed="'+(i===0)+'">'+esc(o)+"</button>").join("")
  +'</div><div class="cta-row"><a class="btn" href="#trust">Add to cart — sample</a></div>'
  +'<table class="specs">'+p.specs.map(s=>"<tr><th>"+esc(s[0])+"</th><td>"+esc(s[1])+"</td></tr>").join("")+"</table></div></div></div></section>"
  +'<section class="blk" id="story"><div class="wrap"><h3>From factory floor to front label</h3><p>'+esc(p.story)+"</p><p>"+esc(p.angle)+" This template gives that story a cinematic home: one accent colour, two quiet layers, real product photography and a layered effect combo — "+comboTags(p).join(' + ').toLowerCase()+" — instead of a generic catalogue grid.</p></div></section>"
- +'<section class="blk" id="trust"><div class="wrap"><h3>Talk to a real person</h3><div class="trust">'
+ +'<section class="blk" id="trust"><div class="wrap"><h3>Talk to a real person</h3>'+(FILMS[p.id]?'<figure class="svc-card"><img src="proshop-img/'+p.id.replace("p","p0")+'-service.jpg" alt="'+esc(p.ind)+' — professional service and quality inspection"><figcaption><strong>Real service, real faces.</strong> Fitting, inspection and aftercare by the people who make the product — photographed in the workshop and boutique.</figcaption></figure>':"")+'<div class="trust">'
  +'<div class="box"><h4>Customer care</h4>Message or email us — a person from the factory team replies within one business day. Order help, sizing, spare parts.</div>'
  +'<div class="box"><h4>Shipping &amp; returns</h4>Tracked worldwide delivery with duties handled where stated. Returns window and prepaid labels shown on every product page.</div>'
  +'<div class="box"><span class="sample">Sample review</span><h4>“Quality I could verify”</h4>“Specs, batch details and a human reply before I ordered. This is how factory-direct should feel.”</div>'
