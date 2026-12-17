@@ -527,8 +527,8 @@ function initEffect(p,fx,host,hero,imgEl){
  }
  if(fx==="grass"){
   const[c,x]=canvasLayer(host);let mx=-999;hero.addEventListener("pointermove",e=>{const r=hero.getBoundingClientRect();mx=(e.clientX-r.left)/r.width*c.width;});
-  const blades=Array.from({length:700},(_,i)=>({x:Math.random(),h:.14+Math.random()*.3,ph:Math.random()*6.28,w:1+Math.random()*2}));
-  loop(t=>{x.clearRect(0,0,c.width,c.height);blades.forEach(b=>{const bx=b.x*c.width,bh=b.h*c.height;let bend=Math.sin(t/900+b.ph)*14;const d=bx-mx;if(Math.abs(d)<110)bend+=(d>0?1:-1)*(110-Math.abs(d))*.55;x.strokeStyle=acc;x.globalAlpha=.55;x.lineWidth=b.w;x.beginPath();x.moveTo(bx,c.height);x.quadraticCurveTo(bx+bend*.4,c.height-bh*.6,bx+bend,c.height-bh);x.stroke();});x.globalAlpha=1;},hero);
+  const blades=Array.from({length:350},(_,i)=>({x:Math.random(),h:.07+Math.random()*.15,ph:Math.random()*6.28,w:.6+Math.random()}));
+  loop(t=>{x.clearRect(0,0,c.width,c.height);blades.forEach(b=>{const bx=b.x*c.width,bh=b.h*c.height;let bend=Math.sin(t/900+b.ph)*7;const d=bx-mx;if(Math.abs(d)<70)bend+=(d>0?1:-1)*(70-Math.abs(d))*.3;x.strokeStyle=acc;x.globalAlpha=.28;x.lineWidth=b.w;x.beginPath();x.moveTo(bx,c.height);x.quadraticCurveTo(bx+bend*.4,c.height-bh*.6,bx+bend,c.height-bh);x.stroke();});x.globalAlpha=1;},hero);
  }
  if(fx==="pixel"){
   const grid=document.createElement("div");grid.className="pixel-grid";const cols=18,rows=10;grid.style.gridTemplateColumns="repeat("+cols+",1fr)";grid.style.gridTemplateRows="repeat("+rows+",1fr)";
