@@ -4,9 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Zero — 12 Website Templates</title>
-<meta name="description" content="Zero 12 industry website templates, simple to premium scroll-animated. Each with a landing page and a product or service detail page.">
-<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+<meta name="description" content="Zero 12 industry website templates, simple to professional and commerce. Each with a landing page and a product or service detail page.">
 <style>
 *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;background:#07120d;color:#eef5ef;line-height:1.55}
 a{color:inherit}button{font:inherit;cursor:pointer}:focus-visible{outline:3px solid #7ee2a0;outline-offset:3px}
@@ -28,7 +26,7 @@ header.top{position:sticky;top:0;z-index:50;background:rgba(7,18,13,.92);backdro
 .card .thumb{height:150px;position:relative;overflow:hidden}
 .card .body{padding:18px;display:flex;flex-direction:column;gap:8px;flex:1}
 .tag{display:inline-block;font-size:12px;font-weight:700;padding:3px 10px;border-radius:999px;background:#123524;color:#8fe6ab;width:max-content}
-.tag.premium{background:#3a2c07;color:#ffd970}.card h2{margin:0;font-size:21px;letter-spacing:-.02em}.card p{margin:0;color:#b9cec0;font-size:14px;flex:1}
+.card h2{margin:0;font-size:21px;letter-spacing:-.02em}.card p{margin:0;color:#b9cec0;font-size:14px;flex:1}
 .card .plat{font-size:12px;color:#8aa894}.card .acts{display:flex;gap:10px;margin-top:8px}
 .btn{display:inline-block;text-decoration:none;border-radius:999px;padding:11px 20px;min-height:44px;border:1px solid currentColor;font-weight:650;background:transparent;color:inherit}
 .btn.solid{background:var(--acc,#35d46a);border-color:var(--acc,#35d46a);color:#07120d}
@@ -64,23 +62,10 @@ details{border-bottom:1px solid var(--line);padding:16px 0}summary{font-weight:7
 .opts button[aria-pressed="true"]{background:var(--acc);color:var(--onacc,#fff);border-color:var(--acc);font-weight:700}
 .specs{width:100%;border-collapse:collapse;margin:18px 0}.specs td{padding:10px 0;border-bottom:1px solid var(--line);font-size:14px}.specs td:first-child{opacity:.7;width:42%}
 .thumbs{display:flex;gap:10px;margin-top:12px}.thumbs div{flex:1;height:76px;border-radius:12px;background:var(--vis);border:1px solid var(--line)}
-/* premium scroll */
-.seq{position:relative;height:360vh;background:#000}
-.stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;background:#000}
-.stage video,.stage img.poster{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.anno{position:absolute;left:6vw;right:6vw;top:15vh;color:#fff;text-shadow:0 2px 24px rgba(0,0,0,.65);opacity:0;transition:opacity .35s;pointer-events:none}
-.anno.on{opacity:1}.anno .no{font-size:13px;font-weight:800;letter-spacing:.18em}
-.anno h2{font-size:clamp(34px,6vw,72px);line-height:1;margin:8px 0;letter-spacing:-.035em;max-width:11em}
-.anno p{font-size:clamp(15px,2vw,19px);max-width:34em;margin:0}
-.anno.last{top:auto;bottom:8vh}
-.pbar{position:absolute;left:6vw;right:6vw;bottom:26px;height:3px;background:rgba(255,255,255,.28)}
-.pbar i{display:block;height:100%;width:0;background:#fff}
-.pct{position:absolute;right:6vw;bottom:40px;color:#fff;font-weight:800;font-size:14px;text-shadow:0 1px 10px #000}
-.scroll-hint{position:absolute;left:6vw;bottom:40px;color:#fff;font-size:13px;opacity:.9;text-shadow:0 1px 10px #000}
 footer.foot{border-top:1px solid #1d3327;padding:28px 20px;color:#9db8a7;font-size:13px}
 footer.foot .in{max-width:1240px;margin:auto}
 @media(max-width:820px){.arch-split .hero,.arch-shop .hero,.pdp{grid-template-columns:1fr}.menu-list{grid-template-columns:1fr}.visual{min-height:230px}.pdp .visual{min-height:300px}}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.anno{transition:none}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 
 /* photography-led rebuild 2026-12-12 */
 .card .thumb{height:215px}.card .thumb img,.visual img{width:100%;height:100%;object-fit:cover;display:block}
@@ -150,13 +135,12 @@ const T=[
 {id:"t8",no:"T8",en:"Real Estate & Property",tier:"Professional",plat:"WordPress",theme:"Third-party theme: Real Estate Company — WordPress.org (GPL, free base)",pos:"Listings, area guides and valuation enquiries. IDX/MLS depends on client plugin and data rights.",arch:"split",bg:"#faf7f2",ink:"#241d16",acc:"#8c6a2f",card:"#ffffff",line:"#e7dccb",onacc:"#fff",rad:"4px",font:"Georgia,serif",display:"Georgia,serif",vis:"linear-gradient(155deg,#e9dcc3,#b08d57 55%,#5c4520)",glyph:"house",hero:"Homes priced by evidence, not optimism.",sub:"An agency template with featured listings, sold prices and a valuation form. IDX/MLS feeds connect through the client's own plugin and data licence — not included by default.",cta:"Request a valuation",items:[["3-bed terrace, Maple St","$485,000","Garden, renovated kitchen, chain-free."],["2-bed flat, Station Quarter","$320,000","Balcony, concierge, 0.2 mi to station."],["4-bed house, Hillcrest","$720,000","South garden, garage, school catchment."],["Sold: Elm Avenue","$502,000","Sold in 11 days, 3 offers."]],steps:[["Valuation visit","Comparable sold prices, shown to you."],["Launch plan","Photos, floorplan, portal listings."],["Offers & negotiation","Every offer reported in writing."]],faq:[["What do you charge?","1.25% + tax, no sale no fee, stated in the contract."],["Is MLS data included?","IDX/MLS requires your board membership and plugin; we connect it, we don't supply the data."]],pdp:{name:"3-Bed Terrace — Maple Street",price:"$485,000",unit:"freehold, chain-free",opts:["Book viewing","Request floorplan","Mortgage estimate"],specs:[["Floor area","112 m² / 1,205 sq ft"],["Bedrooms / baths","3 / 2"],["Energy rating","C (certificate available)"],["Tenure","Freehold, no service charge"]],rel:"2-bed flat, Station Quarter"}},
 {id:"t9",no:"T9",en:"Auto Repair Services",tier:"Commerce",plat:"WordPress",theme:"Third-party theme: Auto Repair — WordPress.org (GPL, free base)",pos:"Price list, services and appointment booking for a workshop that answers the phone.",arch:"menu",bg:"#17181a",ink:"#f0f0ee",acc:"#f5a400",card:"#1f2124",line:"#33363b",onacc:"#17181a",rad:"10px",font:"system-ui,-apple-system,sans-serif",display:"system-ui,sans-serif",vis:"repeating-linear-gradient(-45deg,#26282c 0 22px,#1c1e21 22px 44px)",glyph:"gear",hero:"Fixed prices. Old parts back in the boot.",sub:"A workshop template with the price list on the homepage, online booking, and a promise: we call before any extra work.",cta:"Book a service",items:[["Full service","$189","Oil, filters, 40-point check."],["Brake pads & discs","from $240","Per axle, parts and labour."],["Diagnostics","$79","Credited against the repair."],["MOT / inspection","$55","While-you-wait slots daily."]],steps:[["Book a slot","Courtesy car or waiting room, your choice."],["Approval before work","Photo and price sent to your phone."],["Collect & warranty","12-month parts and labour warranty."]],faq:[["Will you call before extra work?","Always. No approval, no work, no charge for the check."],["Do you service EVs?","Yes — tyres, brakes, diagnostics and software updates."]],pdp:{name:"Full Service — Most Cars",price:"$189",unit:"parts and labour included",opts:["Petrol / diesel","Hybrid +$20","EV inspection $129"],specs:[["Includes","Oil & filter, air filter, 40-point check, top-ups"],["Duration","About 2 hours"],["Warranty","12 months parts and labour"],["Extras","Courtesy wash; old parts returned on request"]],rel:"Brake service"}},
 {id:"t10",no:"T10",en:"Cross-Border Seller Brand Store",tier:"Commerce",plat:"Shopify",theme:"Third-party theme: Craft — Shopify Theme Store (free, reusable across stores)",pos:"Brand story, product proof and US-market positioning, with shipping and returns policy up front.",arch:"shop",bg:"#fdfbf7",ink:"#201a14",acc:"#a63d1f",card:"#ffffff",line:"#eadfd2",onacc:"#fff",rad:"18px",font:"'Avenir Next',system-ui,sans-serif",display:"Georgia,serif",vis:"linear-gradient(150deg,#f0ddc4,#cf8a52 55%,#7a3c17)",glyph:"globe",hero:"Designed in Hong Kong. Delivered across America.",sub:"A cross-border brand store template: story first, then proof, US delivery times and returns stated before checkout — or start with a US market-entry consultation.",cta:"Shop the collection",items:[["Travel organiser","$39","Ships from US warehouse, 3–5 days."],["Ceramic tea set","$88","Gift box, breakage replaced free."],["Everyday backpack","$119","Laptop sleeve, water-repellent."],["US market consult","Free intro","Positioning and listing review."]],steps:[["Order in USD","Duties calculated at checkout, no surprises."],["US warehouse dispatch","Tracked, 3–5 working days."],["30-day US returns","Domestic return address, prepaid label."]],faq:[["Where does my order ship from?","Best-selling lines ship from our US warehouse; others are labelled with honest transit times."],["What about customs and tax?","Calculated at checkout for US orders — the price you see is the price you pay."]],pdp:{name:"Everyday Backpack — 20L",price:"$119",unit:"US warehouse, free 3–5 day delivery",opts:["Sand","Clay","Black"],specs:[["Capacity","20 L, padded 16-inch laptop sleeve"],["Material","Recycled nylon, water-repellent finish"],["Warranty","2 years, US-based support"],["Returns","30 days, prepaid US label"]],rel:"Travel organiser"}},
-{id:"t11",no:"T11",en:"Luxury Leather Goods",tier:"Premium Scroll",plat:"Custom animated",theme:"Premium animated tier — within Zero Launch / Store scope",pos:"Cinematic scroll film: hide to finished bag, then the product. The $2,000–5,000 agency form.",arch:"premium",bg:"#120d0a",ink:"#f3eadf",acc:"#c49a5c",card:"#1d1610",line:"#3a2c1e",onacc:"#120d0a",rad:"2px",font:"Georgia,serif",display:"Georgia,serif",vis:"linear-gradient(150deg,#4a3220,#8a5a33 55%,#2a1a0e)",glyph:"bag",hero:"One hide. One bag. No shortcuts.",sub:"A premium scroll-animated template for leather goods: the making is the marketing, and the product page closes the sale.",cta:"View the bag",items:[["The Meridian Tote","$1,450","Full-grain, hand-stitched, numbered."],["Card wallet","$240","Six cards, folded notes, edge-painted."],["Belt, bridle leather","$310","Cut from the same hide as the tote."],["Care kit","$65","Balm, cloth and stitching awl."]],steps:[["Choose your hide","Batch and tannery named on every product."],["Made in 3–4 weeks","Progress photos at stitch and edge stages."],["Lifetime repairs","Re-stitch and edge renewal, priced in advance."]],faq:[["Is each bag really numbered?","Yes — hide batch and maker stamped inside."],["What if it needs repair?","Send it back; repairs are quoted before work starts."]],pdp:{name:"The Meridian Tote",price:"$1,450",unit:"made to order, 3–4 weeks",opts:["Cognac","Espresso","Black"],specs:[["Leather","Full-grain vegetable-tanned, 2.2 mm"],["Construction","Saddle-stitched by hand, solid brass hardware"],["Size","38 × 30 × 14 cm, fits 14-inch laptop"],["Includes","Numbered certificate, dust bag, care balm"]],rel:"Card wallet in matching hide"},film:"leather-scroll.mp4",poster:"leather-poster.jpg",anno:[[0,"01 — The hide","Before luxury, it is just a hide. Full-grain, vegetable-tanned, chosen one at a time."],[.18,"02 — The cut","Panels cut by hand, following the grain — never against it."],[.38,"03 — The stitch","Saddle stitch, two needles, one thread. It cannot unravel."],[.56,"04 — The edge","Edges bevelled, dyed and burnished until they shine like glass."],[.72,"05 — The stamp","Batch and maker stamped inside. Every bag can be traced."],[.86,"06 — The hardware","Solid brass, cast and polished, fitted last."],[.97,"07 — Finished","One hide. One bag. Yours for decades — scroll on to make it yours."]]},
-{id:"t12",no:"T12",en:"Luxury EV Launch",tier:"Premium Scroll",plat:"Custom animated",theme:"Premium animated tier — within Zero Launch / Store scope",pos:"Scroll-driven assembly film into a launch page and model detail. The $2,000–5,000 agency form.",arch:"premium",bg:"#0a0e12",ink:"#edf2f5",acc:"#d7dde2",acc2:"#9fd8e8",card:"#12181e",line:"#26313a",onacc:"#0a0e12",rad:"2px",font:"system-ui,-apple-system,sans-serif",display:"system-ui,sans-serif",vis:"linear-gradient(150deg,#1c2833,#4a6070 55%,#0d141b)",glyph:"car",hero:"Assembled in front of you.",sub:"A premium scroll-animated launch template: parts become a car as you scroll, then range, charging and reservation — in that order.",cta:"Reserve yours",items:[["Aurelion GT","from $89,000","Dual motor, 510 km WLTP range."],["Aurelion Touring","from $74,500","Estate body, 1,640 L with seats down."],["Home wallbox","$1,190 installed","11 kW, load-managed."],["Reservation","$500 refundable","Fully refundable until configuration."]],steps:[["Reserve","$500, refundable, builds your place in line."],["Configure","Trim, wheels and interior, priced live."],["Delivery","Home delivery with a 60-minute handover."]],faq:[["Is the reservation refundable?","Yes, in full, until you confirm your configuration."],["What warranty is included?","5 years vehicle, 8 years / 200,000 km battery."]],pdp:{name:"Aurelion GT — Dual Motor",price:"from $89,000",unit:"reservation $500, refundable",opts:["GT Dual Motor","GT Performance +$12,000","Touring estate"],specs:[["Range","510 km WLTP (manufacturer figure)"],["Charging","10–80% in 24 min, 270 kW DC"],["0–100 km/h","4.1 s (manufacturer figure)"],["Warranty","5 years vehicle, 8 years battery"]],rel:"Home wallbox, installed"},film:"car-scroll.mp4",poster:"car-poster.jpg",anno:[[0,"01 — Parts","Every panel, cell and motor starts as a part on the line."],[.1,"02 — Assembled","Scroll, and the car builds itself — chassis, body, glass, wheels."],[.3,"03 — Form","One surface, no shut-line noise. Designed in the wind tunnel."],[.55,"04 — The finished world","A finished car belongs to a finished life — the craft objects around it."],[.82,"05 — Carried further","From assembly line to everyday carry: range for the whole week."],[.97,"06 — Yours","Reserve with $500, refundable. Scroll on for range and pricing."]]}
+{id:"t11",no:"T11",en:"Luxury Leather Goods",tier:"Commerce",plat:"Custom",theme:"Custom design — within Zero Launch / Store scope",pos:"Numbered, hand-stitched pieces with maker, hide batch and lifetime repairs stated up front.",arch:"shop",bg:"#120d0a",ink:"#f3eadf",acc:"#c49a5c",card:"#1d1610",line:"#3a2c1e",onacc:"#120d0a",rad:"2px",font:"Georgia,serif",display:"Georgia,serif",vis:"linear-gradient(150deg,#4a3220,#8a5a33 55%,#2a1a0e)",glyph:"bag",hero:"One hide. One bag. No shortcuts.",sub:"A leather goods template: the making, the maker and the numbered product page — materials, lead times and repairs stated plainly.",cta:"View the bag",items:[["The Meridian Tote","$1,450","Full-grain, hand-stitched, numbered."],["Card wallet","$240","Six cards, folded notes, edge-painted."],["Belt, bridle leather","$310","Cut from the same hide as the tote."],["Care kit","$65","Balm, cloth and stitching awl."]],steps:[["Choose your hide","Batch and tannery named on every product."],["Made in 3–4 weeks","Progress photos at stitch and edge stages."],["Lifetime repairs","Re-stitch and edge renewal, priced in advance."]],faq:[["Is each bag really numbered?","Yes — hide batch and maker stamped inside."],["What if it needs repair?","Send it back; repairs are quoted before work starts."]],pdp:{name:"The Meridian Tote",price:"$1,450",unit:"made to order, 3–4 weeks",opts:["Cognac","Espresso","Black"],specs:[["Leather","Full-grain vegetable-tanned, 2.2 mm"],["Construction","Saddle-stitched by hand, solid brass hardware"],["Size","38 × 30 × 14 cm, fits 14-inch laptop"],["Includes","Numbered certificate, dust bag, care balm"]],rel:"Card wallet in matching hide"}},
+{id:"t12",no:"T12",en:"Luxury EV Launch",tier:"Commerce",plat:"Custom",theme:"Custom design — within Zero Launch / Store scope",pos:"Model, range, charging and refundable reservation up front, with test-drive booking.",arch:"shop",bg:"#0a0e12",ink:"#edf2f5",acc:"#d7dde2",acc2:"#9fd8e8",card:"#12181e",line:"#26313a",onacc:"#0a0e12",rad:"2px",font:"system-ui,-apple-system,sans-serif",display:"system-ui,sans-serif",vis:"linear-gradient(150deg,#1c2833,#4a6070 55%,#0d141b)",glyph:"car",hero:"Range, charging, reservation — in that order.",sub:"An EV launch template: model, range and charging first, then refundable reservation, configuration and test-drive booking.",cta:"Reserve yours",items:[["Aurelion GT","from $89,000","Dual motor, 510 km WLTP range."],["Aurelion Touring","from $74,500","Estate body, 1,640 L with seats down."],["Home wallbox","$1,190 installed","11 kW, load-managed."],["Reservation","$500 refundable","Fully refundable until configuration."]],steps:[["Reserve","$500, refundable, builds your place in line."],["Configure","Trim, wheels and interior, priced live."],["Delivery","Home delivery with a 60-minute handover."]],faq:[["Is the reservation refundable?","Yes, in full, until you confirm your configuration."],["What warranty is included?","5 years vehicle, 8 years / 200,000 km battery."]],pdp:{name:"Aurelion GT — Dual Motor",price:"from $89,000",unit:"reservation $500, refundable",opts:["GT Dual Motor","GT Performance +$12,000","Touring estate"],specs:[["Range","510 km WLTP (manufacturer figure)"],["Charging","10–80% in 24 min, 270 kW DC"],["0–100 km/h","4.1 s (manufacturer figure)"],["Warranty","5 years vehicle, 8 years battery"]],rel:"Home wallbox, installed"}}
 ];
 const $=s=>document.querySelector(s), main=$("#main");
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
-let triggers=[];
-function cleanup(){triggers.forEach(t=>t.kill&&t.kill());triggers=[];if(window.ScrollTrigger)ScrollTrigger.getAll().forEach(t=>t.kill())}
+function cleanup(){}
 function imgNum(t){return t.id.slice(1).padStart(2,"0")}
 function imgSrc(t,kind){return `templates-img/t${imgNum(t)}-${kind}.jpg`}
 function visual(t,label,kind){kind=kind||"hero";return `<div class="visual"><img src="${imgSrc(t,kind)}" alt="${esc(label)}" loading="lazy" decoding="async"><span class="cap">${esc(t.no)} \u00b7 ${esc(t.en)}</span></div>`}
@@ -197,15 +181,15 @@ function photoSet(t){const person=PEOPLE[t.id];return `<section class="blk"><h2>
 function theme(t){return `--bg:${t.bg};--ink:${t.ink};--acc:${t.acc};--acc2:${t.acc2||t.acc};--card:${t.card};--line:${t.line};--onacc:${t.onacc};--rad:${t.rad};--font:${t.font};--display:${t.display};--vis:${t.vis}`}
 function gallery(filter){
 cleanup();document.title="Zero — 12 Website Templates";
-const tiers=["All","Simple","Professional","Commerce","Premium Scroll"];
+const tiers=["All","Simple","Professional","Commerce"];
 const list=T.filter(t=>!filter||filter==="All"||t.tier===filter);
-main.innerHTML=`<div class="wrap"><div class="gal-hero"><h1>12 templates.<br>Simple to cinematic.</h1>
-<p>Twelve industries with real photography on every card, landing page and PDP, each with a landing page and a product or service detail page (PDP). T1–T4 simple and fast, T5–T8 professional and trust-led, T9–T10 commerce, T11–T12 premium scroll-animated — the $2,000–5,000 agency form, inside Zero Launch / Store scope.</p>
-<p class="price-note">Zero plans: Free Starter $0 · Launch US$2,900 · Store US$4,500 · Care US$149/mo · SEO from $950/mo · GEO from $600/mo. Premium scroll templates are a design tier, not a separate price. No outcome guarantees.</p>
+main.innerHTML=`<div class="wrap"><div class="gal-hero"><h1>12 templates.<br>Simple to professional.</h1>
+<p>Twelve industries with real photography on every card, landing page and PDP, each with a landing page and a product or service detail page (PDP). T1–T4 simple and fast, T5–T8 professional and trust-led, T9–T12 commerce, inside Zero Launch / Store scope.</p>
+<p class="price-note">Zero plans: Free Starter $0 · Launch US$2,900 · Store US$4,500 · Care US$149/mo · SEO from $950/mo · GEO from $600/mo. No outcome guarantees.</p>
 <p class="price-note">These are third-party themes, not Zero original designs — demo images and copy are replaced with your own content. WordPress themes are WordPress.org GPL free base (any Pro upgrade paid separately); Shopify Dawn and Craft are free and reusable across stores; paid theme licences are one per store, paid separately. Allbirds and Gymshark are cited only as Shopify style references, not our work or clients.</p></div>
-<p style="margin:14px 0 0"><a class="btn" href="#/t11/landing">T11 Premium Scroll</a> <a class="btn" href="#/t12/landing">T12 Premium Scroll</a></p><div class="filters" role="group" aria-label="Filter by tier">${tiers.map(x=>`<button data-f="${x}" aria-pressed="${(filter||"All")===x}">${x==="All"?"All 12":x}</button>`).join("")}</div>
+<div class="filters" role="group" aria-label="Filter by tier">${tiers.map(x=>`<button data-f="${x}" aria-pressed="${(filter||"All")===x}">${x==="All"?"All 12":x}</button>`).join("")}</div>
 <div class="grid">${list.map(t=>`<article class="card"><div class="thumb">${visual(t,t.en+" template preview")}</div><div class="body">
-<span class="tag ${t.tier==="Premium Scroll"?"premium":""}">${t.tier}${t.tier==="Premium Scroll"?" · Scroll animated":""}</span>
+<span class="tag">${t.tier}</span>
 <h2>${t.no} — ${esc(t.en)}</h2><p>${esc(t.pos)}</p>
 <div class="plat">${esc(t.plat)} · ${esc(t.theme)}</div>
 <div class="acts" style="--acc:${t.acc}"><a class="btn solid" href="#/${t.id}/landing">Landing page</a><a class="btn" href="#/${t.id}/pdp">PDP detail</a></div>
@@ -216,14 +200,13 @@ function itemsHtml(t){
 if(t.arch==="menu")return `<div class="menu-list">${t.items.map(i=>`<div class="row"><div><strong>${esc(i[0])}</strong><br><small>${esc(i[2])}</small></div><strong>${esc(i[1])}</strong></div>`).join("")}</div>`;
 return `<div class="items">${t.items.map(i=>`<article class="item"><h3>${esc(i[0])}</h3><div class="pr">${esc(i[1])}</div><p>${esc(i[2])}</p></article>`).join("")}</div>`}
 function landingBody(t){return `<div class="in">${photoSet(t)}
-<section class="blk"><h2>${t.tier==="Commerce"||t.tier==="Premium Scroll"?"The collection":"Services & prices"}</h2>${itemsHtml(t)}</section>
+<section class="blk"><h2>${t.tier==="Commerce"?"The collection":"Services & prices"}</h2>${itemsHtml(t)}</section>
 <section class="blk"><h2>How it works</h2><div class="steps">${t.steps.map((s,i)=>`<div class="step"><strong>${i+1}. ${esc(s[0])}</strong><p>${esc(s[1])}</p></div>`).join("")}</div></section>
 ${trustHtml(t)}
 <section class="blk"><h2>Questions, answered</h2>${t.faq.map(f=>`<details><summary>${esc(f[0])}</summary><p>${esc(f[1])}</p></details>`).join("")}</section>
 <div class="cta-band"><h2>${esc(t.cta)}</h2><p>${esc(t.pos)}</p><a class="btn" style="background:var(--bg);color:var(--ink)" href="#/${t.id}/pdp">See the detail page PDP</a> <a class="btn" href="#/">All templates</a></div></div>`}
 function landing(t){
 cleanup();document.title=`${t.no} ${t.en} — Landing · Zero`;
-if(t.arch==="premium")return premium(t);
 main.innerHTML=`<div class="page arch-${t.arch}" style="${theme(t)}"><div class="in">
 <nav class="crumbs" aria-label="Breadcrumb"><a href="#/">← All templates</a> · ${t.no} ${esc(t.en)} · ${esc(t.tier)} · ${esc(t.plat)}</nav>
 <section class="hero"><div><h1>${esc(t.hero)}</h1><p class="sub">${esc(t.sub)}</p>
@@ -234,7 +217,7 @@ window.scrollTo(0,0);
 }
 function pdp(t){
 cleanup();document.title=`${t.no} ${t.pdp.name} — PDP · Zero`;const p=t.pdp;
-main.innerHTML=`<div class="page arch-${t.arch==="premium"?"split":t.arch}" style="${theme(t)}"><div class="in">
+main.innerHTML=`<div class="page arch-${t.arch}" style="${theme(t)}"><div class="in">
 <nav class="crumbs" aria-label="Breadcrumb"><a href="#/">← All templates</a> · <a href="#/${t.id}/landing">${t.no} ${esc(t.en)} landing</a> · PDP</nav>
 <div class="pdp"><div><div class="pdp-main"><img id="pdpMain" src="${imgSrc(t,"pdp")}" alt="${esc(p.name)} product photo" decoding="async"></div>
 <div class="thumbs" role="group" aria-label="Product photos">
@@ -247,7 +230,7 @@ main.innerHTML=`<div class="page arch-${t.arch==="premium"?"split":t.arch}" styl
 <div class="price">${esc(p.price)}</div><p>${esc(p.unit)}</p>
 <div class="opts" role="group" aria-label="Options">${p.opts.map((o,i)=>`<button aria-pressed="${i===0}">${esc(o)}</button>`).join("")}</div>
 <table class="specs">${p.specs.map(s=>`<tr><td>${esc(s[0])}</td><td>${esc(s[1])}</td></tr>`).join("")}</table>
-<div class="acts" style="display:flex;gap:12px;flex-wrap:wrap"><a class="btn solid" href="#/${t.id}/landing">${t.tier==="Commerce"||t.tier==="Premium Scroll"?"Add to bag / Reserve":"Book / Enquire"}</a><a class="btn" href="#/${t.id}/landing">Back to landing</a></div>
+<div class="acts" style="display:flex;gap:12px;flex-wrap:wrap"><a class="btn solid" href="#/${t.id}/landing">${t.tier==="Commerce"?"Add to bag / Reserve":"Book / Enquire"}</a><a class="btn" href="#/${t.id}/landing">Back to landing</a></div>
 <p><small>Demo PDP for the ${t.no} template. Prices are sample content for this industry, not Zero plan pricing. Related: <strong>${esc(p.rel)}</strong>.</small></p>
 </div></div>
 <div class="related"><img src="${imgSrc(t,"hero")}" alt="${esc(t.en)} interior" loading="lazy" decoding="async"><div class="pad"><div class="role" style="font-weight:800;text-transform:uppercase;letter-spacing:.08em;font-size:12px">Interior · Related</div><h3 style="font-family:var(--display);font-size:26px;margin:6px 0">${esc(p.rel)}</h3><p>See the full ${esc(t.en)} landing page for services, prices, customer care and reviews.</p><a class="btn solid" href="#/${t.id}/landing">View landing page</a></div></div>
@@ -255,38 +238,6 @@ main.innerHTML=`<div class="page arch-${t.arch==="premium"?"split":t.arch}" styl
 main.querySelectorAll(".opts button").forEach(b=>b.onclick=()=>{main.querySelectorAll(".opts button").forEach(x=>x.setAttribute("aria-pressed","false"));b.setAttribute("aria-pressed","true")});
 main.querySelectorAll(".thumbs button").forEach(b=>b.onclick=()=>{const m=$("#pdpMain");m.src=b.dataset.src;m.style.objectPosition=b.dataset.pos;main.querySelectorAll(".thumbs button").forEach(x=>x.setAttribute("aria-pressed","false"));b.setAttribute("aria-pressed","true")});
 window.scrollTo(0,0);
-}
-function premium(t){
-const reduced=matchMedia("(prefers-reduced-motion: reduce)").matches;
-main.innerHTML=`<div class="page" style="${theme(t)}">
-<nav class="crumbs in" aria-label="Breadcrumb" style="max-width:1180px;margin:auto;padding:18px 20px"><a href="#/">← All templates</a> · ${t.no} ${esc(t.en)} · Premium Scroll · ${esc(t.theme)}</nav>
-${reduced?`<div class="in"><section class="hero"><h1>${esc(t.hero)}</h1><p class="sub">${esc(t.sub)}</p><img src="${t.poster}" alt="${esc(t.en)} film poster" style="width:100%;border-radius:12px">
-<ol>${t.anno.map(a=>`<li><strong>${esc(a[1])}</strong> — ${esc(a[2])}</li>`).join("")}</ol></section></div>`
-:`<section class="seq" id="seq" aria-label="${esc(t.en)} scroll film"><div class="stage">
-<img class="poster" src="${t.poster}" alt="" aria-hidden="true">
-<video id="film" src="${t.film}" poster="${t.poster}" muted playsinline preload="auto" aria-label="${esc(t.en)} assembly film, driven by scrolling"></video>
-${t.anno.map((a,i)=>`<div class="anno ${i===t.anno.length-1?"last":""}" data-at="${a[0]}"><div class="no">${esc(a[1].split(" — ")[0])} / ${String(t.anno.length).padStart(2,"0")}</div><h2>${esc(a[1].split(" — ")[1]||a[1])}</h2><p>${esc(a[2])}</p></div>`).join("")}
-<div class="scroll-hint">Scroll to ${t.id==="t11"?"make the bag":"assemble the car"} ↓</div><div class="pct" id="pct">0%</div>
-<div class="pbar" aria-hidden="true"><i id="pbar"></i></div></div></section>`}
-<div class="in"><section class="hero"><h1>${esc(t.hero)}</h1><p class="sub">${esc(t.sub)}</p>
-<div class="acts"><a class="btn solid" href="#/${t.id}/pdp">${esc(t.cta)}</a><a class="btn" href="#/${t.id}/pdp">View PDP</a></div><figure style="margin:26px 0 0;border-radius:var(--rad,16px);overflow:hidden;position:relative"><img src="${imgSrc(t,"hero")}" alt="${esc(t.en)} interior" loading="lazy" decoding="async" style="width:100%;height:420px;object-fit:cover;display:block"><figcaption style="position:absolute;left:12px;bottom:10px;background:rgba(0,0,0,.58);color:#fff;padding:5px 11px;border-radius:999px;font-size:12px;font-weight:700">Interior</figcaption></figure></section></div>
-${landingBody(t)}</div>`;
-window.scrollTo(0,0);
-if(reduced)return;
-const seq=$("#seq"),vid=$("#film"),annos=[...main.querySelectorAll(".anno")];
-const sequence={scrollVh:360,posterFrame:0,reducedMotionFrame:"poster",copyStops:t.anno.map(a=>a[0])};
-let raf=0,pending=0;
-function render(p){pending=p;if(raf)return;raf=requestAnimationFrame(()=>{raf=0;const pr=Math.min(1,Math.max(0,pending));
-if(vid.duration&&isFinite(vid.duration)){const target=pr*(vid.duration-0.05);if(Math.abs(vid.currentTime-target)>0.03)vid.currentTime=target}
-let cur=0;annos.forEach((a,i)=>{if(pr>=parseFloat(a.dataset.at))cur=i});
-annos.forEach((a,i)=>a.classList.toggle("on",i===cur));
-$("#pbar").style.width=(pr*100)+"%";$("#pct").textContent=Math.round(pr*100)+"%";})}
-vid.addEventListener("loadedmetadata",()=>render(0));
-if(window.gsap&&window.ScrollTrigger){gsap.registerPlugin(ScrollTrigger);
-const st=ScrollTrigger.create({trigger:seq,start:"top top",end:"bottom bottom",scrub:true,invalidateOnRefresh:true,onUpdate:s=>render(s.progress)});
-triggers.push(st);}
-else{const onScroll=()=>{const r=seq.getBoundingClientRect();const total=seq.offsetHeight-innerHeight;render(total>0?-r.top/total:0)};
-addEventListener("scroll",onScroll,{passive:true});triggers.push({kill:()=>removeEventListener("scroll",onScroll)});onScroll();}
 }
 function route(){
 const h=location.hash.replace(/^#\/?/,"");const parts=h.split("/").filter(Boolean);
