@@ -100,6 +100,7 @@ tailwind.config = { theme: { extend: { colors: { sprout: '#35c87a', sproutdark: 
     <nav id="navlinks" class="navlinks hidden md:flex flex-wrap gap-4 text-sm">
       <a class="navlink" href="#home">Home</a>
       <a class="navlink" href="templates.html">Templates</a>
+      <a class="navlink" href="#growth">Growth (SEO + GEO)</a>
       <a class="navlink" href="#pricing">Pricing</a>
       <a class="navlink" href="#faq">FAQ</a>
       <a class="navlink" href="#contact">Contact</a>
@@ -155,6 +156,26 @@ tailwind.config = { theme: { extend: { colors: { sprout: '#35c87a', sproutdark: 
 </section>
 
 <!-- ========== 2. Services 服務 ========== -->
+<section id="growth" class="page">
+  <div class="max-w-6xl mx-auto px-5 py-12">
+    <span class="tag">Monthly · SEO + GEO</span>
+    <h2 class="text-4xl font-black mt-3 reveal">Get found on Google.<br>Get named by AI.</h2>
+    <p class="muted mt-3 reveal" style="max-width:760px">Your website is step one. Growth is how customers keep finding it — on Google Search, on Maps, and when they ask ChatGPT or Gemini who to call. One monthly plan, work delivered and reported every month, in plain English.</p>
+    <div class="grid md:grid-cols-3 gap-4 mt-8">
+      <div class="glass card p-6 reveal"><span class="tag">Local</span><h3 class="font-bold text-xl mt-2">Local Visibility</h3><p class="price mt-2">US$199 <span class="text-sm muted font-normal">/ month · bundle with Zero Start US$249</span></p><ul class="muted text-sm" style="line-height:1.9"><li>Google Business Profile posts + updates</li><li>Review requests + reply drafts</li><li>Local citations checked + fixed</li><li>Monthly visibility report</li></ul><a class="btn mt-4" href="templates.html?plan=visibility">Choose template → Order</a></div>
+      <div class="glass card p-6 reveal" style="border:1px solid rgba(53,212,106,.6)"><span class="tag">Most chosen</span><h3 class="font-bold text-xl mt-2">Growth</h3><p class="price mt-2">US$950 <span class="text-sm muted font-normal">/ month · one region</span></p><ul class="muted text-sm" style="line-height:1.9"><li>Everything in Local Visibility</li><li>SEO: service + area pages that rank</li><li>GEO: structured so AI search can cite you</li><li>Content + internal linking, monthly</li><li>Monthly report: rankings, AI mentions, calls</li></ul><a class="btn mt-4" href="templates.html?plan=growth">Choose template → Order</a></div>
+      <div class="glass card p-6 reveal"><span class="tag">Flagship</span><h3 class="font-bold text-xl mt-2">Flagship</h3><p class="price mt-2">US$1,800 <span class="text-sm muted font-normal">/ month · Advanced by quote</span></p><ul class="muted text-sm" style="line-height:1.9"><li>Everything in Growth, deeper + faster</li><li>More content, more pages, more regions</li><li>Competitor tracking, monthly</li><li>Priority turnaround</li></ul><a class="btn mt-4" href="templates.html?plan=growth">Choose template → Order</a></div>
+    </div>
+    <div class="glass p-6 mt-8 reveal"><h3 class="font-bold">What lands in your inbox every month</h3>
+    <div class="grid md:grid-cols-3 gap-4 mt-4">
+      <div><strong>1 · What we did</strong><p class="muted text-sm mt-1">Pages published, profile updates, citations fixed — listed, with links.</p></div>
+      <div><strong>2 · What moved</strong><p class="muted text-sm mt-1">Google rankings, Maps views, AI mentions, calls and quote requests.</p></div>
+      <div><strong>3 · What is next</strong><p class="muted text-sm mt-1">Next month's targets, so you always know what you are paying for.</p></div>
+    </div></div>
+    <div class="glass p-5 mt-6 reveal"><p class="text-sm"><strong>Honest terms:</strong> 3-month initial term on Growth and above, then rolling monthly. Ad spend is always separate. We promise the work above, delivered and reported — never rankings, AI citations, or revenue. Not sure where you stand? Start with the <a href="visibility-report.html" style="color:#35d46a">AI Visibility Report, US$29</a>.</p></div>
+  </div>
+</section>
+
 <section id="pricing" class="page">
   <div class="max-w-6xl mx-auto px-5 py-12">
     <div class="page-hero reveal"><img src="pricing-hero.jpg" alt="Three transparent glass steps lit in emerald green, rising left to right"><div class="copy">
@@ -261,8 +282,8 @@ function showPage() {
   var hash = (location.hash || '#home').replace('#', '');
   if (hash === 'templates' || hash === 'template-detail') { location.href = 'templates.html'; return; }
   if (hash === 'usa') { location.href = 'usa.html'; return; }
-  if (hash === 'process' || hash === 'work' || hash === 'services') hash = 'pricing';
-  var valid = ['home','pricing','faq','contact'];
+  if (hash === 'process' || hash === 'work' || hash === 'services') hash = 'growth';
+  var valid = ['home','growth','pricing','faq','contact'];
   if (valid.indexOf(hash) === -1) hash = 'home';
   document.querySelectorAll('.page').forEach(function (s) { s.classList.toggle('active', s.id === hash); });
   document.querySelectorAll('.navlink').forEach(function (a) { a.classList.toggle('active', a.getAttribute('href') === '#' + hash); });
