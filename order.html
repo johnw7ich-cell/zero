@@ -35,7 +35,7 @@ input[type=text],input[type=email],textarea{width:100%;box-sizing:border-box;bac
 <label class="f">Business name</label><input type="text" required name="business">
 <label class="f">City / area you serve</label><input type="text" required name="city">
 <label class="f">What do you sell? (one line)</label><textarea name="sell" rows="2"></textarea>
-<p class="muted" id="msg" style="display:none;margin-top:14px">Order noted (demo — checkout wiring next). Payment only starts after you approve your free concept.</p>
+<p class="muted" id="msg" style="display:none;margin-top:14px"></p>
 </form>
 </div>
 <aside class="card" style="position:sticky;top:24px;border:1px solid rgba(53,212,106,.6)">
@@ -92,5 +92,8 @@ function render(){
  document.getElementById('payBtn').textContent='Order → '+t.join(' + ');
 }
 render();
-document.getElementById('orderForm').addEventListener('submit',function(e){e.preventDefault();document.getElementById('msg').style.display='block';});
+var PAY={start:'https://buy.stripe.com/fZu28saaQ2j930Q0ES9AA02',report:'https://buy.stripe.com/9B6eVe96M4rh8la5Zc9AA06'};
+document.getElementById('orderForm').addEventListener('submit',function(e){e.preventDefault();
+ if(PAY[sel]){location.href=PAY[sel];}
+ else{document.getElementById('msg').textContent='Order noted. We email your free concept first, then your Stripe payment link after you approve it.';document.getElementById('msg').style.display='block';}});
 </script></body></html>
