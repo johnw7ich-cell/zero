@@ -30,7 +30,7 @@ header.top{position:sticky;top:0;z-index:50;background:rgba(7,18,13,.92);backdro
 .card .plat{font-size:12px;color:#8aa894}.card .acts{display:flex;gap:10px;margin-top:8px}
 .btn{display:inline-block;text-decoration:none;border-radius:999px;padding:11px 20px;min-height:44px;border:1px solid currentColor;font-weight:650;background:transparent;color:inherit}
 .btn.solid{background:var(--acc,#35d46a);border-color:var(--acc,#35d46a);color:#07120d}
-.card .btn{flex:1;text-align:center;font-size:14px;padding:10px 8px}
+.card .btn{flex:1;text-align:center;font-size:14px;padding:12px 8px;white-space:nowrap;display:flex;align-items:center;justify-content:center}.card .btn.solid{background:#35d46a;border-color:#35d46a;color:#04120a;font-weight:800}
 /* template pages */
 .page{background:var(--bg);color:var(--ink);font-family:var(--font);min-height:80vh}
 .page .in{max-width:1180px;margin:auto;padding:0 20px}
@@ -192,7 +192,7 @@ main.innerHTML=`<div class="wrap"><div class="gal-hero"><h1>Pick your template.<
 <span class="tag">${t.tier}</span>
 <h2>${t.no} — ${esc(t.en)}</h2><p>${esc(t.pos)}</p>
 <div class="plat">${esc(t.plat)} · ${esc(t.theme)}</div>
-<div class="acts" style="--acc:${t.acc}"><a class="btn solid" href="order.html?plan=${new URLSearchParams(location.search).get('plan')||'start'}&template=${t.id}${new URLSearchParams(location.search).get('addons')?'&addons='+new URLSearchParams(location.search).get('addons'):''}">Choose this template → Order</a><a class="btn" href="#/${t.id}/landing">Preview</a></div>
+<div class="acts" style="--acc:${t.acc}"><a class="btn solid" href="order.html?plan=${new URLSearchParams(location.search).get('plan')||'start'}&template=${t.id}${new URLSearchParams(location.search).get('addons')?'&addons='+new URLSearchParams(location.search).get('addons'):''}">Order →</a><a class="btn" href="#/${t.id}/landing">Preview</a></div>
 </div></article>`).join("")}</div></div>`;
 main.querySelectorAll("[data-f]").forEach(b=>b.onclick=()=>gallery(b.dataset.f));
 }
