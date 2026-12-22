@@ -185,7 +185,7 @@ tailwind.config = { theme: { extend: { colors: { sprout: '#35c87a', sproutdark: 
       <h3 class="font-bold text-xl">Build your order</h3>
       <p class="muted text-sm mt-1">Tick what you want. Free concept first — payment starts only after you approve it.</p>
       <div class="grid md:grid-cols-4 gap-3 mt-5" id="pickMain"></div>
-      <h4 class="font-bold mt-6">Add-ons</h4>
+      <h4 class="font-bold mt-6">Add-ons — SEO + GEO growth (pick one tier, or none)</h4>
       <div class="grid md:grid-cols-4 gap-3 mt-3" id="pickAdd"></div>
       <div class="glass p-5 mt-6" style="border:1px solid rgba(53,212,106,.6);display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:space-between"><div>
         <div id="pickSummary" class="muted text-sm">Nothing ticked yet.</div>
@@ -195,8 +195,8 @@ tailwind.config = { theme: { extend: { colors: { sprout: '#35c87a', sproutdark: 
     </div>
 <script>
 (function(){
- var MAIN=[['start','Zero Start — website',99,'mo'],['visibility','Local Visibility',199,'mo'],['bundle','Start + Visibility bundle',249,'mo'],['growth','Growth (SEO + GEO)',950,'mo'],['flagship','Flagship (SEO + GEO)',1800,'mo'],['launch','Launch — one-time build',2900,'once'],['store','Store — one-time Shopify',4500,'once'],['report','AI Visibility Report',29,'once']];
- var ADD=[['care','Care plan (Launch/Store owners)',149,'mo'],['extrapage','Extra page',149,'once']];
+ var MAIN=[['start','Zero Start — website',99,'mo'],['launch','Launch — one-time build',2900,'once'],['store','Store — one-time Shopify',4500,'once'],['report','AI Visibility Report',29,'once']];
+ var ADD=[['visibility','Local Visibility (SEO)',199,'mo'],['growth','Growth (SEO + GEO)',950,'mo'],['flagship','Flagship (SEO + GEO)',1800,'mo'],['care','Care plan (Launch/Store owners)',149,'mo'],['extrapage','Extra page',149,'once']];
  function row(x,name){return '<label class="glass card p-4" style="cursor:pointer;display:flex;gap:10px;align-items:flex-start"><input type="'+(name==='main'?'radio':'checkbox')+'" name="pick-'+name+'" value="'+x[0]+'" data-price="'+x[2]+'" data-per="'+x[3]+'" data-label="'+x[1]+'" style="margin-top:4px;width:18px;height:18px;accent-color:#35d46a"><span><strong>'+x[1]+'</strong><br><span class="muted text-sm">US$'+x[2].toLocaleString()+(x[3]==='mo'?'/month':' one-time')+'</span></span></label>';}
  document.getElementById('pickMain').innerHTML=MAIN.map(function(x){return row(x,'main')}).join('');
  document.getElementById('pickAdd').innerHTML=ADD.map(function(x){return row(x,'add')}).join('');

@@ -26,7 +26,7 @@ input[type=text],input[type=email],textarea{width:100%;box-sizing:border-box;bac
 <div class="card" id="tplCard"></div>
 <div class="step"><span class="num">2</span><h2 style="margin:0">Your plan</h2></div>
 <div class="plans" id="plans"></div>
-<div class="step"><span class="num">3</span><h2 style="margin:0">Add-ons</h2></div>
+<div class="step"><span class="num">3</span><h2 style="margin:0">Add-ons — SEO + GEO growth</h2></div><p class="muted" style="margin:4px 0 0 42px">Optional monthly growth services on top of your website. Pick one SEO tier, or none.</p>
 <div class="plans" id="addons"></div>
 <div class="step"><span class="num">4</span><h2 style="margin:0">Your details</h2></div>
 <form id="orderForm" class="card">
@@ -50,22 +50,21 @@ input[type=text],input[type=email],textarea{width:100%;box-sizing:border-box;bac
 <script>
 var PLANS={
  start:{name:'Zero Start',price:99,per:'mo',desc:'Website 1–5 pages, hosting, click-to-call, quote form'},
- visibility:{name:'Local Visibility',price:199,per:'mo',desc:'Google profile, reviews, local pages, monthly report'},
- bundle:{name:'Start + Visibility bundle',price:249,per:'mo',desc:'Website + visibility together, US$0 setup'},
- growth:{name:'Growth (SEO + GEO)',price:950,per:'mo',desc:'Google + AI search, one region, monthly report'},
- flagship:{name:'Flagship (SEO + GEO)',price:1800,per:'mo',desc:'More depth, content and speed'},
  launch:{name:'Launch (one-time)',price:2900,per:'once',desc:'5–8 page WordPress site, yours outright'},
  store:{name:'Store (one-time)',price:4500,per:'once',desc:'Shopify store up to 30 products, yours outright'},
  report:{name:'AI Visibility Report',price:29,per:'once',desc:'Score + competitor check + fix list in 48 hours'}
 };
 var ADDONS={
+ visibility:{name:'Local Visibility (SEO)',price:199,per:'mo',desc:'Google profile, reviews, local pages, monthly report. With Zero Start: bundle US$249/month total.'},
+ growth:{name:'Growth (SEO + GEO)',price:950,per:'mo',desc:'Google + AI search, one region, monthly report'},
+ flagship:{name:'Flagship (SEO + GEO)',price:1800,per:'mo',desc:'More depth, content and speed'},
  care:{name:'Care plan',price:149,per:'mo',desc:'Backups, security, small edits (Launch/Store)'},
  extrapage:{name:'Extra page',price:149,per:'once',desc:'One more page on your site'}
 };
 var q=new URLSearchParams(location.search);
-var sel=q.get('plan'); if(!PLANS[sel]) sel='start';
+var sel=q.get('plan'); var legacy={visibility:'visibility',growth:'growth',flagship:'flagship',bundle:'visibility'}; var legacyAddon=legacy[sel]; if(!PLANS[sel]) sel='start';
 var tpl=q.get('template');
-var adds=new Set((q.get('addons')||'').split(',').filter(function(x){return ADDONS[x]}));
+var adds=new Set((q.get('addons')||'').split(',').filter(function(x){return ADDONS[x]})); if(legacyAddon)adds.add(legacyAddon);
 function money(n){return 'US$'+n.toLocaleString()}
 function per(p){return p==='mo'?'/month':' one-time'}
 document.getElementById('tplCard').innerHTML = tpl
@@ -81,7 +80,7 @@ function render(){
  Object.keys(ADDONS).forEach(function(k){var p=ADDONS[k];var d=document.createElement('div');
   d.className='card plan'+(adds.has(k)?' sel':'');
   d.innerHTML='<strong>'+(adds.has(k)?'✓ ':'')+p.name+'</strong><div style="font-size:22px;font-weight:900;margin:6px 0">'+money(p.price)+'<span class="muted" style="font-size:13px;font-weight:400">'+per(p.per)+'</span></div><p class="muted" style="font-size:14px;margin:0">'+p.desc+'</p>';
-  d.onclick=function(){adds.has(k)?adds.delete(k):adds.add(k);render()}; ab.appendChild(d);});
+  d.onclick=function(){if(adds.has(k))adds.delete(k);else{if(['visibility','growth','flagship'].indexOf(k)>-1){['visibility','growth','flagship'].forEach(function(x){adds.delete(x)})}adds.add(k)}render()}; ab.appendChild(d);});
  var rows='',mo=0,once=0;
  function addRow(name,p){rows+='<div class="row"><span>'+name+'</span><strong>'+money(p.price)+per(p.per)+'</strong></div>'; if(p.per==='mo')mo+=p.price; else once+=p.price;}
  if(tpl&&sel!=='report') rows+='<div class="row"><span>Template</span><strong>'+tpl.toUpperCase()+'</strong></div>';
@@ -89,7 +88,7 @@ function render(){
  adds.forEach(function(k){addRow(ADDONS[k].name,ADDONS[k])});
  document.getElementById('cartRows').innerHTML=rows;
  var t=[]; if(mo)t.push(money(mo)+'/month'); if(once)t.push(money(once)+' one-time');
- document.getElementById('cartTotal').textContent=t.join(' + ');
+ if(sel==='start'&&adds.has('visibility')){mo-=49;rows+='<div class="row"><span>Bundle saving</span><strong>-US$49/month</strong></div>';document.getElementById('cartRows').innerHTML=rows;t=[];if(mo)t.push(money(mo)+'/month');if(once)t.push(money(once)+' one-time');} document.getElementById('cartTotal').textContent=t.join(' + ');
  document.getElementById('payBtn').textContent='Order → '+t.join(' + ');
 }
 render();
