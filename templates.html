@@ -183,7 +183,7 @@ function gallery(filter){
 cleanup();document.title="Zero — 12 Website Templates";
 const tiers=["All","Simple","Professional","Commerce"];
 const list=T.filter(t=>!filter||filter==="All"||t.tier===filter);
-main.innerHTML=`<div class="wrap"><div class="gal-hero"><h1>12 templates.<br>Simple to professional.</h1>
+main.innerHTML=`<div class="wrap"><div class="gal-hero"><h1>Pick your template.<br>Then order in one step.</h1>
 <p>Twelve industries with real photography on every card, landing page and PDP, each with a landing page and a product or service detail page (PDP). T1–T4 simple and fast, T5–T8 professional and trust-led, T9–T12 commerce, inside Zero Launch / Store scope.</p>
 <p class="price-note">Zero plans: Free Starter $0 · Launch US$2,900 · Store US$4,500 · Care US$149/mo · Visibility from $199/mo · Growth $950/mo. No outcome guarantees.</p>
 <p class="price-note">These are third-party themes, not Zero original designs — demo images and copy are replaced with your own content. WordPress themes are WordPress.org GPL free base (any Pro upgrade paid separately); Shopify Dawn and Craft are free and reusable across stores; paid theme licences are one per store, paid separately. Allbirds and Gymshark are cited only as Shopify style references, not our work or clients.</p></div>
@@ -192,7 +192,7 @@ main.innerHTML=`<div class="wrap"><div class="gal-hero"><h1>12 templates.<br>Sim
 <span class="tag">${t.tier}</span>
 <h2>${t.no} — ${esc(t.en)}</h2><p>${esc(t.pos)}</p>
 <div class="plat">${esc(t.plat)} · ${esc(t.theme)}</div>
-<div class="acts" style="--acc:${t.acc}"><a class="btn solid" href="#/${t.id}/landing">Landing page</a><a class="btn" href="#/${t.id}/pdp">PDP detail</a></div>
+<div class="acts" style="--acc:${t.acc}"><a class="btn solid" href="order.html?plan=${new URLSearchParams(location.search).get('plan')||'start'}&template=${t.id}">Choose this template → Order</a><a class="btn" href="#/${t.id}/landing">Preview</a></div>
 </div></article>`).join("")}</div></div>`;
 main.querySelectorAll("[data-f]").forEach(b=>b.onclick=()=>gallery(b.dataset.f));
 }
