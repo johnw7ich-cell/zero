@@ -192,7 +192,7 @@ main.innerHTML=`<div class="wrap"><div class="gal-hero"><h1>Pick your template.<
 <span class="tag">${t.tier}</span>
 <h2>${t.no} — ${esc(t.en)}</h2><p>${esc(t.pos)}</p>
 <div class="plat">${esc(t.plat)} · ${esc(t.theme)}</div>
-<div class="acts" style="--acc:${t.acc}"><a class="btn solid" href="order.html?plan=${new URLSearchParams(location.search).get('plan')||'start'}&template=${t.id}">Choose this template → Order</a><a class="btn" href="#/${t.id}/landing">Preview</a></div>
+<div class="acts" style="--acc:${t.acc}"><a class="btn solid" href="order.html?plan=${new URLSearchParams(location.search).get('plan')||'start'}&template=${t.id}${new URLSearchParams(location.search).get('addons')?'&addons='+new URLSearchParams(location.search).get('addons'):''}">Choose this template → Order</a><a class="btn" href="#/${t.id}/landing">Preview</a></div>
 </div></article>`).join("")}</div></div>`;
 main.querySelectorAll("[data-f]").forEach(b=>b.onclick=()=>gallery(b.dataset.f));
 }

@@ -208,7 +208,7 @@ tailwind.config = { theme: { extend: { colors: { sprout: '#35c87a', sproutdark: 
   var t=[]; if(mo)t.push('US$'+mo.toLocaleString()+'/month'); if(once)t.push('US$'+once.toLocaleString()+' one-time');
   document.getElementById('pickTotal').textContent=t.length?t.join(' + '):'US$0';
   var main=document.querySelector('input[name="pick-main"]:checked');
-  document.getElementById('pickOrder').href=main?('templates.html?plan='+main.value):'templates.html?plan=start';
+  var adds=[].slice.call(document.querySelectorAll('input[name="pick-add"]:checked')).map(function(i){return i.value}).join(','); document.getElementById('pickOrder').href=(main?('templates.html?plan='+main.value):'templates.html?plan=start')+(adds?('&addons='+adds):'');
  }
  document.querySelectorAll('#planPicker input').forEach(function(i){i.addEventListener('change',calc)});
 })();

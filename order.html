@@ -43,7 +43,7 @@ var box=document.getElementById('plans');
 Object.keys(PLANS).forEach(function(k){
  var d=document.createElement('div'); d.className='card plan'+(k===sel?' sel':''); d.dataset.k=k;
  d.innerHTML='<strong>'+PLANS[k].name+'</strong><p class="muted" style="margin:6px 0 0">'+PLANS[k].price+'</p>';
- d.onclick=function(){sel=k;document.querySelectorAll('.plan').forEach(function(x){x.classList.toggle('sel',x.dataset.k===k)});show(); var tpl=new URLSearchParams(location.search).get('template'); if(tpl){document.getElementById('sumDesc').textContent+=' Template chosen: '+tpl.toUpperCase()+' — we build your free concept in this style.';}};
+ d.onclick=function(){sel=k;document.querySelectorAll('.plan').forEach(function(x){x.classList.toggle('sel',x.dataset.k===k)});show(); var tpl=new URLSearchParams(location.search).get('template'); if(tpl){document.getElementById('sumDesc').textContent+=' Template chosen: '+tpl.toUpperCase()+' — we build your free concept in this style.';} var ad=new URLSearchParams(location.search).get('addons'); if(ad){document.getElementById('sumDesc').textContent+=' Add-ons: '+ad.replace(/,/g,', ')+'.';}};
  box.appendChild(d);
 });
 function show(){document.getElementById('sumPrice').textContent=PLANS[sel].name+' — '+PLANS[sel].price;document.getElementById('sumDesc').textContent=PLANS[sel].desc;}
