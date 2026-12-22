@@ -178,19 +178,19 @@ tailwind.config = { theme: { extend: { colors: { sprout: '#35c87a', sproutdark: 
 
 <section id="pricing" class="page">
   <div class="max-w-6xl mx-auto px-5 py-12">
-    <div class="page-hero reveal"><img src="pricing-hero.jpg" alt="Three transparent glass steps lit in emerald green, rising left to right"><div class="copy">
     <p class="tag reveal">Pricing · USD only</p>
-    <h2 class="text-4xl font-black mt-2 reveal">Clear prices. Clear scope. No hidden build fees.</h2>
+    <h2 class="text-4xl font-black mt-2 reveal">Clear prices. Clear scope.<br>No hidden build fees.</h2>
+    <p class="muted mt-3 reveal" style="max-width:720px">Tick your plan, choose a template, order. Free concept first — payment starts only after you approve it.</p>
     <div class="glass p-6 mt-8 reveal" id="planPicker">
       <h3 class="font-bold text-xl">Build your order</h3>
       <p class="muted text-sm mt-1">Tick what you want. Free concept first — payment starts only after you approve it.</p>
-      <div class="grid md:grid-cols-2 gap-3 mt-5" id="pickMain"></div>
+      <div class="grid md:grid-cols-4 gap-3 mt-5" id="pickMain"></div>
       <h4 class="font-bold mt-6">Add-ons</h4>
-      <div class="grid md:grid-cols-2 gap-3 mt-3" id="pickAdd"></div>
-      <div class="glass p-5 mt-6" style="border:1px solid rgba(53,212,106,.6)">
+      <div class="grid md:grid-cols-4 gap-3 mt-3" id="pickAdd"></div>
+      <div class="glass p-5 mt-6" style="border:1px solid rgba(53,212,106,.6);display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:space-between"><div>
         <div id="pickSummary" class="muted text-sm">Nothing ticked yet.</div>
         <div class="price mt-2" id="pickTotal">US$0</div>
-        <a class="btn mt-3" id="pickOrder" href="templates.html?plan=start">Choose template → Order to pay</a>
+        </div><a class="btn" id="pickOrder" href="templates.html?plan=start">Choose template → Order to pay</a>
       </div>
     </div>
 <script>
@@ -213,8 +213,7 @@ tailwind.config = { theme: { extend: { colors: { sprout: '#35c87a', sproutdark: 
  document.querySelectorAll('#planPicker input').forEach(function(i){i.addEventListener('change',calc)});
 })();
 </script>
-    </div></div>
-    <h3 class="text-2xl font-bold mt-8 reveal">Step 1–2 · Start monthly</h3>
+    <h3 class="text-2xl font-bold mt-10 reveal">Step 1–2 · Start monthly</h3>
     <div class="overflow-x-auto mt-4 reveal"><table>
       <tr><th>Package</th><th>Price</th><th>Included</th><th>Notes</th></tr>
       <tr><td><strong>Zero Start</strong><br><a href="templates.html?plan=start" style="color:#35d46a;font-weight:800">Order →</a></td><td class="price">US$99/mo · US$0 setup</td><td>Free concept first, 1–5 template pages, hosting + SSL, click-to-call, quote form, GBP link-up, 2 small edits/mo</td><td>Month-to-month. Managed by Zero while subscribed. Buyout US$990 after 12 months (US$1,490 anytime). Extra page US$149. Domain in your name, paid by you.</td></tr>
