@@ -199,12 +199,14 @@ main.querySelectorAll("[data-f]").forEach(b=>b.onclick=()=>gallery(b.dataset.f))
 function itemsHtml(t){
 if(t.arch==="menu")return `<div class="menu-list">${t.items.map(i=>`<div class="row"><div><strong>${esc(i[0])}</strong><br><small>${esc(i[2])}</small></div><strong>${esc(i[1])}</strong></div>`).join("")}</div>`;
 return `<div class="items">${t.items.map(i=>`<article class="item"><h3>${esc(i[0])}</h3><div class="pr">${esc(i[1])}</div><p>${esc(i[2])}</p></article>`).join("")}</div>`}
+function orderUrl(t){var q=new URLSearchParams(location.search);return 'order.html?plan='+(q.get('plan')||'start')+'&template='+t.id+(q.get('addons')?'&addons='+q.get('addons'):'');}
+function orderBar(t){return `<div style="position:sticky;bottom:16px;z-index:50;display:flex;justify-content:center;margin:24px 0"><a href="${orderUrl(t)}" style="background:#35d46a;color:#04120a;font-weight:900;padding:16px 32px;border-radius:999px;text-decoration:none;box-shadow:0 12px 32px rgba(0,0,0,.35);font-size:17px">Order this template →</a></div>`;}
 function landingBody(t){return `<div class="in">${photoSet(t)}
 <section class="blk"><h2>${t.tier==="Commerce"?"The collection":"Services & prices"}</h2>${itemsHtml(t)}</section>
 <section class="blk"><h2>How it works</h2><div class="steps">${t.steps.map((s,i)=>`<div class="step"><strong>${i+1}. ${esc(s[0])}</strong><p>${esc(s[1])}</p></div>`).join("")}</div></section>
 ${trustHtml(t)}
 <section class="blk"><h2>Questions, answered</h2>${t.faq.map(f=>`<details><summary>${esc(f[0])}</summary><p>${esc(f[1])}</p></details>`).join("")}</section>
-<div class="cta-band"><h2>${esc(t.cta)}</h2><p>${esc(t.pos)}</p><a class="btn" style="background:var(--bg);color:var(--ink)" href="#/${t.id}/pdp">See the detail page PDP</a> <a class="btn" href="#/">All templates</a></div></div>`}
+<div class="cta-band"><h2>${esc(t.cta)}</h2><p>${esc(t.pos)}</p><a class="btn" style="background:var(--bg);color:var(--ink)" href="#/${t.id}/pdp">See the detail page PDP</a> <a class="btn" href="#/">All templates</a> <a class="btn" style="background:#35d46a;color:#04120a;font-weight:900" href="${orderUrl(t)}">Order this template →</a></div>${orderBar(t)}</div>`}
 function landing(t){
 cleanup();document.title=`${t.no} ${t.en} — Landing · Zero`;
 main.innerHTML=`<div class="page arch-${t.arch}" style="${theme(t)}"><div class="in">
@@ -234,7 +236,7 @@ main.innerHTML=`<div class="page arch-${t.arch}" style="${theme(t)}"><div class=
 <p><small>Demo PDP for the ${t.no} template. Prices are sample content for this industry, not Zero plan pricing. Related: <strong>${esc(p.rel)}</strong>.</small></p>
 </div></div>
 <div class="related"><img src="${imgSrc(t,"hero")}" alt="${esc(t.en)} interior" loading="lazy" decoding="async"><div class="pad"><div class="role" style="font-weight:800;text-transform:uppercase;letter-spacing:.08em;font-size:12px">Interior · Related</div><h3 style="font-family:var(--display);font-size:26px;margin:6px 0">${esc(p.rel)}</h3><p>See the full ${esc(t.en)} landing page for services, prices, customer care and reviews.</p><a class="btn solid" href="#/${t.id}/landing">View landing page</a></div></div>
-</div></div>`;
+</div>${orderBar(t)}</div>`;
 main.querySelectorAll(".opts button").forEach(b=>b.onclick=()=>{main.querySelectorAll(".opts button").forEach(x=>x.setAttribute("aria-pressed","false"));b.setAttribute("aria-pressed","true")});
 main.querySelectorAll(".thumbs button").forEach(b=>b.onclick=()=>{const m=$("#pdpMain");m.src=b.dataset.src;m.style.objectPosition=b.dataset.pos;main.querySelectorAll(".thumbs button").forEach(x=>x.setAttribute("aria-pressed","false"));b.setAttribute("aria-pressed","true")});
 window.scrollTo(0,0);
