@@ -181,6 +181,38 @@ tailwind.config = { theme: { extend: { colors: { sprout: '#35c87a', sproutdark: 
     <div class="page-hero reveal"><img src="pricing-hero.jpg" alt="Three transparent glass steps lit in emerald green, rising left to right"><div class="copy">
     <p class="tag reveal">Pricing · USD only</p>
     <h2 class="text-4xl font-black mt-2 reveal">Clear prices. Clear scope. No hidden build fees.</h2>
+    <div class="glass p-6 mt-8 reveal" id="planPicker">
+      <h3 class="font-bold text-xl">Build your order</h3>
+      <p class="muted text-sm mt-1">Tick what you want. Free concept first — payment starts only after you approve it.</p>
+      <div class="grid md:grid-cols-2 gap-3 mt-5" id="pickMain"></div>
+      <h4 class="font-bold mt-6">Add-ons</h4>
+      <div class="grid md:grid-cols-2 gap-3 mt-3" id="pickAdd"></div>
+      <div class="glass p-5 mt-6" style="border:1px solid rgba(53,212,106,.6)">
+        <div id="pickSummary" class="muted text-sm">Nothing ticked yet.</div>
+        <div class="price mt-2" id="pickTotal">US$0</div>
+        <a class="btn mt-3" id="pickOrder" href="templates.html?plan=start">Choose template → Order to pay</a>
+      </div>
+    </div>
+<script>
+(function(){
+ var MAIN=[['start','Zero Start — website',99,'mo'],['visibility','Local Visibility',199,'mo'],['bundle','Start + Visibility bundle',249,'mo'],['growth','Growth (SEO + GEO)',950,'mo'],['flagship','Flagship (SEO + GEO)',1800,'mo'],['launch','Launch — one-time build',2900,'once'],['store','Store — one-time Shopify',4500,'once'],['report','AI Visibility Report',29,'once']];
+ var ADD=[['care','Care plan (Launch/Store owners)',149,'mo'],['extrapage','Extra page',149,'once']];
+ function row(x,name){return '<label class="glass card p-4" style="cursor:pointer;display:flex;gap:10px;align-items:flex-start"><input type="'+(name==='main'?'radio':'checkbox')+'" name="pick-'+name+'" value="'+x[0]+'" data-price="'+x[2]+'" data-per="'+x[3]+'" data-label="'+x[1]+'" style="margin-top:4px;width:18px;height:18px;accent-color:#35d46a"><span><strong>'+x[1]+'</strong><br><span class="muted text-sm">US$'+x[2].toLocaleString()+(x[3]==='mo'?'/month':' one-time')+'</span></span></label>';}
+ document.getElementById('pickMain').innerHTML=MAIN.map(function(x){return row(x,'main')}).join('');
+ document.getElementById('pickAdd').innerHTML=ADD.map(function(x){return row(x,'add')}).join('');
+ function calc(){
+  var picked=[].slice.call(document.querySelectorAll('#planPicker input:checked'));
+  var mo=0,once=0,names=[];
+  picked.forEach(function(i){names.push(i.dataset.label); if(i.dataset.per==='mo')mo+=+i.dataset.price; else once+=+i.dataset.price;});
+  document.getElementById('pickSummary').textContent=names.length?names.join(' + '):'Nothing ticked yet.';
+  var t=[]; if(mo)t.push('US$'+mo.toLocaleString()+'/month'); if(once)t.push('US$'+once.toLocaleString()+' one-time');
+  document.getElementById('pickTotal').textContent=t.length?t.join(' + '):'US$0';
+  var main=document.querySelector('input[name="pick-main"]:checked');
+  document.getElementById('pickOrder').href=main?('templates.html?plan='+main.value):'templates.html?plan=start';
+ }
+ document.querySelectorAll('#planPicker input').forEach(function(i){i.addEventListener('change',calc)});
+})();
+</script>
     </div></div>
     <h3 class="text-2xl font-bold mt-8 reveal">Step 1–2 · Start monthly</h3>
     <div class="overflow-x-auto mt-4 reveal"><table>
