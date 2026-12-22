@@ -45,7 +45,7 @@ h1{font-size:clamp(38px,6vw,72px);line-height:1.02;letter-spacing:-.03em;margin:
 @media(prefers-reduced-motion:reduce){.card .thumb video{display:none}}
 .card .pad{padding:16px 18px 18px}
 .card h3{margin:0 0 6px;font-size:19px}
-.card p{margin:0;color:#b9c9c0;font-size:14px;line-height:1.55}
+.card p{margin:0;color:#b9c9c0;font-size:14px;line-height:1.55}.card .btns{display:flex;gap:8px;margin-top:14px}.card .btns span{flex:1;text-align:center;padding:10px 6px;border-radius:999px;font-weight:800;font-size:14px;white-space:nowrap}.card .b-ord{background:#35c87a;color:#06130b}.card .b-prv{border:1px solid rgba(255,255,255,.35);color:#e8f5ee}
 .tag{display:inline-block;background:rgba(53,200,122,.16);color:#7ee8ad;font-weight:700;font-size:12px;padding:4px 10px;border-radius:999px;margin-bottom:10px}
 footer{border-top:1px solid rgba(255,255,255,.14);padding:28px 0 40px;color:#b9c9c0;font-size:14px;line-height:1.7}
 /* detail view */
@@ -272,7 +272,7 @@ function gallery(filter){
   const n=P.indexOf(p)+1;
   const f=FILMS[p.id];
   const thumb=f?'<div class="thumb"><img src="'+img(n)+'" alt="'+esc(p.ind)+' product photography — '+esc(p.brand)+'"><video data-src="'+f.src+'" poster="'+f.poster+'" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video><span class="pv-badge">▶ Hover preview</span></div>':'<img src="'+img(n)+'" alt="'+esc(p.ind)+' product photography — '+esc(p.brand)+'" '+(n>6?'loading="lazy"':'')+'>';
-  return '<a class="card" href="#/'+p.id+'">'+thumb+'<div class="pad"><div class="combo-tags">'+comboTags(p).map(t=>'<span class="tag">'+t+'</span>').join("")+'</div><h3>'+p.ind+"</h3><p>"+esc(p.angle)+"</p></div></a>";
+  return '<div class="card">'+thumb+'<div class="pad"><div class="combo-tags">'+comboTags(p).map(t=>'<span class="tag">'+t+'</span>').join("")+'</div><h3>'+p.ind+"</h3><p>"+esc(p.angle)+'</p><div class="btns"><a href="order.html?plan=store&template=pro-'+p.id+'" style="flex:1;text-decoration:none"><span class="b-ord" style="display:block">Order →</span></a><a href="#/'+p.id+'" style="flex:1;text-decoration:none"><span class="b-prv" style="display:block">Preview</span></a></div></div></div>';
  }).join("");
  main.innerHTML='<div class="wrap"><div class="hero-top"><div class="kicker">Pro Shop · Factory → Brand</div>'
  +"<h1>Your factory made it.<br>Now your brand sells it.</h1>"
