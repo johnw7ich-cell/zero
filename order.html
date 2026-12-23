@@ -63,7 +63,7 @@ var ADDONS={
 };
 var q=new URLSearchParams(location.search);
 var sel=q.get('plan'); var legacy={visibility:'visibility',growth:'growth',flagship:'flagship',bundle:'visibility'}; var legacyAddon=legacy[sel]; if(!PLANS[sel]) sel='start';
-var tpl=q.get('template');
+var tpl=q.get('template'); var isPro=tpl&&tpl.indexOf('pro-')===0; if(isPro&&(sel==='start'||sel==='report'))sel='store';
 var adds=new Set((q.get('addons')||'').split(',').filter(function(x){return ADDONS[x]})); if(legacyAddon)adds.add(legacyAddon);
 function money(n){return 'US$'+n.toLocaleString()}
 function per(p){return p==='mo'?'/month':' one-time'}
@@ -72,7 +72,7 @@ document.getElementById('tplCard').innerHTML = tpl
  : '<strong style="font-size:20px">No template chosen yet</strong><p class="muted" style="margin:6px 0">Pick a style and we build your free concept in it.</p><a href="templates.html?plan='+sel+'">Choose a template →</a>';
 function render(){
  var pb=document.getElementById('plans'); pb.innerHTML='';
- Object.keys(PLANS).forEach(function(k){var p=PLANS[k];var d=document.createElement('div');
+ Object.keys(PLANS).forEach(function(k){if(isPro&&(k==='start'||k==='report'))return;var p=PLANS[k];var d=document.createElement('div');
   d.className='card plan'+(k===sel?' sel':'');
   d.innerHTML='<strong>'+p.name+'</strong><div style="font-size:22px;font-weight:900;margin:6px 0">'+money(p.price)+'<span class="muted" style="font-size:13px;font-weight:400">'+per(p.per)+'</span></div><p class="muted" style="font-size:14px;margin:0">'+p.desc+'</p>';
   d.onclick=function(){sel=k;render()}; pb.appendChild(d);});
